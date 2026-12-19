@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    "Operator",
+    "NEXUSWAVE-SERVER"
+  ],
+  "repository": "NEXUSWAVE-STUDIO",
+  "modules": [
+    "Overview",
+    "Node list",
+    "API client"
+  ],
+  "outputs": [
+    "Commands through the server"
+  ]
+}

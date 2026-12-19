@@ -1,0 +1,22 @@
+// NEXUSWAVE-STUDIO - overview of the nodes.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+
+import type { NodeState } from "../api/client";
+import type { Texts } from "../locales/index";
+
+export function Overview({ nodes, failed, texts }: { nodes: NodeState[]; failed: boolean; texts: Texts }) {
+  return (
+    <section className="nx-panel">
+      <h2 className="nx-title">{texts.nodes}</h2>
+      {failed ? <p role="alert">{texts.noServer}</p> : nodes.length === 0 ? <p>{texts.noNodes}</p> : null}
+      <ul>
+        {nodes.map((node) => (
+          <li key={node.node_id}>
+            <span>{node.node_id}</span>
+            <span>{node.online ? texts.online : texts.offline}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

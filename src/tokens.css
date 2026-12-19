@@ -1,0 +1,39 @@
+/* NEXUSWAVE-STUDIO - colour tokens: white, silver and blue. */
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later. */
+
+:root {
+  color-scheme: dark;
+  --nx-bg: #020817;
+  --nx-panel: #05132e;
+  --nx-navy: #0a2a5e;
+  --nx-blue-deep: #1d4ed8;
+  --nx-blue: #0284c7;
+  --nx-blue-bright: #38bdf8;
+  --nx-blue-soft: #bae6fd;
+  --nx-silver: #e2e8f0;
+  --nx-silver-mid: #94a3b8;
+  --nx-silver-dark: #475569;
+  --nx-white: #f8fafc;
+  --nx-text: var(--nx-white);
+  --nx-accent: var(--nx-blue-bright);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --nx-bg: #f8fafc;
+    --nx-panel: #ffffff;
+    --nx-navy: #e2e8f0;
+    --nx-text: #020817;
+    --nx-accent: var(--nx-blue-deep);
+    --nx-silver: #475569;
+  }
+}
+
+body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: system-ui, "Segoe UI", sans-serif; }
+.nx-panel { background: var(--nx-panel); border: 1px solid var(--nx-silver-mid); border-radius: 0.75rem; padding: 1rem; }
+.nx-title { color: var(--nx-accent); margin: 0 0 0.5rem; }
+
+main { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--nx-silver-mid); }
