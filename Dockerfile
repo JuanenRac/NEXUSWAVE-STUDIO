@@ -1,5 +1,5 @@
 # NEXUSWAVE-STUDIO static web build. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
-FROM node:24-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
