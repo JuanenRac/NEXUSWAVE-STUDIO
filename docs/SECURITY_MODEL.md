@@ -4,6 +4,10 @@ Studio only talks to its own origin, which forwards to the server. A server can 
 
 An account signs in from the accounts panel. The session token, like the typed tokens, is kept in the memory of the page only: reloading signs out. Passwords are sent to the server and never kept; without HTTPS they travel in clear.
 
+## System panel
+
+The log and the diagnostics file are read with the token of an administrator or technician and stay in the page until it is closed; a download is made in the browser. The diagnostics file is cleaned by the server. The restart button appears only when the server has restarting switched on, and asks first.
+
 ## Second factor in the page
 
 The QR code of a new secret is made in the browser; the secret is sent to no other service. The secret and the recovery codes stay only in the memory of the page and are dropped when the person confirms, signs out or closes it. A recovery code goes in the same field as the code of the application at sign in and works once.
