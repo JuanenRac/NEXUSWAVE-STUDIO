@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- README (eight languages): describe the accounts panel, the updates panel and the colour themes, and say what has not been tried in a browser.
+
+
 - Second factor: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a NEXUSWAVE-SERVER that has them.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - Accounts panel in the eight languages: sign in (with a second factor code when the account has one), change the password, turn the second factor on or off, and, by role, manage accounts, read the audit log and download or restore an encrypted backup. A signed in administrator or technician uses the update panel without typing the administrator token. It needs the matching NEXUSWAVE-SERVER change; not tried in a browser against it.

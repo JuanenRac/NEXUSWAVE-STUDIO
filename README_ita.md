@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**A che punto è:** versione 0.0.2. Oltre allo scheletro ci sono i primi pezzi della catena audio, provati solo con test automatici e in simulazione; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
+**A che punto è:** versione 0.0.2. Oltre allo scheletro ci sono i primi pezzi della catena audio, account facoltativi e aggiornamenti disattivati per impostazione predefinita, provati solo con test automatici e in simulazione; le altre funzioni qui sotto sono previste. Nulla è stato provato su hardware reale.
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto.
+La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto. Con un server che richiede un token di lettura, lo chiede alla persona e lo tiene solo nella memoria della pagina. Ha un pannello degli account (accesso con secondo fattore facoltativo e, secondo il ruolo, gestione degli account, lettura del registro di audit, salvataggio o ripristino di un backup cifrato) e un pannello degli aggiornamenti per l'amministratore, che richiede gli aggiornamenti attivati nel server, dove sono disattivati per impostazione predefinita. I temi colore si scelgono nell'intestazione. I pannelli di account e aggiornamenti non sono stati provati in un browser con il server, e dei temi è stato visto solo quello del marchio.
 
 ## Schermate
 
@@ -65,7 +65,7 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 
 | Area | Stato | Cosa significa |
 |---|---|---|
-| Software | 🟠 | Scritto in parte: lo stato della catena audio è fatto e provato in simulazione; le altre funzioni previste non sono scritte. |
+| Software | 🟠 | Scritto in parte: lo stato della catena audio, il token di lettura, gli account e gli aggiornamenti sono scritti e provati solo con test e in simulazione; altre funzioni previste non sono scritte. |
 | Test | 🟠 | Test automatici con dati sintetici e sostituti; nessun apparecchio reale, nessun broker reale e nessun browser. |
 | Hardware | 🔴 | Nulla è stato eseguito su hardware reale. |
 | Documentazione | 🟠 | Otto README e prime note; crescerà con il codice. |
@@ -74,7 +74,7 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 
 - Panoramica dei nodi e del loro stato
 - Configurazione e comandi con conferma
-- Otto lingue, aspetto chiaro e scuro
+- Otto lingue e temi colore, chiari, scuri e ad alto contrasto
 
 ## Architettura
 

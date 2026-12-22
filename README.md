@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Where it stands:** version 0.0.2. Beyond the skeleton there are the first pieces of the audio chain, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.2. Beyond the skeleton there are the first pieces of the audio chain, optional accounts and updates that are off by default, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below.
+The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below. With a server that asks for a read token, it asks the person for it and keeps it only in the memory of the page. It has an accounts panel (sign in with an optional second factor and, by role, manage accounts, read the audit log and save or restore an encrypted backup) and an updates panel for the administrator, which needs updates switched on in the server, where they are off by default. Colour themes are chosen in the header. The accounts and updates panels have not been tried in a browser against the server, and of the themes only the brand one has been seen.
 
 ## Screenshots
 
@@ -65,7 +65,7 @@ The browser console to manage one or several nodes through the server. Nodes kee
 
 | Area | State | What it means here |
 |---|---|---|
-| Software | 🟠 | Partly written: the audio chain status is done and tried in simulation; the rest of the planned features are not written. |
+| Software | 🟠 | Partly written: the audio chain status, the read token, accounts and updates are written and tried only with tests and in simulation; other planned features are not written. |
 | Tests | 🟠 | Automated tests with synthetic data and stand-ins; no real equipment, no real broker and no browser. |
 | Hardware | 🔴 | Nothing has run on real hardware. |
 | Documentation | 🟠 | Eight READMEs and first notes; it will grow with the code. |
@@ -74,7 +74,7 @@ The browser console to manage one or several nodes through the server. Nodes kee
 
 - Overview of the nodes and their health
 - Configuration and commands with confirmation
-- Eight languages and a light and dark look
+- Eight languages and colour themes, light, dark and high contrast
 
 ## Architecture
 

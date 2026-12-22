@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ponto da situação:** versão 0.0.2. Para além do esqueleto, existem as primeiras peças da cadeia de áudio, experimentadas apenas com testes automáticos e em simulação; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
+**Ponto da situação:** versão 0.0.2. Além do esqueleto há as primeiras peças da cadeia de áudio, contas opcionais e atualizações desligadas por predefinição, experimentadas apenas com testes automáticos e em simulação; as restantes funções abaixo estão previstas. Nada foi experimentado em hardware real.
 
 ## Resumo
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-A consola no navegador para gerir um ou vários nós através do servidor. Os nós mantêm a sua autonomia. Hoje mostra o estado do servidor e a lista de nós. Tem também uma vista da cadeia de áudio, lida do servidor com um intervalo definido num ficheiro de definições (cinco segundos por predefinição, nunca abaixo de um), com os valores simulados pelo servidor marcados como simulados; os seus erros de API trazem o estado HTTP e o código do servidor. Só foi aberta num navegador sem janela, para fazer as capturas abaixo.
+A consola no navegador para gerir um ou vários nós através do servidor. Os nós mantêm a sua autonomia. Hoje mostra o estado do servidor e a lista de nós. Tem também uma vista da cadeia de áudio, lida do servidor com um intervalo definido num ficheiro de definições (cinco segundos por predefinição, nunca abaixo de um), com os valores simulados pelo servidor marcados como simulados; os seus erros de API trazem o estado HTTP e o código do servidor. Só foi aberta num navegador sem janela, para fazer as capturas abaixo. Com um servidor que pede um token de leitura, pede-o à pessoa e guarda-o apenas na memória da página. Tem um painel de contas (início de sessão com segundo fator opcional e, conforme a função, gerir contas, ler o registo de auditoria e guardar ou repor uma cópia cifrada) e um painel de atualizações para o administrador, que precisa das atualizações ligadas no servidor, onde estão desligadas por predefinição. Os temas de cor escolhem-se no cabeçalho. Os painéis de contas e de atualizações não foram experimentados num navegador com o servidor e, dos temas, só se viu o da marca.
 
 ## Capturas de ecrã
 
@@ -65,7 +65,7 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 
 | Área | Estado | O que significa aqui |
 |---|---|---|
-| Software | 🟠 | Escrito em parte: o estado da cadeia de áudio está feito e experimentado em simulação; as restantes funções previstas não estão escritas. |
+| Software | 🟠 | Escrito em parte: o estado da cadeia de áudio, o token de leitura, as contas e as atualizações estão escritos e experimentados apenas com testes e em simulação; outras funções previstas não estão escritas. |
 | Testes | 🟠 | Testes automáticos com dados sintéticos e dobles; sem equipamento real, sem broker real e sem navegador. |
 | Hardware | 🔴 | Nada correu em hardware real. |
 | Documentação | 🟠 | Oito README e primeiras notas; crescerá com o código. |
@@ -74,7 +74,7 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 
 - Visão geral dos nós e da sua saúde
 - Configuração e comandos com confirmação
-- Oito idiomas, tema claro e escuro
+- Oito idiomas e temas de cor, claros, escuros e de alto contraste
 
 ## Arquitetura
 
