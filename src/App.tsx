@@ -2,10 +2,12 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 import { useEffect, useState } from "react";
+import type { Session } from "./api/accounts";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
+import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
 import { Overview } from "./views/Overview";
@@ -21,6 +23,9 @@ export function App() {
   // Memory only: reloading the page asks for it again.
   const [token, setToken] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
+  // Memory only too: an account signed in on this page. Its token also serves for the reads.
+  const [session, setSession] = useState<Session | null>(null);
+  const readWith = session?.token ?? token;
   const texts = LANGUAGES[language];
 
   useEffect(() => {
@@ -33,12 +38,13 @@ export function App() {
         // What was read with a token is not left on the screen.
         setNodes([]);
         setChain({ simulated: false, nodes: [] });
-        if (token !== null) setToken(null);
+        if (session !== null) setSession(null);
+        else if (token !== null) setToken(null);
       }
       return state;
     };
     const load = () => {
-      void fetchNodes(fetch, token).then(
+      void fetchNodes(fetch, readWith).then(
         (list) => {
           if (!active) return;
           setNodes(list);
@@ -46,7 +52,7 @@ export function App() {
         },
         (failure) => active && setNodesState(failed(failure)),
       );
-      void fetchChain(fetch, token).then(
+      void fetchChain(fetch, readWith).then(
         (status) => {
           if (!active) return;
           setChain(status);
@@ -61,7 +67,7 @@ export function App() {
       active = false;
       clearInterval(timer);
     };
-  }, [token]);
+  }, [readWith]);
 
   return (
     <main>
@@ -77,10 +83,11 @@ export function App() {
         </label>
         <ThemePicker language={language} />
       </header>
-      {refused || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
+      {(refused && session === null) || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
       <Overview nodes={nodes} state={nodesState} texts={texts} />
       <Chain chain={chain} state={chainState} texts={texts} />
-      <Updates texts={texts} />
+      <Accounts language={language} session={session} onSession={setSession} />
+      <Updates texts={texts} session={session} />
     </main>
   );
 }

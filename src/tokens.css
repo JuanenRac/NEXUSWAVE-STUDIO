@@ -64,3 +64,11 @@ li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bo
 [role="alert"] { color: var(--nx-error); border-left: 0.3rem double currentColor; padding-left: 0.5rem; }
 [role="alert"]::before { content: "\26A0  "; }
 [role="note"] { color: var(--nx-warn); border: 1px dashed currentColor; border-radius: 0.4rem; padding: 0.3rem 0.5rem; }
+
+/* The accounts panel: forms one under another, and a table that scrolls on a narrow screen. */
+.nx-panel form { margin: 0.5rem 0; }
+.nx-panel li { flex-wrap: wrap; gap: 0.4rem; }
+.nx-table { overflow-x: auto; }
+.nx-table table { border-collapse: collapse; width: 100%; }
+.nx-table th, .nx-table td { text-align: left; padding: 0.2rem 0.5rem; border-bottom: 1px solid var(--nx-line); }
+input, code { max-width: 100%; overflow-wrap: anywhere; }

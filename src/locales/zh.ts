@@ -73,5 +73,6 @@ const texts = {
   upRunning: "正在执行",
   upDone: "完成。",
   upReload: "请重新加载页面以查看新的 Studio。",
+  upForbidden: "您的角色无权执行此操作。",
 };
 export default texts;
