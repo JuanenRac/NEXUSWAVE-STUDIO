@@ -47,6 +47,16 @@ test("an error keeps its code and each has a sentence in the eight languages", a
   }
 });
 
+test("the recovery codes are read from the answers and an older server has none", async () => {
+  const { seen, api } = fake(200, { recovery_codes: ["AAAA-BBBB-CCCC-DDDD", 7] }, "word");
+  assert.deepEqual(await api.confirmSecondFactor("123456"), ["AAAA-BBBB-CCCC-DDDD"]);
+  assert.deepEqual(await api.renewRecoveryCodes("secret words here"), ["AAAA-BBBB-CCCC-DDDD"]);
+  assert.deepEqual(seen.map((call) => call.url), ["/api/v1/me/2fa/confirm", "/api/v1/me/2fa/recovery"]);
+  assert.equal(await fake(200, { recovery_codes_left: 4 }).api.recoveryLeft(), 4);
+  assert.equal(await fake(200, {}).api.recoveryLeft(), null);
+  assert.equal(accountFailure(new ApiError(409, "not_on")), "notOn");
+});
+
 test("answers outside the contract are read with safe values", () => {
   assert.equal(parseSession({ token: "t", name: "eva", role: "root" }), null);
   assert.deepEqual(parseAccounts({ users: [null, { name: "eva", role: "observer" }] }), [{ name: "eva", role: "observer", totp: false }]);
