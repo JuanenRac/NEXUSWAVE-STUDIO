@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
+import { refreshInterval } from "./config";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { Chain } from "./views/Chain";
 import { Overview } from "./views/Overview";
@@ -36,7 +37,7 @@ export function App() {
       );
     };
     void load();
-    const timer = setInterval(() => void load(), 5000);
+    const timer = setInterval(() => void load(), refreshInterval());
     return () => {
       active = false;
       clearInterval(timer);
