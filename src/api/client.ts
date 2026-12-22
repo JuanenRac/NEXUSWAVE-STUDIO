@@ -1,6 +1,26 @@
 // NEXUSWAVE-STUDIO - calls to the server.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
+/** The server answered with an error: the HTTP status and the error code it gave ("unknown" when it gave none). */
+export class ApiError extends Error {
+  constructor(readonly status: number, readonly code: string) {
+    super(`request failed with status ${status} (${code})`);
+    this.name = "ApiError";
+  }
+}
+
+async function ensureOk(response: Response): Promise<void> {
+  if (response.ok) return;
+  let code = "unknown";
+  try {
+    const found = ((await response.json()) as { error?: unknown } | null)?.error;
+    if (typeof found === "string") code = found;
+  } catch {
+    // the body is not JSON: the status is all there is
+  }
+  throw new ApiError(response.status, code);
+}
+
 export interface NodeState {
   node_id: string;
   last_message: string;
@@ -16,7 +36,7 @@ export function parseNodes(body: unknown): NodeState[] {
 
 export async function fetchNodes(fetcher: typeof fetch = fetch): Promise<NodeState[]> {
   const response = await fetcher("/api/v1/nodes");
-  if (!response.ok) throw new Error(`status ${response.status}`);
+  await ensureOk(response);
   return parseNodes(await response.json());
 }
 
@@ -61,6 +81,6 @@ export function parseChain(body: unknown): ChainStatus {
 
 export async function fetchChain(fetcher: typeof fetch = fetch): Promise<ChainStatus> {
   const response = await fetcher("/api/v1/chain");
-  if (!response.ok) throw new Error(`status ${response.status}`);
+  await ensureOk(response);
   return parseChain(await response.json());
 }
