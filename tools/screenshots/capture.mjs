@@ -3,11 +3,14 @@
 //
 // It starts NEXUSWAVE-SERVER with its simulated audio chain, sends it the heartbeats that NEXUSWAVE-TEST prints for two
 // simulated nodes, serves the built console with a proxy to that server and photographs it in a headless browser.
+// It then makes accounts for this run only and photographs the pages behind them: themes, accounts, second factor (its secret and
+// recovery codes covered), backup, audit log and updates (played by the simulator of the server).
 // Needs: npm ci and npm run build here, npm ci in the server, Python, and `npm install --no-save playwright` here.
 
 import { spawn, spawnSync } from "node:child_process";
-import { randomBytes } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { createHmac, randomBytes } from "node:crypto";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -21,11 +24,14 @@ const python = process.env.PYTHON ?? (process.platform === "win32" ? "py" : "pyt
 const serverPort = 18190;
 const serverUrl = `http://127.0.0.1:${serverPort}`;
 const token = randomBytes(24).toString("hex");
+const adminToken = randomBytes(24).toString("hex");
+const password = randomBytes(18).toString("base64url");
+const data = mkdtempSync(resolve(tmpdir(), "nexuswave-shots-"));
 
 const server = spawn(process.execPath, ["--import", "tsx", "src/server.ts"], {
   cwd: serverDir,
   stdio: "inherit",
-  env: { ...process.env, NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(serverPort), NEXUSWAVE_INGEST_TOKEN: token, NEXUSWAVE_SIMULATE_CHAIN: "1", NEXUSWAVE_MQTT_URL: "" },
+  env: { ...process.env, NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(serverPort), NEXUSWAVE_INGEST_TOKEN: token, NEXUSWAVE_SIMULATE_CHAIN: "1", NEXUSWAVE_MQTT_URL: "", NEXUSWAVE_DATA_DIR: data, NEXUSWAVE_ADMIN_TOKEN: adminToken, NEXUSWAVE_UPDATE_SIMULATE: "1" },
 });
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -45,6 +51,77 @@ async function heartbeat(node) {
   if (run.status !== 0) throw new Error(`simulator failed: ${run.stderr}`);
   const answer = await fetch(`${serverUrl}/api/v1/messages`, { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: run.stdout.trim() });
   if (answer.status !== 202) throw new Error(`the server refused the heartbeat: ${answer.status}`);
+}
+
+async function addAccount(name, role) {
+  const answer = await fetch(`${serverUrl}/api/v1/users`, { method: "POST", headers: { authorization: `Bearer ${adminToken}`, "content-type": "application/json" }, body: JSON.stringify({ name, role, password }) });
+  if (!answer.ok) throw new Error(`account ${name}: ${answer.status} ${await answer.text()}`);
+}
+
+/** The one-time code of a base32 secret, as an authenticator application computes it. */
+function oneTimeCode(secret) {
+  const bits = [...secret].map((letter) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(letter).toString(2).padStart(5, "0")).join("");
+  const key = Buffer.from(bits.match(/.{8}/g).map((byte) => Number.parseInt(byte, 2)));
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000)));
+  const mac = createHmac("sha1", key).update(counter).digest();
+  const offset = mac[mac.length - 1] & 15;
+  return String((mac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).padStart(6, "0");
+}
+
+/** Themes, accounts, second factor and updates. */
+async function pages() {
+  await addAccount("demo-admin", "admin");
+  await addAccount("demo-technician", "technician");
+  await addAccount("demo-observer", "observer");
+  const context = await browser.newContext({ viewport: { width: 1100, height: 700 }, colorScheme: "dark", locale: "en-GB" });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:4173/");
+  await page.getByRole("heading", { name: "ip-mpx-sim" }).waitFor();
+
+  const theme = page.locator("header select").nth(1);
+  for (const id of ["nexuswave-light", "forest", "contrast-dark"]) {
+    await theme.selectOption(id);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: resolve(output, `theme-${id}.png`) });
+  }
+  await theme.selectOption("nexuswave");
+
+  const accounts = page.locator("section", { has: page.getByRole("heading", { name: "Accounts", exact: true }) });
+  const updates = page.locator("section", { has: page.getByRole("heading", { name: "Updates", exact: true }) });
+  const picture = async (name, locator, ...secrets) => {
+    await page.waitForTimeout(400);
+    await locator.screenshot({ path: resolve(output, `${name}.png`), mask: secrets, maskColor: "#5e656e" });
+    console.log(`wrote docs/screenshots/${name}.png`);
+  };
+  await accounts.getByRole("button", { name: "Show" }).click();
+  await accounts.locator('input[name="name"]').first().fill("demo-admin");
+  await accounts.locator('input[name="password"]').first().fill(password);
+  await accounts.locator("form").first().locator('button[type="submit"]').click();
+  await accounts.locator("li", { hasText: "demo-observer" }).waitFor();
+  await accounts.locator("td").first().waitFor();
+  await picture("accounts", accounts);
+
+  // The second factor: what is secret is covered before the picture is taken.
+  const switchOn = accounts.locator("h3 + form", { has: page.getByRole("button", { name: "Turn on" }) });
+  await switchOn.locator('input[name="password"]').fill(password);
+  await switchOn.getByRole("button", { name: "Turn on" }).click();
+  const qr = accounts.getByRole("img", { name: "QR code for the authenticator application" });
+  await qr.waitFor();
+  const setup = accounts.locator("form", { has: page.locator('input[name="code"]') });
+  const secret = (await setup.locator("code").textContent()).trim();
+  await picture("two-factor-setup", setup, qr, setup.locator("code"), setup.locator("a"));
+  await setup.locator('input[name="code"]').fill(oneTimeCode(secret));
+  await setup.locator('button[type="submit"]').click();
+  const codes = accounts.locator("div", { has: page.locator("ul li code") }).last();
+  await codes.waitFor();
+  await picture("two-factor-recovery-codes", codes, codes.locator("li code"));
+
+  await updates.getByRole("button", { name: "Show" }).click();
+  await updates.getByRole("button", { name: "Check" }).first().click();
+  await updates.locator('input[name="confirm"]').waitFor();
+  await picture("updates", updates);
+  await context.close();
 }
 
 let web;
@@ -73,8 +150,10 @@ try {
     await context.close();
     console.log(`wrote docs/screenshots/${shot.file}`);
   }
+  await pages();
 } finally {
   await browser?.close();
   await web?.close();
   server.kill();
+  rmSync(data, { recursive: true, force: true, maxRetries: 10 });
 }
