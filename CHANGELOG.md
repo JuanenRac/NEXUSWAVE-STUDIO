@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Colour themes with a selector in the header: the brand theme (NEXUSWAVE: white, silver and blue) plus silver, ocean, forest, amber, violet, ruby and graphite, each dark and light, and two high contrast ones. "Follow the system" is the default and also answers the request of the system for more contrast. A test checks the contrast of every theme (WCAG AA; the high contrast ones AAA), and the states of the nodes and of the limiter have their own shape besides their colour. The choice is the only thing the page keeps in the storage of the browser; the read token stays in memory only. Texts in the eight languages. It has not been seen in a browser.
 - Studio works with a server that asks for a read token (`NEXUSWAVE_READ_TOKEN`): it shows a field for it when the server refuses a read, keeps it only in the memory of the page and sends it as a bearer header. A refused token is dropped at once, so it is not sent again, and a wrong token and too many wrong ones have their own texts in the eight languages. It has not been seen in a browser.
 - Screenshots of the console in the eight READMEs, taken from the running software against the server with simulated data (dark, light and phone width). `tools/screenshots/capture.mjs` and the `Screenshots` workflow take them again.
 
