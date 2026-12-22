@@ -37,7 +37,27 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has not been seen in a browser.
+The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/studio-dark.png" alt="Console in the dark look: node list and audio chain. Simulated data: the server's simulated chain and heartbeats from NEXUSWAVE-TEST." width="80%">
+</p>
+
+<p align="center"><em>Console in the dark look: node list and audio chain. Simulated data: the server's simulated chain and heartbeats from NEXUSWAVE-TEST.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-light.png" alt="The same screen in the light look, with simulated data." width="80%">
+</p>
+
+<p align="center"><em>The same screen in the light look, with simulated data.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-phone.png" alt="At the width of a phone, with simulated data." width="40%">
+</p>
+
+<p align="center"><em>At the width of a phone, with simulated data.</em></p>
 
 ## Project status
 

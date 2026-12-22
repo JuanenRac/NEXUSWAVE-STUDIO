@@ -37,7 +37,27 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE 是用于生成、处理、分发、监测和控制模拟调频广播的模块化平台，由节点、子系统和工具组成。它处理 MPX 基带信号，不产生也不放大射频。
 
-通过服务器管理一个或多个节点的浏览器控制台，节点保持自治。目前显示服务器状态和节点列表。 还有音频链视图，按设置文件中设定的间隔从服务器读取（默认五秒，绝不低于一秒），服务器模拟的数值会标注为模拟；API 错误带有 HTTP 状态和服务器错误码。尚未在浏览器中查看过。
+通过服务器管理一个或多个节点的浏览器控制台，节点保持自治。目前显示服务器状态和节点列表。 还有音频链视图，按设置文件中设定的间隔从服务器读取（默认五秒，绝不低于一秒），服务器模拟的数值会标注为模拟；API 错误带有 HTTP 状态和服务器错误码。目前仅在无界面浏览器中打开过，用于截取下方图片。
+
+## 界面截图
+
+<p align="center">
+  <img src="docs/screenshots/studio-dark.png" alt="深色外观的控制台：节点列表与音频链。数据为模拟：服务器的模拟链和 NEXUSWAVE-TEST 发出的心跳。" width="80%">
+</p>
+
+<p align="center"><em>深色外观的控制台：节点列表与音频链。数据为模拟：服务器的模拟链和 NEXUSWAVE-TEST 发出的心跳。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-light.png" alt="同一界面的浅色外观，数据为模拟。" width="80%">
+</p>
+
+<p align="center"><em>同一界面的浅色外观，数据为模拟。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-phone.png" alt="手机宽度下的显示，数据为模拟。" width="40%">
+</p>
+
+<p align="center"><em>手机宽度下的显示，数据为模拟。</em></p>
 
 ## 项目状态
 
