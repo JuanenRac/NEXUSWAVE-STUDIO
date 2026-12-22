@@ -37,7 +37,27 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. Non è stata vista in un browser.
+La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto.
+
+## Schermate
+
+<p align="center">
+  <img src="docs/screenshots/studio-dark.png" alt="Console in tema scuro: elenco dei nodi e catena audio. Dati simulati: la catena simulata del server e gli heartbeat di NEXUSWAVE-TEST." width="80%">
+</p>
+
+<p align="center"><em>Console in tema scuro: elenco dei nodi e catena audio. Dati simulati: la catena simulata del server e gli heartbeat di NEXUSWAVE-TEST.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-light.png" alt="La stessa schermata in tema chiaro, con dati simulati." width="80%">
+</p>
+
+<p align="center"><em>La stessa schermata in tema chiaro, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-phone.png" alt="Alla larghezza di un telefono, con dati simulati." width="40%">
+</p>
+
+<p align="center"><em>Alla larghezza di un telefono, con dati simulati.</em></p>
 
 ## Stato del progetto
 
