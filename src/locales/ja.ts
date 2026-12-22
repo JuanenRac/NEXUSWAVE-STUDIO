@@ -73,5 +73,6 @@ const texts = {
   upRunning: "実行中",
   upDone: "完了しました。",
   upReload: "新しい Studio を表示するにはページを再読み込みしてください。",
+  upForbidden: "このロールでは実行できません。",
 };
 export default texts;

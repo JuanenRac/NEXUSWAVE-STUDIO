@@ -6,6 +6,7 @@ import type { Texts } from "../locales/index";
 
 const CODES: Record<string, keyof Texts> = {
   unauthorized: "upWrongToken",
+  forbidden: "upForbidden",
   too_many_attempts: "tooManyAttempts",
   admin_disabled: "upNoAdmin",
   update_off: "upOff",

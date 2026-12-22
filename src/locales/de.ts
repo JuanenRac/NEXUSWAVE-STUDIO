@@ -73,5 +73,6 @@ const texts = {
   upRunning: "Läuft",
   upDone: "Fertig.",
   upReload: "Seite neu laden, um das neue Studio zu sehen.",
+  upForbidden: "Ihre Rolle erlaubt das nicht.",
 };
 export default texts;
