@@ -59,6 +59,48 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 
 <p align="center"><em>Alla larghezza di un telefono, con dati simulati.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti." width="70%">
+</p>
+
+<p align="center"><em>Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Attivazione del secondo fattore. Codice QR e segreto sono coperti." width="70%">
+</p>
+
+<p align="center"><em>Attivazione del secondo fattore. Codice QR e segreto sono coperti.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Codici di recupero, mostrati una sola volta (qui coperti)." width="70%">
+</p>
+
+<p align="center"><em>Codici di recupero, mostrati una sola volta (qui coperti).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Aggiornamenti con il simulatore del server: una versione inventata per la prova, verificata e in attesa." width="70%">
+</p>
+
+<p align="center"><em>Aggiornamenti con il simulatore del server: una versione inventata per la prova, verificata e in attesa.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="Il tema chiaro del marchio, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Il tema chiaro del marchio, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="Il tema Forest, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Il tema Forest, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Il tema scuro ad alto contrasto, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Il tema scuro ad alto contrasto, con dati simulati.</em></p>
+
 ## Stato del progetto
 
 🟢 Fatto e verificato · 🟡 Funziona con limiti noti · 🟠 Parziale o non verificato · 🔴 Non fatto

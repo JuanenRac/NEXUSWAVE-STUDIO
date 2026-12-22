@@ -59,6 +59,48 @@ La consola de navegador para gestionar uno o varios nodos a través del servidor
 
 <p align="center"><em>Al ancho de un teléfono, con datos simulados.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Cuentas, copia de seguridad y registro de auditoría, con un administrador creado para la captura. Las horas del registro van tapadas." width="70%">
+</p>
+
+<p align="center"><em>Cuentas, copia de seguridad y registro de auditoría, con un administrador creado para la captura. Las horas del registro van tapadas.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Activar el segundo factor. El código QR y el secreto van tapados." width="70%">
+</p>
+
+<p align="center"><em>Activar el segundo factor. El código QR y el secreto van tapados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Códigos de recuperación, que solo se muestran una vez (aquí tapados)." width="70%">
+</p>
+
+<p align="center"><em>Códigos de recuperación, que solo se muestran una vez (aquí tapados).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Actualizaciones contra el simulador del servidor: una versión inventada para la prueba, verificada y en espera." width="70%">
+</p>
+
+<p align="center"><em>Actualizaciones contra el simulador del servidor: una versión inventada para la prueba, verificada y en espera.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="El tema claro de la marca, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>El tema claro de la marca, con datos simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="El tema Forest, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>El tema Forest, con datos simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="El tema oscuro de alto contraste, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>El tema oscuro de alto contraste, con datos simulados.</em></p>
+
 ## Estado del proyecto
 
 🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer

@@ -59,6 +59,48 @@ The browser console to manage one or several nodes through the server. Nodes kee
 
 <p align="center"><em>At the width of a phone, with simulated data.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Accounts, backup and audit log, signed in as an administrator made for the capture. The times of the log are covered." width="70%">
+</p>
+
+<p align="center"><em>Accounts, backup and audit log, signed in as an administrator made for the capture. The times of the log are covered.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Turning on the second factor. The QR code and the secret are covered." width="70%">
+</p>
+
+<p align="center"><em>Turning on the second factor. The QR code and the secret are covered.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Recovery codes, shown only once (covered here)." width="70%">
+</p>
+
+<p align="center"><em>Recovery codes, shown only once (covered here).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Updates against the simulator of the server: a release made up for the trial, verified and waiting." width="70%">
+</p>
+
+<p align="center"><em>Updates against the simulator of the server: a release made up for the trial, verified and waiting.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="The light brand theme, with simulated data." width="70%">
+</p>
+
+<p align="center"><em>The light brand theme, with simulated data.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="The Forest theme, with simulated data." width="70%">
+</p>
+
+<p align="center"><em>The Forest theme, with simulated data.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="The dark high-contrast theme, with simulated data." width="70%">
+</p>
+
+<p align="center"><em>The dark high-contrast theme, with simulated data.</em></p>
+
 ## Project status
 
 🟢 Done and verified · 🟡 Works, with known limits · 🟠 Partly done or not verified yet · 🔴 Not done

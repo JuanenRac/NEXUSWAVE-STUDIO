@@ -59,6 +59,48 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 
 <p align="center"><em>In Telefonbreite, mit simulierten Daten.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt." width="70%">
+</p>
+
+<p align="center"><em>Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Einschalten des zweiten Faktors. QR-Code und Geheimnis sind abgedeckt." width="70%">
+</p>
+
+<p align="center"><em>Einschalten des zweiten Faktors. QR-Code und Geheimnis sind abgedeckt.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Wiederherstellungscodes, nur einmal angezeigt (hier abgedeckt)." width="70%">
+</p>
+
+<p align="center"><em>Wiederherstellungscodes, nur einmal angezeigt (hier abgedeckt).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Aktualisierungen mit dem Simulator des Servers: eine für den Versuch erfundene Version, geprüft und wartend." width="70%">
+</p>
+
+<p align="center"><em>Aktualisierungen mit dem Simulator des Servers: eine für den Versuch erfundene Version, geprüft und wartend.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="Das helle Markendesign, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Das helle Markendesign, mit simulierten Daten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="Das Design Forest, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Das Design Forest, mit simulierten Daten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Das dunkle Design mit hohem Kontrast, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Das dunkle Design mit hohem Kontrast, mit simulierten Daten.</em></p>
+
 ## Projektstatus
 
 🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden

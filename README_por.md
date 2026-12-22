@@ -59,6 +59,48 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 
 <p align="center"><em>À largura de um telemóvel, com dados simulados.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Contas, cópia de segurança e registo de auditoria, com um administrador criado para a captura. As horas do registo estão tapadas." width="70%">
+</p>
+
+<p align="center"><em>Contas, cópia de segurança e registo de auditoria, com um administrador criado para a captura. As horas do registo estão tapadas.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Ativar o segundo fator. O código QR e o segredo estão tapados." width="70%">
+</p>
+
+<p align="center"><em>Ativar o segundo fator. O código QR e o segredo estão tapados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Códigos de recuperação, mostrados uma única vez (aqui tapados)." width="70%">
+</p>
+
+<p align="center"><em>Códigos de recuperação, mostrados uma única vez (aqui tapados).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Atualizações com o simulador do servidor: uma versão inventada para o ensaio, verificada e à espera." width="70%">
+</p>
+
+<p align="center"><em>Atualizações com o simulador do servidor: uma versão inventada para o ensaio, verificada e à espera.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="O tema claro da marca, com dados simulados." width="70%">
+</p>
+
+<p align="center"><em>O tema claro da marca, com dados simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="O tema Forest, com dados simulados." width="70%">
+</p>
+
+<p align="center"><em>O tema Forest, com dados simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="O tema escuro de alto contraste, com dados simulados." width="70%">
+</p>
+
+<p align="center"><em>O tema escuro de alto contraste, com dados simulados.</em></p>
+
 ## Estado do projeto
 
 🟢 Feito e verificado · 🟡 Funciona, com limites conhecidos · 🟠 Feito em parte ou por verificar · 🔴 Por fazer

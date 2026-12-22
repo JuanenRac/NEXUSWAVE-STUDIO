@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Pictures of the accounts, the second factor (secrets covered), the updates and three themes, taken against the simulated server; the earlier pictures are taken again.
 ### Changed
 
 - README (eight languages): describe the accounts panel, the updates panel and the colour themes, and say what has not been tried in a browser.
