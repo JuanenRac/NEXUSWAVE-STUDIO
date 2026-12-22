@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server every five seconds, with the values the server simulates labelled as simulated; it has not been seen in a browser.
+The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has not been seen in a browser.
 
 ## Project status
 
