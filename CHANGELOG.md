@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Updates panel for the administrator: installed versions of the server and Studio, check of the newest GitHub release, upload of a signed package, installation after typing the program name, going back and the state of the job; texts in the eight languages. The administrator token is kept only in memory. nginx lets the package through. It needs the matching change of NEXUSWAVE-SERVER and has not been seen in a browser.
 - Studio works with a server that asks for a read token (`NEXUSWAVE_READ_TOKEN`): it shows a field for it when the server refuses a read, keeps it only in the memory of the page and sends it as a bearer header. A refused token is dropped at once, so it is not sent again, and a wrong token and too many wrong ones have their own texts in the eight languages. It has not been seen in a browser.
 - Screenshots of the console in the eight READMEs, taken from the running software against the server with simulated data (dark, light and phone width). `tools/screenshots/capture.mjs` and the `Screenshots` workflow take them again.
 
