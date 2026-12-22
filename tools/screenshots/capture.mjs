@@ -100,7 +100,8 @@ async function pages() {
   await accounts.locator("form").first().locator('button[type="submit"]').click();
   await accounts.locator("li", { hasText: "demo-observer" }).waitFor();
   await accounts.locator("td").first().waitFor();
-  await picture("accounts", accounts);
+  // The times of the audit log are the ones of this run: they are covered.
+  await picture("accounts", accounts, accounts.locator("td:first-child"));
 
   // The second factor: what is secret is covered before the picture is taken.
   const switchOn = accounts.locator("h3 + form", { has: page.getByRole("button", { name: "Turn on" }) });
