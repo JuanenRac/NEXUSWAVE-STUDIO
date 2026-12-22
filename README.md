@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Where it stands:** version 0.0.1 is a skeleton. What exists is a minimal structure with its tests; the features described below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.1. Beyond the skeleton there are the first pieces of the audio chain, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes.
+The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server every five seconds, with the values the server simulates labelled as simulated; it has not been seen in a browser.
 
 ## Project status
 
@@ -45,8 +45,8 @@ The browser console to manage one or several nodes through the server. Nodes kee
 
 | Area | State | What it means here |
 |---|---|---|
-| Software | 🟠 | A minimal skeleton; the planned features are not written. |
-| Tests | 🟠 | Tests cover only the skeleton. |
+| Software | 🟠 | Partly written: the audio chain status is done and tried in simulation; the rest of the planned features are not written. |
+| Tests | 🟠 | Automated tests with synthetic data and stand-ins; no real equipment, no real broker and no browser. |
 | Hardware | 🔴 | Nothing has run on real hardware. |
 | Documentation | 🟠 | Eight READMEs and first notes; it will grow with the code. |
 
