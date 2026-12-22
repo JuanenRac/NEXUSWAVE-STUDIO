@@ -14,7 +14,7 @@ export function Overview({ nodes, state, texts }: { nodes: NodeState[]; state: L
         {nodes.map((node) => (
           <li key={node.node_id}>
             <span>{node.node_id}</span>
-            <span>{node.online ? texts.online : texts.offline}</span>
+            <span data-state={node.online ? "online" : "offline"}>{node.online ? texts.online : texts.offline}</span>
           </li>
         ))}
       </ul>

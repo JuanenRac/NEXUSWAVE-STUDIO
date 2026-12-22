@@ -1,0 +1,326 @@
+[
+ {
+  "id": "nexuswave",
+  "family": "nexuswave",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#020817",
+   "panel": "#0A1A38",
+   "line": "#5B7399",
+   "text": "#F8FAFC",
+   "muted": "#B6C2D4",
+   "accent": "#38BDF8",
+   "onAccent": "#020817",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "nexuswave-light",
+  "family": "nexuswave",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#F8FAFC",
+   "panel": "#FFFFFF",
+   "line": "#6B7C93",
+   "text": "#020817",
+   "muted": "#475569",
+   "accent": "#1D4ED8",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "silver",
+  "family": "silver",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#0F1115",
+   "panel": "#1A1E25",
+   "line": "#737D8C",
+   "text": "#F4F6F8",
+   "muted": "#BAC2CD",
+   "accent": "#D5DCE6",
+   "onAccent": "#101318",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "silver-light",
+  "family": "silver",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#E9ECF0",
+   "panel": "#F7F8FA",
+   "line": "#666F7C",
+   "text": "#14171C",
+   "muted": "#454D59",
+   "accent": "#3F4B5C",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "ocean",
+  "family": "ocean",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#03161C",
+   "panel": "#08262F",
+   "line": "#3F7F8E",
+   "text": "#ECFBFF",
+   "muted": "#A5CDD6",
+   "accent": "#4FE0F0",
+   "onAccent": "#03161C",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "ocean-light",
+  "family": "ocean",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#EEF9FB",
+   "panel": "#FFFFFF",
+   "line": "#4E7E88",
+   "text": "#06232B",
+   "muted": "#355D66",
+   "accent": "#0B6573",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "forest",
+  "family": "forest",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#06150D",
+   "panel": "#0D2618",
+   "line": "#4A8260",
+   "text": "#EDFFF3",
+   "muted": "#A9D0B7",
+   "accent": "#6FE39A",
+   "onAccent": "#06150D",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "forest-light",
+  "family": "forest",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#F1F9F3",
+   "panel": "#FFFFFF",
+   "line": "#5A8268",
+   "text": "#0B2314",
+   "muted": "#3B5C47",
+   "accent": "#146A38",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "amber",
+  "family": "amber",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#181005",
+   "panel": "#2A1D0A",
+   "line": "#8F7137",
+   "text": "#FFF8E8",
+   "muted": "#DDC79A",
+   "accent": "#FFC24B",
+   "onAccent": "#1C1200",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "amber-light",
+  "family": "amber",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#FDF7EA",
+   "panel": "#FFFFFF",
+   "line": "#8A7240",
+   "text": "#261B03",
+   "muted": "#665222",
+   "accent": "#855500",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "violet",
+  "family": "violet",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#100A1F",
+   "panel": "#1D1236",
+   "line": "#7560AD",
+   "text": "#F6F0FF",
+   "muted": "#C4B4E6",
+   "accent": "#C4A6FF",
+   "onAccent": "#170B30",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "violet-light",
+  "family": "violet",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#F7F4FD",
+   "panel": "#FFFFFF",
+   "line": "#7C6BA8",
+   "text": "#1B1030",
+   "muted": "#54457A",
+   "accent": "#5B2DB0",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "ruby",
+  "family": "ruby",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#1B070C",
+   "panel": "#2E0E16",
+   "line": "#9C5262",
+   "text": "#FFF0F2",
+   "muted": "#E0B0B9",
+   "accent": "#FF97A8",
+   "onAccent": "#2A0610",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "ruby-light",
+  "family": "ruby",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#FDF3F4",
+   "panel": "#FFFFFF",
+   "line": "#9A6872",
+   "text": "#2A0A11",
+   "muted": "#6D3A44",
+   "accent": "#A3163A",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "graphite",
+  "family": "graphite",
+  "mode": "dark",
+  "highContrast": false,
+  "colors": {
+   "bg": "#111111",
+   "panel": "#1C1C1C",
+   "line": "#757575",
+   "text": "#F2F2F2",
+   "muted": "#BDBDBD",
+   "accent": "#E6E6E6",
+   "onAccent": "#111111",
+   "ok": "#5EE08F",
+   "warn": "#FFC857",
+   "error": "#FF9C9C"
+  }
+ },
+ {
+  "id": "graphite-light",
+  "family": "graphite",
+  "mode": "light",
+  "highContrast": false,
+  "colors": {
+   "bg": "#F2F2F2",
+   "panel": "#FFFFFF",
+   "line": "#6E6E6E",
+   "text": "#111111",
+   "muted": "#4A4A4A",
+   "accent": "#262626",
+   "onAccent": "#FFFFFF",
+   "ok": "#14653A",
+   "warn": "#7A4D00",
+   "error": "#A8101C"
+  }
+ },
+ {
+  "id": "contrast-dark",
+  "family": "contrast",
+  "mode": "dark",
+  "highContrast": true,
+  "colors": {
+   "bg": "#000000",
+   "panel": "#000000",
+   "line": "#FFFFFF",
+   "text": "#FFFFFF",
+   "muted": "#E6E6E6",
+   "accent": "#FFE600",
+   "onAccent": "#000000",
+   "ok": "#00FF85",
+   "warn": "#FFD500",
+   "error": "#FF9D9D"
+  }
+ },
+ {
+  "id": "contrast-light",
+  "family": "contrast",
+  "mode": "light",
+  "highContrast": true,
+  "colors": {
+   "bg": "#FFFFFF",
+   "panel": "#FFFFFF",
+   "line": "#000000",
+   "text": "#000000",
+   "muted": "#1A1A1A",
+   "accent": "#00247D",
+   "onAccent": "#FFFFFF",
+   "ok": "#004D1F",
+   "warn": "#5C3A00",
+   "error": "#8B0000"
+  }
+ }
+]
