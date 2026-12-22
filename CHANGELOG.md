@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Manual build workflow (`.github/workflows/package-build.yml`): nexuswave-studio-<version>.tgz (dist, nginx, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
+
 - Tests of the load states with fake answers and no network: an error status is a server error, a refused connection, a timeout or an abort is offline, bodies that are not JSON or not objects, error codes that are not text, values JSON cannot carry (not a number, infinity) and the inclusive limits of the chain fields; every state has its own text in the eight languages.
 
 - The node overview and the audio chain view tell apart four states instead of two: loading (before the first answer), ready, server error (the server answered with an error) and offline (the server could not be reached), each with its own text in the eight languages. It has not been seen in a browser.
