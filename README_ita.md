@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server ogni cinque secondi, con i valori simulati dal server indicati come simulati; non è stata vista in un browser.
+La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. Non è stata vista in un browser.
 
 ## Stato del progetto
 

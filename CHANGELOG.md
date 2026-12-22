@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages) regenerated from the shared source: the overview now states the refresh interval read from a settings file and the typed API errors.
 - The refresh interval of the console is read from `src/studio.config.json` (`refreshMs`, default 5000, and `minRefreshMs`, default 1000, under which it never goes) instead of being fixed in the code; a bad value falls back to the minimum.
 - The client raises an `ApiError` with the HTTP status and the error code the server gave (`unknown` when there is none), as the SDK does, instead of a bare message. Tests without network cover both.
 
