@@ -1,12 +1,19 @@
 # Screenshots
 
-The pictures in `docs/screenshots/` are taken from the running software: the built console in a headless browser, served with a proxy to NEXUSWAVE-SERVER with `NEXUSWAVE_SIMULATE_CHAIN=1`. The two nodes of the list come from the heartbeats that NEXUSWAVE-TEST prints. All the values are simulated.
+The pictures in `docs/screenshots/` are taken from the running software: the built console in a headless browser, served with a proxy to NEXUSWAVE-SERVER with `NEXUSWAVE_SIMULATE_CHAIN=1`, with a temporary data folder and `NEXUSWAVE_UPDATE_SIMULATE=1`. The two nodes of the list come from the heartbeats that NEXUSWAVE-TEST prints. All the values are simulated.
 
 | File | What it shows |
 |---|---|
 | `studio-dark.png` | Node list and audio chain, dark look |
 | `studio-light.png` | The same, light look |
 | `studio-phone.png` | The same at the width of a phone |
+| `accounts.png` | Accounts, backup and audit log of an administrator; the times of the log covered |
+| `two-factor-setup.png` | Turning on the second factor; the QR code and the secret covered |
+| `two-factor-recovery-codes.png` | The recovery codes, covered |
+| `updates.png` | A release verified and waiting, played by the update simulator of the server |
+| `theme-nexuswave-light.png`, `theme-forest.png`, `theme-contrast-dark.png` | Other themes |
+
+The accounts, the password and the administrator token exist only during the run.
 
 ## Taking them again
 

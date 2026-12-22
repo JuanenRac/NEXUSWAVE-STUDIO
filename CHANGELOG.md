@@ -5,6 +5,7 @@
 - System panel for an administrator or technician: health of the server, its log (view and download), a diagnostics file without secrets and, when the server allows it, a restart with confirmation. Help and about panel. Eight languages and tests. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.
 ### Changed
 
+- Pictures of the accounts, the second factor (secrets covered), the updates and three themes, taken against the simulated server; the earlier pictures are taken again.
 - README (eight languages): describe the accounts panel, the updates panel and the colour themes, and say what has not been tried in a browser.
 
 

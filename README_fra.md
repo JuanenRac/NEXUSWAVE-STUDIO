@@ -59,6 +59,48 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 
 <p align="center"><em>À la largeur d'un téléphone, avec des données simulées.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Comptes, sauvegarde et journal, avec un administrateur créé pour la capture. Les heures du journal sont masquées." width="70%">
+</p>
+
+<p align="center"><em>Comptes, sauvegarde et journal, avec un administrateur créé pour la capture. Les heures du journal sont masquées.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Activation du second facteur. Le code QR et le secret sont masqués." width="70%">
+</p>
+
+<p align="center"><em>Activation du second facteur. Le code QR et le secret sont masqués.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Codes de récupération, affichés une seule fois (masqués ici)." width="70%">
+</p>
+
+<p align="center"><em>Codes de récupération, affichés une seule fois (masqués ici).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Mises à jour avec le simulateur du serveur : une version inventée pour l'essai, vérifiée et en attente." width="70%">
+</p>
+
+<p align="center"><em>Mises à jour avec le simulateur du serveur : une version inventée pour l'essai, vérifiée et en attente.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="Le thème clair de la marque, avec des données simulées." width="70%">
+</p>
+
+<p align="center"><em>Le thème clair de la marque, avec des données simulées.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="Le thème Forest, avec des données simulées." width="70%">
+</p>
+
+<p align="center"><em>Le thème Forest, avec des données simulées.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Le thème sombre à contraste élevé, avec des données simulées." width="70%">
+</p>
+
+<p align="center"><em>Le thème sombre à contraste élevé, avec des données simulées.</em></p>
+
 ## État du projet
 
 🟢 Fait et vérifié · 🟡 Fonctionne avec des limites connues · 🟠 Partiel ou non vérifié · 🔴 Pas fait

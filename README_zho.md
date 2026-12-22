@@ -59,6 +59,48 @@ NEXUSWAVE 是用于生成、处理、分发、监测和控制模拟调频广播�
 
 <p align="center"><em>手机宽度下的显示，数据为模拟。</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="以为截图创建的管理员登录后的账户、备份和审计日志。日志时间已遮盖。" width="70%">
+</p>
+
+<p align="center"><em>以为截图创建的管理员登录后的账户、备份和审计日志。日志时间已遮盖。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="启用第二因素验证。二维码和密钥已遮盖。" width="70%">
+</p>
+
+<p align="center"><em>启用第二因素验证。二维码和密钥已遮盖。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="仅显示一次的恢复代码（此处已遮盖）。" width="70%">
+</p>
+
+<p align="center"><em>仅显示一次的恢复代码（此处已遮盖）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="使用服务器模拟器的更新页面：为试验虚构的版本，已校验、等待安装。" width="70%">
+</p>
+
+<p align="center"><em>使用服务器模拟器的更新页面：为试验虚构的版本，已校验、等待安装。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="品牌浅色主题，数据为模拟。" width="70%">
+</p>
+
+<p align="center"><em>品牌浅色主题，数据为模拟。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="Forest 主题，数据为模拟。" width="70%">
+</p>
+
+<p align="center"><em>Forest 主题，数据为模拟。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="深色高对比度主题，数据为模拟。" width="70%">
+</p>
+
+<p align="center"><em>深色高对比度主题，数据为模拟。</em></p>
+
 ## 项目状态
 
 🟢 已完成并验证 · 🟡 可用但有已知限制 · 🟠 部分完成或未验证 · 🔴 未完成
