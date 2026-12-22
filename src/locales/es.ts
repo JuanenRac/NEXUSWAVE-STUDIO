@@ -74,5 +74,7 @@ const texts = {
   upDone: "Hecho.",
   upReload: "Recarga la página para ver el Studio nuevo.",
   upForbidden: "Tu rol no permite esto.",
+  signInFirst: "Inicia sesión para ver los nodos y la cadena de audio.",
+  haveReadToken: "Tengo un token de lectura",
 };
 export default texts;

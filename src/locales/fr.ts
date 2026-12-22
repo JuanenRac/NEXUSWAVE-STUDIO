@@ -74,5 +74,7 @@ const texts = {
   upDone: "Terminé.",
   upReload: "Rechargez la page pour voir le nouveau Studio.",
   upForbidden: "Votre rôle ne le permet pas.",
+  signInFirst: "Connectez-vous pour voir les nœuds et la chaîne audio.",
+  haveReadToken: "J’ai un jeton de lecture",
 };
 export default texts;

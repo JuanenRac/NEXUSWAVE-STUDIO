@@ -7,6 +7,7 @@ import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
+import { loadLanguage, saveLanguage } from "./theme/store";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
@@ -15,7 +16,7 @@ import { ReadToken } from "./views/ReadToken";
 import { Updates } from "./views/Updates";
 
 export function App() {
-  const [language, setLanguage] = useState<Language>(() => pickLanguage(navigator.language));
+  const [language, setLanguage] = useState<Language>(() => pickLanguage(loadLanguage() ?? navigator.language));
   const [nodes, setNodes] = useState<NodeState[]>([]);
   const [nodesState, setNodesState] = useState<LoadState>("loading");
   const [chain, setChain] = useState<ChainStatus>({ simulated: false, nodes: [] });
@@ -27,6 +28,18 @@ export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const readWith = session?.token ?? token;
   const texts = LANGUAGES[language];
+  // The server asks who is reading and nothing has been given yet: signing in comes first.
+  const gate = refused && session === null && token === null;
+  // A read token was typed and the server did not take it.
+  const [tried, setTried] = useState(false);
+  const useReadToken = (value: string | null) => {
+    setTried(value !== null);
+    setToken(value);
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     let active = true;
@@ -75,7 +88,10 @@ export function App() {
         <h1 className="nx-title">NEXUSWAVE Studio</h1>
         <label>
           {texts.language}{" "}
-          <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
+          <select value={language} onChange={(event) => {
+              saveLanguage(event.target.value);
+              setLanguage(event.target.value as Language);
+            }}>
             {Object.keys(LANGUAGES).map((code) => (
               <option key={code} value={code}>{code}</option>
             ))}
@@ -83,11 +99,20 @@ export function App() {
         </label>
         <ThemePicker language={language} />
       </header>
-      {(refused && session === null) || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
-      <Overview nodes={nodes} state={nodesState} texts={texts} />
-      <Chain chain={chain} state={chainState} texts={texts} />
-      <Accounts language={language} session={session} onSession={setSession} />
-      <Updates texts={texts} session={session} />
+      {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
+      {token !== null ? <ReadToken key="token" inUse onChange={useReadToken} texts={texts} /> : null}
+      {gate ? null : <Overview key="overview" nodes={nodes} state={nodesState} texts={texts} />}
+      {gate ? null : <Chain key="chain" chain={chain} state={chainState} texts={texts} />}
+      {/* Keyed: it keeps what was typed and its messages when the rest of the page appears around it. */}
+      <Accounts key="accounts" language={language} session={session} onSession={setSession} required={gate} />
+      {gate ? (
+        <details key="read-token" open={tried}>
+          <summary>{texts.haveReadToken}</summary>
+          {tried ? <p role="alert">{texts.unauthorized}</p> : null}
+          <ReadToken inUse={false} onChange={useReadToken} texts={texts} />
+        </details>
+      ) : null}
+      {gate ? null : <Updates key="updates" texts={texts} session={session} />}
     </main>
   );
 }

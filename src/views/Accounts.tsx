@@ -12,6 +12,8 @@ interface Props {
   language: Language;
   session: Session | null;
   onSession: (session: Session | null) => void;
+  /** Nothing can be seen without signing in: the panel opens by itself. */
+  required?: boolean;
 }
 
 /** The fields of a form, which is emptied at once: what was typed stays only in the memory of the page. */
@@ -31,9 +33,12 @@ function download(name: string, content: unknown): void {
   URL.revokeObjectURL(url);
 }
 
-export function Accounts({ language, session, onSession }: Props) {
+export function Accounts({ language, session, onSession, required = false }: Props) {
   const t = ACCOUNT_TEXTS[language];
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (required) setOpen(true);
+  }, [required]);
   const [message, setMessage] = useState<AccountText | null>(null);
   const [busy, setBusy] = useState(false);
   const [needsCode, setNeedsCode] = useState(false);
@@ -246,7 +251,8 @@ export function Accounts({ language, session, onSession }: Props) {
                   </li>
                 ))}
               </ul>
-              <form autoComplete="off" onSubmit={(event) => { const field = take(event); act(() => api.add(field("name").trim(), field("password"), field("role") as Role)); }}>
+              {/* Keyed: the role offered is set when the form is made, and the first account is an administrator. */}
+              <form key={accounts?.length === 0 ? "first" : "next"} autoComplete="off" onSubmit={(event) => { const field = take(event); act(() => api.add(field("name").trim(), field("password"), field("role") as Role)); }}>
                 <h3>{t.newAccount}</h3>
                 <label>{t.name} <input name="name" autoComplete="off" required pattern="[a-z0-9][a-z0-9._\-]{0,31}" /></label>{" "}
                 {password("password", t.password)}{" "}

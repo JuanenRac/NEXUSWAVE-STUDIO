@@ -1,0 +1,103 @@
+// NEXUSWAVE-STUDIO - browser tests: themes, the eight languages and narrow windows.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+import { devices, expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { startStack, type Stack } from "../stack";
+
+const themes = JSON.parse(readFileSync(new URL("../../src/theme/themes.json", import.meta.url), "utf8")) as { id: string; colors: { bg: string } }[];
+const LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"];
+const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
+
+let stack: Stack;
+test.beforeAll(async ({ browser }) => {
+  stack = await startStack();
+  const context = await browser.newContext({ ignoreHTTPSErrors: true });
+  const headers = { authorization: `Bearer ${stack.adminToken}` };
+  // The longest name the server takes, to see that it does not push the page wider than the window.
+  for (const [name, role] of [["boss", "admin"], ["a-technician-with-a-long-name.01", "technician"]]) {
+    expect((await context.request.post(`${stack.url}/api/v1/users`, { headers, data: { name, password: PASSWORD, role } })).status()).toBe(201);
+  }
+  await context.close();
+});
+test.afterAll(async () => {
+  await stack?.stop();
+});
+
+/** How many pixels the page is wider than the window, and the first element that sticks out. */
+// Measured against the window asked for: a phone zooms out to fit a page that is too wide, and then nothing seems to stick out.
+const overflow = (page: Page) => page.evaluate((width) => {
+  if (document.documentElement.scrollWidth <= width) return "";
+  const out = [...document.querySelectorAll("body *")].filter((element) => !element.closest(".nx-table") && element.getBoundingClientRect().right > width + 0.5);
+  return `${document.documentElement.scrollWidth - width}px: ${out.slice(0, 3).map((element) => element.outerHTML.slice(0, 120)).join(" | ")}`;
+}, page.viewportSize()!.width);
+
+async function signInAndOpenAll(page: Page) {
+  await page.goto(stack.url);
+  await page.locator('input[name="name"]').fill("boss");
+  await page.locator('form:has(input[name="name"]) input[name="password"]').fill(PASSWORD);
+  await page.locator('form:has(input[name="name"]) button[type="submit"]').click();
+  await expect(page.locator("tbody tr").first()).toBeVisible();
+  await expect(page.locator(".nx-chain-node").first()).toBeVisible();
+  await page.locator("section:last-of-type > button[aria-expanded=false]").click();
+  await expect(page.locator('select[name="component"]')).toBeVisible();
+}
+
+test("every theme paints the page and the choice is kept", async ({ page }) => {
+  await page.goto(stack.url);
+  const picker = page.locator("header select").nth(1);
+  for (const theme of themes) {
+    await picker.selectOption(theme.id);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme.id);
+    await expect(page.locator("body")).toHaveCSS("background-color", rgb(theme.colors.bg));
+  }
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", themes.at(-1)!.id);
+});
+
+test("each of the eight languages is shown, said to the browser and kept", async ({ page }) => {
+  await page.goto(stack.url);
+  const picker = page.locator("header select").first();
+  const seen = new Set<string>();
+  for (const language of LANGUAGES) {
+    await picker.selectOption(language);
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    seen.add(await page.locator("main").innerText());
+  }
+  expect(seen.size).toBe(LANGUAGES.length);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt");
+  await expect(picker).toHaveValue("pt");
+});
+
+test("the language of the browser is the one of a first visit", async ({ browser }) => {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, locale: "ja-JP" });
+  const page = await context.newPage();
+  await page.goto(stack.url);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await context.close();
+});
+
+for (const [label, options] of [
+  ["a narrow window", { viewport: { width: 480, height: 800 } }],
+  ["a phone", { ...devices["Pixel 7"], defaultBrowserType: undefined }],
+  ["the narrowest phone", { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }],
+] as const) {
+  test(`${label}: signing in and every panel fit in all the languages`, async ({ browser }) => {
+    const context = await browser.newContext({ ...options, ignoreHTTPSErrors: true, locale: "en-US" });
+    const page = await context.newPage();
+    await page.goto(stack.url);
+    await expect(page.locator('input[name="name"]')).toBeVisible();
+    for (const language of LANGUAGES) {
+      await page.locator("header select").first().selectOption(language);
+      expect(await overflow(page), `signed out, ${language}`).toBe("");
+    }
+    await page.locator("header select").first().selectOption("en");
+    await signInAndOpenAll(page);
+    for (const language of LANGUAGES) {
+      await page.locator("header select").first().selectOption(language);
+      expect(await overflow(page), `signed in, ${language}`).toBe("");
+    }
+    await context.close();
+  });
+}

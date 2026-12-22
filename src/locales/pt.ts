@@ -74,5 +74,7 @@ const texts = {
   upDone: "Concluído.",
   upReload: "Recarregue a página para ver o novo Studio.",
   upForbidden: "A sua função não permite isto.",
+  signInFirst: "Inicie sessão para ver os nós e a cadeia de áudio.",
+  haveReadToken: "Tenho um token de leitura",
 };
 export default texts;

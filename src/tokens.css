@@ -36,7 +36,8 @@ body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: 
 .nx-panel { background: var(--nx-panel); border: 1px solid var(--nx-line); border-radius: 0.75rem; padding: 1rem; }
 .nx-title { color: var(--nx-accent); margin: 0 0 0.5rem; }
 
-main { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1rem; }
+/* The column may be narrower than its content: a wide table scrolls inside its panel instead of widening the page. */
+main { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 header h1 { flex: 1 0 100%; }
 input, select, button { font: inherit; color: var(--nx-text); background: var(--nx-panel); border: 1px solid var(--nx-line); border-radius: 0.4rem; padding: 0.25rem 0.5rem; }
