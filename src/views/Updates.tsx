@@ -5,16 +5,24 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { ApiError, cleanToken } from "../api/client";
 import { COMPONENTS, signatureHeader, UpdateApi, type Component, type UpdateStatus } from "../api/update";
 import { refreshInterval } from "../config";
+import type { Session } from "../api/accounts";
 import type { Texts } from "../locales/index";
 import { codeText, failureText } from "./updateText";
 
-export function Updates({ texts }: { texts: Texts }) {
+export function Updates({ texts, session }: { texts: Texts; session: Session | null }) {
   const [open, setOpen] = useState(false);
   // Memory only, like the read token: it is gone when the page is closed or reloaded.
-  const [token, setToken] = useState<string | null>(null);
+  const [typed, setToken] = useState<string | null>(null);
+  // An administrator or a technician who is signed in needs no token; the server refuses what the role does not allow.
+  const account = session !== null && (session.role === "admin" || session.role === "technician") ? session.token : null;
+  const token = account ?? typed;
   const [status, setStatus] = useState<UpdateStatus | null>(null);
   const [message, setMessage] = useState<keyof Texts | null>(null);
   const [busy, setBusy] = useState(false);
+  // What was read with one token is not shown after it is gone.
+  useEffect(() => {
+    if (token === null) setStatus(null);
+  }, [token]);
   const api = useMemo(() => (token === null ? null : new UpdateApi(token)), [token]);
 
   const failed = useCallback((failure: unknown) => {
@@ -115,9 +123,9 @@ export function Updates({ texts }: { texts: Texts }) {
               <button type="submit">{texts.useToken}</button>
               <p>{texts.tokenNote}</p>
             </form>
-          ) : (
+          ) : account === null ? (
             <button type="button" onClick={() => { setToken(null); setStatus(null); }}>{texts.forgetToken}</button>
-          )}
+          ) : null}
           {message !== null ? <p role="alert">{texts[message]}</p> : null}
           {status !== null && !status.enabled ? <p>{texts.upOff}</p> : null}
           {status?.enabled ? (
