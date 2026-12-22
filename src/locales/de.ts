@@ -25,5 +25,12 @@ const texts = {
   rdsPi: "RDS PI",
   rdsPs: "RDS PS",
   noPs: "(leer)",
+  unauthorized: "Der Server verlangt das Lese-Token oder akzeptiert das eingegebene nicht.",
+  tooManyAttempts: "Zu viele falsche Tokens: Der Server verlangt eine Wartezeit.",
+  readToken: "Lese-Token",
+  useToken: "Verwenden",
+  forgetToken: "Vergessen",
+  tokenNote: "Es wird nur gespeichert, solange diese Seite geöffnet ist. Ohne HTTPS wird es unverschlüsselt übertragen.",
+  tokenInUse: "Das Lese-Token wird verwendet, bis diese Seite geschlossen oder neu geladen wird.",
 };
 export default texts;

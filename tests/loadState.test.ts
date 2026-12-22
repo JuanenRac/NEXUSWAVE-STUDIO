@@ -18,7 +18,7 @@ async function stateAfter(run: () => Promise<unknown>): Promise<string> {
 }
 
 test("an answer with an error status is a server error, whatever the status", async () => {
-  for (const status of [400, 401, 404, 500, 503, 599]) {
+  for (const status of [400, 404, 500, 503, 599]) {
     assert.equal(await stateAfter(() => fetchChain(async () => new Response("{}", { status }))), "error", String(status));
     assert.equal(await stateAfter(() => fetchNodes(async () => new Response("{}", { status }))), "error", String(status));
   }

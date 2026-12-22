@@ -8,6 +8,7 @@ import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { Chain } from "./views/Chain";
 import { Overview } from "./views/Overview";
+import { ReadToken } from "./views/ReadToken";
 
 export function App() {
   const [language, setLanguage] = useState<Language>(() => pickLanguage(navigator.language));
@@ -15,26 +16,41 @@ export function App() {
   const [nodesState, setNodesState] = useState<LoadState>("loading");
   const [chain, setChain] = useState<ChainStatus>({ simulated: false, nodes: [] });
   const [chainState, setChainState] = useState<LoadState>("loading");
+  // Memory only: reloading the page asks for it again.
+  const [token, setToken] = useState<string | null>(null);
+  const [refused, setRefused] = useState(false);
   const texts = LANGUAGES[language];
 
   useEffect(() => {
     let active = true;
+    // A token that the server refuses is dropped at once: sending it again would count as another wrong one.
+    const failed = (failure: unknown): LoadState => {
+      const state = failureState(failure);
+      if (state === "unauthorized") {
+        setRefused(true);
+        // What was read with a token is not left on the screen.
+        setNodes([]);
+        setChain({ simulated: false, nodes: [] });
+        if (token !== null) setToken(null);
+      }
+      return state;
+    };
     const load = () => {
-      void fetchNodes().then(
+      void fetchNodes(fetch, token).then(
         (list) => {
           if (!active) return;
           setNodes(list);
           setNodesState("ready");
         },
-        (failure) => active && setNodesState(failureState(failure)),
+        (failure) => active && setNodesState(failed(failure)),
       );
-      void fetchChain().then(
+      void fetchChain(fetch, token).then(
         (status) => {
           if (!active) return;
           setChain(status);
           setChainState("ready");
         },
-        (failure) => active && setChainState(failureState(failure)),
+        (failure) => active && setChainState(failed(failure)),
       );
     };
     void load();
@@ -43,7 +59,7 @@ export function App() {
       active = false;
       clearInterval(timer);
     };
-  }, []);
+  }, [token]);
 
   return (
     <main>
@@ -58,6 +74,7 @@ export function App() {
           </select>
         </label>
       </header>
+      {refused || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
       <Overview nodes={nodes} state={nodesState} texts={texts} />
       <Chain chain={chain} state={chainState} texts={texts} />
     </main>
