@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Screenshots of the console in the eight READMEs, taken from the running software against the server with simulated data (dark, light and phone width). `tools/screenshots/capture.mjs` and the `Screenshots` workflow take them again.
+
 ## [0.0.2] - First release
 
 - Manual build workflow (`.github/workflows/package-build.yml`): nexuswave-studio-<version>.tgz (dist, nginx, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.

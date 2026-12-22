@@ -37,7 +37,27 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-La consola de navegador para gestionar uno o varios nodos a través del servidor. Los nodos conservan su autonomía. Hoy muestra el estado del servidor y la lista de nodos. También tiene una vista de la cadena de audio, leída del servidor con un intervalo fijado en un fichero de ajustes (cinco segundos por defecto, nunca menos de uno), con los valores que simula el servidor marcados como simulados; sus errores de API llevan el estado HTTP y el código del servidor. No se ha visto en un navegador.
+La consola de navegador para gestionar uno o varios nodos a través del servidor. Los nodos conservan su autonomía. Hoy muestra el estado del servidor y la lista de nodos. También tiene una vista de la cadena de audio, leída del servidor con un intervalo fijado en un fichero de ajustes (cinco segundos por defecto, nunca menos de uno), con los valores que simula el servidor marcados como simulados; sus errores de API llevan el estado HTTP y el código del servidor. Solo se ha abierto en un navegador sin ventana, para hacer las capturas de abajo.
+
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/studio-dark.png" alt="Consola con el aspecto oscuro: lista de nodos y cadena de audio. Datos simulados: la cadena simulada del servidor y latidos de NEXUSWAVE-TEST." width="80%">
+</p>
+
+<p align="center"><em>Consola con el aspecto oscuro: lista de nodos y cadena de audio. Datos simulados: la cadena simulada del servidor y latidos de NEXUSWAVE-TEST.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-light.png" alt="La misma pantalla con el aspecto claro, con datos simulados." width="80%">
+</p>
+
+<p align="center"><em>La misma pantalla con el aspecto claro, con datos simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-phone.png" alt="Al ancho de un teléfono, con datos simulados." width="40%">
+</p>
+
+<p align="center"><em>Al ancho de un teléfono, con datos simulados.</em></p>
 
 ## Estado del proyecto
 

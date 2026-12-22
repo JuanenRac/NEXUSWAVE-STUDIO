@@ -37,7 +37,27 @@ GPL-3.0-or-later - see LICENSE
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-A consola no navegador para gerir um ou vários nós através do servidor. Os nós mantêm a sua autonomia. Hoje mostra o estado do servidor e a lista de nós. Tem também uma vista da cadeia de áudio, lida do servidor com um intervalo definido num ficheiro de definições (cinco segundos por predefinição, nunca abaixo de um), com os valores simulados pelo servidor marcados como simulados; os seus erros de API trazem o estado HTTP e o código do servidor. Ainda não foi vista num navegador.
+A consola no navegador para gerir um ou vários nós através do servidor. Os nós mantêm a sua autonomia. Hoje mostra o estado do servidor e a lista de nós. Tem também uma vista da cadeia de áudio, lida do servidor com um intervalo definido num ficheiro de definições (cinco segundos por predefinição, nunca abaixo de um), com os valores simulados pelo servidor marcados como simulados; os seus erros de API trazem o estado HTTP e o código do servidor. Só foi aberta num navegador sem janela, para fazer as capturas abaixo.
+
+## Capturas de ecrã
+
+<p align="center">
+  <img src="docs/screenshots/studio-dark.png" alt="Consola com o aspeto escuro: lista de nós e cadeia de áudio. Dados simulados: a cadeia simulada do servidor e sinais de vida do NEXUSWAVE-TEST." width="80%">
+</p>
+
+<p align="center"><em>Consola com o aspeto escuro: lista de nós e cadeia de áudio. Dados simulados: a cadeia simulada do servidor e sinais de vida do NEXUSWAVE-TEST.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-light.png" alt="O mesmo ecrã com o aspeto claro, com dados simulados." width="80%">
+</p>
+
+<p align="center"><em>O mesmo ecrã com o aspeto claro, com dados simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/studio-phone.png" alt="À largura de um telemóvel, com dados simulados." width="40%">
+</p>
+
+<p align="center"><em>À largura de um telemóvel, com dados simulados.</em></p>
 
 ## Estado do projeto
 
