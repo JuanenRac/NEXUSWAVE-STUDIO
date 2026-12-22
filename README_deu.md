@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stand:** Version 0.0.2. Über das Grundgerüst hinaus gibt es die ersten Teile der Audiokette, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.2. Über das Grundgerüst hinaus gibt es die ersten Teile der Audiokette, optionale Konten und standardmäßig ausgeschaltete Aktualisierungen, nur mit automatischen Tests und in der Simulation erprobt; die übrigen unten genannten Funktionen sind geplant. Auf echter Hardware wurde nichts erprobt.
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. Die Knoten bleiben eigenständig. Heute zeigt sie den Serverzustand und die Knotenliste. Außerdem gibt es eine Ansicht der Audiokette, die in einem in einer Einstellungsdatei festgelegten Intervall vom Server gelesen wird (standardmäßig fünf Sekunden, nie unter einer Sekunde); vom Server simulierte Werte sind als simuliert gekennzeichnet, und die API-Fehler tragen den HTTP-Status und den Servercode. Geöffnet wurde sie bisher nur in einem Browser ohne Fenster, für die Bilder unten.
+Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. Die Knoten bleiben eigenständig. Heute zeigt sie den Serverzustand und die Knotenliste. Außerdem gibt es eine Ansicht der Audiokette, die in einem in einer Einstellungsdatei festgelegten Intervall vom Server gelesen wird (standardmäßig fünf Sekunden, nie unter einer Sekunde); vom Server simulierte Werte sind als simuliert gekennzeichnet, und die API-Fehler tragen den HTTP-Status und den Servercode. Geöffnet wurde sie bisher nur in einem Browser ohne Fenster, für die Bilder unten. Verlangt der Server ein Lese-Token, fragt Studio danach und hält es nur im Speicher der Seite. Es gibt ein Kontenfeld (Anmeldung mit optionalem zweitem Faktor und je nach Rolle Konten verwalten, das Protokoll lesen und eine verschlüsselte Sicherung speichern oder zurückspielen) und ein Aktualisierungsfeld für den Administrator; dafür müssen die Aktualisierungen im Server eingeschaltet sein, wo sie standardmäßig aus sind. Farbthemen werden in der Kopfzeile gewählt. Konten- und Aktualisierungsfeld wurden nicht im Browser gegen den Server erprobt, und von den Themen wurde nur das Markenthema gesehen.
 
 ## Bildschirmfotos
 
@@ -65,7 +65,7 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Teilweise geschrieben: der Zustand der Audiokette ist fertig und in der Simulation erprobt; die übrigen geplanten Funktionen fehlen. |
+| Software | 🟠 | Teilweise geschrieben: Zustand der Audiokette, Lese-Token, Konten und Aktualisierungen sind geschrieben und nur mit Tests und in der Simulation erprobt; andere geplante Funktionen fehlen. |
 | Tests | 🟠 | Automatische Tests mit synthetischen Daten und Ersatzobjekten; keine echten Geräte, kein echter Broker und kein Browser. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
@@ -74,7 +74,7 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 
 - Übersicht der Knoten und ihres Zustands
 - Konfiguration und Befehle mit Bestätigung
-- Acht Sprachen, helles und dunkles Design
+- Acht Sprachen und Farbthemen: hell, dunkel und hoher Kontrast
 
 ## Architektur
 

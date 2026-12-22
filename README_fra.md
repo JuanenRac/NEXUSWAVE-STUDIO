@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Où en est le projet :** version 0.0.2. Au-delà de l'ébauche, il y a les premières pièces de la chaîne audio, essayées seulement avec des tests automatiques et en simulation ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
+**Où en est le projet :** version 0.0.2. Au-delà du squelette, il y a les premiers éléments de la chaîne audio, des comptes facultatifs et des mises à jour désactivées par défaut, essayés seulement avec des tests automatiques et en simulation ; les autres fonctions ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
 
 ## Vue d'ensemble
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur. Les nœuds restent autonomes. Elle affiche aujourd'hui l'état du serveur et la liste des nœuds. Elle propose aussi une vue de la chaîne audio, lue sur le serveur à un intervalle défini dans un fichier de réglages (cinq secondes par défaut, jamais moins d'une), avec les valeurs simulées par le serveur marquées comme simulées ; ses erreurs d'API portent l'état HTTP et le code du serveur. Elle n'a été ouverte que dans un navigateur sans fenêtre, pour les captures ci-dessous.
+La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur. Les nœuds restent autonomes. Elle affiche aujourd'hui l'état du serveur et la liste des nœuds. Elle propose aussi une vue de la chaîne audio, lue sur le serveur à un intervalle défini dans un fichier de réglages (cinq secondes par défaut, jamais moins d'une), avec les valeurs simulées par le serveur marquées comme simulées ; ses erreurs d'API portent l'état HTTP et le code du serveur. Elle n'a été ouverte que dans un navigateur sans fenêtre, pour les captures ci-dessous. Avec un serveur qui demande un jeton de lecture, il le demande à la personne et ne le garde que dans la mémoire de la page. Elle a un panneau des comptes (connexion avec second facteur facultatif et, selon le rôle, gestion des comptes, lecture du journal d'audit, sauvegarde ou restauration chiffrée) et un panneau des mises à jour pour l'administrateur, qui exige que les mises à jour soient activées sur le serveur, où elles sont désactivées par défaut. Les thèmes de couleur se choisissent dans l'en-tête. Les panneaux des comptes et des mises à jour n'ont pas été essayés dans un navigateur face au serveur, et seul le thème de la marque a été vu.
 
 ## Captures d'écran
 
@@ -65,7 +65,7 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 
 | Domaine | État | Signification |
 |---|---|---|
-| Logiciel | 🟠 | Écrit en partie : l'état de la chaîne audio est fait et essayé en simulation ; les autres fonctions prévues ne sont pas écrites. |
+| Logiciel | 🟠 | Écrit en partie : l'état de la chaîne audio, le jeton de lecture, les comptes et les mises à jour sont écrits et essayés seulement avec des tests et en simulation ; d'autres fonctions prévues ne sont pas écrites. |
 | Tests | 🟠 | Tests automatiques avec des données synthétiques et des doublures ; ni matériel réel, ni vrai broker, ni navigateur. |
 | Matériel | 🔴 | Rien n'a tourné sur du matériel réel. |
 | Documentation | 🟠 | Huit README et premières notes ; elle grandira avec le code. |
@@ -74,7 +74,7 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 
 - Vue d'ensemble des nœuds et de leur santé
 - Configuration et commandes avec confirmation
-- Huit langues, thèmes clair et sombre
+- Huit langues et thèmes de couleur, clairs, sombres et à contraste élevé
 
 ## Architecture
 
