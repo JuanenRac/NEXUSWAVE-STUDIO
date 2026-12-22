@@ -10,6 +10,7 @@ import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
 import { Overview } from "./views/Overview";
 import { ReadToken } from "./views/ReadToken";
+import { Updates } from "./views/Updates";
 
 export function App() {
   const [language, setLanguage] = useState<Language>(() => pickLanguage(navigator.language));
@@ -79,6 +80,7 @@ export function App() {
       {refused || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
       <Overview nodes={nodes} state={nodesState} texts={texts} />
       <Chain chain={chain} state={chainState} texts={texts} />
+      <Updates texts={texts} />
     </main>
   );
 }
