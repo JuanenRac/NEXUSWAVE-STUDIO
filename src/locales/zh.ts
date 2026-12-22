@@ -25,5 +25,12 @@ const texts = {
   rdsPi: "RDS PI",
   rdsPs: "RDS PS",
   noPs: "（空）",
+  unauthorized: "服务器要求读取令牌，或不接受所输入的令牌。",
+  tooManyAttempts: "错误令牌过多：服务器要求等待。",
+  readToken: "读取令牌",
+  useToken: "使用",
+  forgetToken: "清除",
+  tokenNote: "仅在本页面打开期间保留。没有 HTTPS 时以明文传输。",
+  tokenInUse: "读取令牌将一直使用，直到关闭或重新加载本页面。",
 };
 export default texts;

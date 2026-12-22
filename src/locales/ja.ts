@@ -25,5 +25,12 @@ const texts = {
   rdsPi: "RDS PI",
   rdsPs: "RDS PS",
   noPs: "（空）",
+  unauthorized: "サーバーが読み取りトークンを要求しているか、入力されたトークンを受け付けません。",
+  tooManyAttempts: "誤ったトークンが多すぎます。サーバーの指示でしばらく待つ必要があります。",
+  readToken: "読み取りトークン",
+  useToken: "使用",
+  forgetToken: "破棄",
+  tokenNote: "このページを開いている間だけ保持します。HTTPS がない場合は暗号化されずに送られます。",
+  tokenInUse: "このページを閉じるか再読み込みするまで、読み取りトークンを使用します。",
 };
 export default texts;

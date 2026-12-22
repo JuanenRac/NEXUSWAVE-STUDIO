@@ -25,5 +25,12 @@ const texts = {
   rdsPi: "RDS PI",
   rdsPs: "RDS PS",
   noPs: "(vide)",
+  unauthorized: "Le serveur demande le jeton de lecture, ou n'accepte pas celui saisi.",
+  tooManyAttempts: "Trop de jetons erronés : le serveur impose une attente.",
+  readToken: "Jeton de lecture",
+  useToken: "Utiliser",
+  forgetToken: "Oublier",
+  tokenNote: "Il n'est conservé que tant que cette page est ouverte. Sans HTTPS, il circule en clair.",
+  tokenInUse: "Le jeton de lecture est utilisé jusqu'à la fermeture ou au rechargement de cette page.",
 };
 export default texts;

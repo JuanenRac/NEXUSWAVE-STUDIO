@@ -24,6 +24,20 @@ async function ensureOk(response: Response): Promise<void> {
   throw new ApiError(response.status, code);
 }
 
+/**
+ * The read token of a server set up with NEXUSWAVE_READ_TOKEN, as typed by the person: null when it cannot be one (empty,
+ * or with characters that cannot travel in a header). The console keeps it in memory only, never in the address or in storage.
+ */
+export function cleanToken(value: string): string | null {
+  const token = value.trim();
+  return /^[\x21-\x7e]+$/.test(token) ? token : null;
+}
+
+function readRequest(token: string | null): RequestInit {
+  const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  return token === null ? { signal } : { signal, headers: { authorization: `Bearer ${token}` } };
+}
+
 export interface NodeState {
   node_id: string;
   last_message: string;
@@ -37,8 +51,8 @@ export function parseNodes(body: unknown): NodeState[] {
   return list.filter((item): item is NodeState => typeof item?.node_id === "string" && typeof item.online === "boolean");
 }
 
-export async function fetchNodes(fetcher: typeof fetch = fetch): Promise<NodeState[]> {
-  const response = await fetcher("/api/v1/nodes", { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+export async function fetchNodes(fetcher: typeof fetch = fetch, token: string | null = null): Promise<NodeState[]> {
+  const response = await fetcher("/api/v1/nodes", readRequest(token));
   await ensureOk(response);
   return parseNodes(await response.json());
 }
@@ -82,8 +96,8 @@ export function parseChain(body: unknown): ChainStatus {
   return { simulated: isObject(body) && body.simulated === true, nodes };
 }
 
-export async function fetchChain(fetcher: typeof fetch = fetch): Promise<ChainStatus> {
-  const response = await fetcher("/api/v1/chain", { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+export async function fetchChain(fetcher: typeof fetch = fetch, token: string | null = null): Promise<ChainStatus> {
+  const response = await fetcher("/api/v1/chain", readRequest(token));
   await ensureOk(response);
   return parseChain(await response.json());
 }

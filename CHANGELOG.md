@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Studio works with a server that asks for a read token (`NEXUSWAVE_READ_TOKEN`): it shows a field for it when the server refuses a read, keeps it only in the memory of the page and sends it as a bearer header. A refused token is dropped at once, so it is not sent again, and a wrong token and too many wrong ones have their own texts in the eight languages. It has not been seen in a browser.
+
 ## [0.0.2] - First release
 
 - Manual build workflow (`.github/workflows/package-build.yml`): nexuswave-studio-<version>.tgz (dist, nginx, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
