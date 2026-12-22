@@ -6,6 +6,7 @@ import { AccountApi, PASSWORD_MIN, ROLES, type Account, type AuditEntry, type Ro
 import { ApiError, cleanToken } from "../api/client";
 import type { Language } from "../locales/index";
 import { ACCOUNT_TEXTS, accountFailure, type AccountText } from "./accountText";
+import { QrCode } from "./QrCode";
 
 interface Props {
   language: Language;
@@ -41,6 +42,9 @@ export function Accounts({ language, session, onSession }: Props) {
   const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [audit, setAudit] = useState<{ persistent: boolean; entries: AuditEntry[] } | null>(null);
   const [secret, setSecret] = useState<{ secret: string; uri: string } | null>(null);
+  // The recovery codes are answered once: they stay in the memory of the page until the person says they are saved.
+  const [codes, setCodes] = useState<string[] | null>(null);
+  const [left, setLeft] = useState<number | null>(null);
 
   const token = session?.token ?? adminToken;
   const api = useMemo(() => new AccountApi(token), [token]);
@@ -67,6 +71,7 @@ export function Accounts({ language, session, onSession }: Props) {
   const reload = async () => {
     if (manages) setAccounts(await api.accounts());
     if (audits) setAudit(await api.audit());
+    if (session !== null) setLeft(await api.recoveryLeft());
   };
 
   // What one caller read is not shown to the next; an opened panel reads what the new one may see.
@@ -74,6 +79,8 @@ export function Accounts({ language, session, onSession }: Props) {
     setAccounts(null);
     setAudit(null);
     setSecret(null);
+    setCodes(null);
+    setLeft(null);
     if (open && token !== null) void run(reload);
   }, [token, open]);
 
@@ -137,7 +144,7 @@ export function Accounts({ language, session, onSession }: Props) {
               <form onSubmit={signIn} autoComplete="off">
                 <label>{t.name} <input name="name" autoComplete="off" required /></label>{" "}
                 <label>{t.password} <input type="password" name="password" autoComplete="off" required /></label>{" "}
-                {needsCode ? <label>{t.code} <input name="code" inputMode="numeric" autoComplete="one-time-code" required /></label> : null}{" "}
+                {needsCode ? <label>{t.codeOrRecovery} <input name="code" autoComplete="one-time-code" required /></label> : null}{" "}
                 <button type="submit" disabled={busy}>{t.signIn}</button>
                 <p>{t.rules}</p>
               </form>
@@ -167,6 +174,8 @@ export function Accounts({ language, session, onSession }: Props) {
                 void run(async () => {
                   if (session.totp) {
                     await api.stopSecondFactor(value);
+                    setCodes(null);
+                    setLeft(null);
                     onSession({ ...session, totp: false });
                   } else setSecret(await api.startSecondFactor(value));
                 });
@@ -178,14 +187,42 @@ export function Accounts({ language, session, onSession }: Props) {
                 <form autoComplete="off" onSubmit={(event) => {
                   const code = take(event)("code").trim();
                   void run(async () => {
-                    await api.confirmSecondFactor(code);
+                    const issued = await api.confirmSecondFactor(code);
+                    if (issued.length > 0) {
+                      setCodes(issued);
+                      setLeft(issued.length);
+                    }
                     setSecret(null);
                     onSession({ ...session, totp: true });
                   });
                 }}>
+                  <QrCode value={secret.uri} title={t.qrTitle} />
                   <p>{t.secret}: <code>{secret.secret}</code> <a href={secret.uri}>otpauth</a></p>
                   <label>{t.confirmCode} <input name="code" inputMode="numeric" autoComplete="one-time-code" required /></label>{" "}
                   <button type="submit" disabled={busy}>{t.turnOn}</button>
+                </form>
+              ) : null}
+              {codes !== null ? (
+                <div>
+                  <h3>{t.recoveryTitle}</h3>
+                  <p>{t.recoveryIntro}</p>
+                  <ul>{codes.map((code) => <li key={code}><code>{code}</code></li>)}</ul>
+                  <button type="button" onClick={() => setCodes(null)}>{t.recoverySaved}</button>
+                </div>
+              ) : null}
+              {session.totp && left !== null ? (
+                <form autoComplete="off" onSubmit={(event) => {
+                  const value = take(event)("password");
+                  void run(async () => {
+                    const issued = await api.renewRecoveryCodes(value);
+                    setCodes(issued);
+                    setLeft(issued.length);
+                  });
+                }}>
+                  <p>{t.recoveryLeft}: {left}</p>
+                  <label>{t.password} <input type="password" name="password" autoComplete="off" required /></label>{" "}
+                  <button type="submit" disabled={busy}>{t.recoveryNew}</button>
+                  <p>{t.recoveryNewHint}</p>
                 </form>
               ) : null}
             </>

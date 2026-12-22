@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Second factor: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a NEXUSWAVE-SERVER that has them.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - Accounts panel in the eight languages: sign in (with a second factor code when the account has one), change the password, turn the second factor on or off, and, by role, manage accounts, read the audit log and download or restore an encrypted backup. A signed in administrator or technician uses the update panel without typing the administrator token. It needs the matching NEXUSWAVE-SERVER change; not tried in a browser against it.
 - Updates panel for the administrator: installed versions of the server and Studio, check of the newest GitHub release, upload of a signed package, installation after typing the program name, going back and the state of the job; texts in the eight languages. The administrator token is kept only in memory. nginx lets the package through. It needs the matching change of NEXUSWAVE-SERVER and has not been seen in a browser.

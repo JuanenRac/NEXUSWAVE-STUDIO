@@ -40,6 +40,11 @@ export function parseSession(body: unknown): Session | null {
   return { token: body.token, name: body.name, role: body.role, totp: body.totp === true };
 }
 
+export function parseRecoveryCodes(body: unknown): string[] {
+  const list = isObject(body) && Array.isArray(body.recovery_codes) ? body.recovery_codes : [];
+  return list.filter((item): item is string => typeof item === "string");
+}
+
 export function parseAccounts(body: unknown): Account[] {
   const list = isObject(body) && Array.isArray(body.users) ? body.users : [];
   return list.flatMap((item: unknown) =>
@@ -102,8 +107,19 @@ export class AccountApi {
     return { secret: body.secret, uri: body.uri };
   }
 
-  async confirmSecondFactor(code: string): Promise<void> {
-    await this.call("POST", "/me/2fa/confirm", { code });
+  /** The recovery codes, which the server answers only now. */
+  async confirmSecondFactor(code: string): Promise<string[]> {
+    return parseRecoveryCodes(await this.call("POST", "/me/2fa/confirm", { code }));
+  }
+
+  async renewRecoveryCodes(password: string): Promise<string[]> {
+    return parseRecoveryCodes(await this.call("POST", "/me/2fa/recovery", { password }));
+  }
+
+  /** Null with a server that has no recovery codes. */
+  async recoveryLeft(): Promise<number | null> {
+    const body = await this.call("GET", "/me");
+    return isObject(body) && typeof body.recovery_codes_left === "number" ? body.recovery_codes_left : null;
   }
 
   async stopSecondFactor(password: string): Promise<void> {
