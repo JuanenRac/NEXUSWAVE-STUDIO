@@ -155,6 +155,8 @@ try {
 } finally {
   await browser?.close();
   await web?.close();
-  server.kill();
-  rmSync(data, { recursive: true, force: true, maxRetries: 10 });
+  // The server saves once more when it is stopped: its folder is removed after it has left.
+  const left = new Promise((done) => server.once("exit", done));
+  if (server.kill()) await left;
+  rmSync(data, { recursive: true, force: true });
 }
