@@ -7,11 +7,13 @@ import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
+import { About } from "./views/About";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
 import { Overview } from "./views/Overview";
 import { ReadToken } from "./views/ReadToken";
+import { System } from "./views/System";
 import { Updates } from "./views/Updates";
 
 export function App() {
@@ -88,6 +90,8 @@ export function App() {
       <Chain chain={chain} state={chainState} texts={texts} />
       <Accounts language={language} session={session} onSession={setSession} />
       <Updates texts={texts} session={session} />
+      <System language={language} session={session} />
+      <About language={language} />
     </main>
   );
 }
