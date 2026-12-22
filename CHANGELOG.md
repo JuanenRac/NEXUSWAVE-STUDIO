@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- READMEs regenerated from the shared source: the description now also mentions the audio chain view.
 - Audio chain view: for each node of the chain it shows the level, the clock drift, the RTP received, lost and reordered counters, the state of the peak limiter (off, enabled but idle, or active) and the RDS PI and PS, read from `GET /api/v1/chain` every five seconds. Values the server simulates are labelled as simulated. Texts in the eight languages; tests cover reading the answer, dropping anything outside the contract, the limiter states, the loss share and the number formats. It has not been seen in a browser.
 - The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `false`).
 
