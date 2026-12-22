@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.2] - First release
+
 - Manual build workflow (`.github/workflows/package-build.yml`): nexuswave-studio-<version>.tgz (dist, nginx, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
 
 - Tests of the load states with fake answers and no network: an error status is a server error, a refused connection, a timeout or an abort is offline, bodies that are not JSON or not objects, error codes that are not text, values JSON cannot carry (not a number, infinity) and the inclusive limits of the chain fields; every state has its own text in the eight languages.
