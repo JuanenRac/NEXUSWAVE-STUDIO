@@ -7,6 +7,8 @@ const texts = {
   offline: "离线",
   noNodes: "尚无节点上报。",
   noServer: "服务器无响应。",
+  loading: "正在加载...",
+  serverError: "服务器返回了错误。",
   language: "语言",
   chain: "音频链",
   simulatedData: "模拟数值：未在真实设备上测量。",

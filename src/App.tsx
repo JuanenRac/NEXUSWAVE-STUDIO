@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { refreshInterval } from "./config";
+import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { Chain } from "./views/Chain";
 import { Overview } from "./views/Overview";
@@ -11,9 +12,9 @@ import { Overview } from "./views/Overview";
 export function App() {
   const [language, setLanguage] = useState<Language>(() => pickLanguage(navigator.language));
   const [nodes, setNodes] = useState<NodeState[]>([]);
-  const [failed, setFailed] = useState(false);
+  const [nodesState, setNodesState] = useState<LoadState>("loading");
   const [chain, setChain] = useState<ChainStatus>({ simulated: false, nodes: [] });
-  const [chainFailed, setChainFailed] = useState(false);
+  const [chainState, setChainState] = useState<LoadState>("loading");
   const texts = LANGUAGES[language];
 
   useEffect(() => {
@@ -23,17 +24,17 @@ export function App() {
         (list) => {
           if (!active) return;
           setNodes(list);
-          setFailed(false);
+          setNodesState("ready");
         },
-        () => active && setFailed(true),
+        (failure) => active && setNodesState(failureState(failure)),
       );
       void fetchChain().then(
         (status) => {
           if (!active) return;
           setChain(status);
-          setChainFailed(false);
+          setChainState("ready");
         },
-        () => active && setChainFailed(true),
+        (failure) => active && setChainState(failureState(failure)),
       );
     };
     void load();
@@ -57,8 +58,8 @@ export function App() {
           </select>
         </label>
       </header>
-      <Overview nodes={nodes} failed={failed} texts={texts} />
-      <Chain chain={chain} failed={chainFailed} texts={texts} />
+      <Overview nodes={nodes} state={nodesState} texts={texts} />
+      <Chain chain={chain} state={chainState} texts={texts} />
     </main>
   );
 }

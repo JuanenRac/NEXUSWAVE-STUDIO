@@ -7,6 +7,8 @@ const texts = {
   offline: "Hors ligne",
   noNodes: "Aucun nœud n'a encore répondu.",
   noServer: "Le serveur ne répond pas.",
+  loading: "Chargement...",
+  serverError: "Le serveur a répondu par une erreur.",
   language: "Langue",
   chain: "Chaîne audio",
   simulatedData: "Valeurs simulées : non mesurées sur du matériel réel.",
