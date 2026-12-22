@@ -49,9 +49,11 @@ test("a refused token and too many wrong ones have their own state and text", ()
   }
 });
 
-test("nothing in the console writes to the storage of the browser", () => {
-  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((name) => /\.tsx?$/.test(name));
+test("nothing but the theme choice writes to the storage of the browser", () => {
+  // theme/store.ts keeps the name of a theme and is tested in theme.test.ts.
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((name) => /\.tsx?$/.test(name) && name.replaceAll("\\", "/") !== "theme/store.ts");
   assert.ok(files.length > 0);
+  assert.doesNotMatch(readFileSync(join("src", "theme", "store.ts"), "utf8"), /token|sessionStorage|indexedDB|document\.cookie/i);
   for (const name of files) {
     assert.doesNotMatch(readFileSync(join("src", name), "utf8"), /localStorage|sessionStorage|indexedDB|document\.cookie/, name);
   }

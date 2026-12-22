@@ -7,6 +7,7 @@ import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { Chain } from "./views/Chain";
+import { ThemePicker } from "./theme/ThemePicker";
 import { Overview } from "./views/Overview";
 import { ReadToken } from "./views/ReadToken";
 import { Updates } from "./views/Updates";
@@ -74,6 +75,7 @@ export function App() {
             ))}
           </select>
         </label>
+        <ThemePicker language={language} />
       </header>
       {refused || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
       <Overview nodes={nodes} state={nodesState} texts={texts} />
