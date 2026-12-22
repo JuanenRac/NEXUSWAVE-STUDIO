@@ -9,6 +9,9 @@ export class ApiError extends Error {
   }
 }
 
+/** A request that has not been answered after this long is given up, so a silent server cannot leave a view loading for ever. */
+export const REQUEST_TIMEOUT_MS = 10_000;
+
 async function ensureOk(response: Response): Promise<void> {
   if (response.ok) return;
   let code = "unknown";
@@ -35,7 +38,7 @@ export function parseNodes(body: unknown): NodeState[] {
 }
 
 export async function fetchNodes(fetcher: typeof fetch = fetch): Promise<NodeState[]> {
-  const response = await fetcher("/api/v1/nodes");
+  const response = await fetcher("/api/v1/nodes", { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   await ensureOk(response);
   return parseNodes(await response.json());
 }
@@ -80,7 +83,7 @@ export function parseChain(body: unknown): ChainStatus {
 }
 
 export async function fetchChain(fetcher: typeof fetch = fetch): Promise<ChainStatus> {
-  const response = await fetcher("/api/v1/chain");
+  const response = await fetcher("/api/v1/chain", { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   await ensureOk(response);
   return parseChain(await response.json());
 }
