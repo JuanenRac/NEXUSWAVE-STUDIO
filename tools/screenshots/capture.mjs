@@ -18,7 +18,7 @@ const serverDir = resolve(process.env.SERVER_DIR ?? resolve(root, "../NEXUSWAVE-
 const testDir = resolve(process.env.TEST_DIR ?? resolve(root, "../NEXUSWAVE-TEST"));
 const output = resolve(root, "docs/screenshots");
 const python = process.env.PYTHON ?? (process.platform === "win32" ? "py" : "python3");
-const serverPort = 18090;
+const serverPort = 18190;
 const serverUrl = `http://127.0.0.1:${serverPort}`;
 const token = randomBytes(24).toString("hex");
 
