@@ -7,6 +7,8 @@ const texts = {
   offline: "Offline",
   noNodes: "Noch hat sich kein Knoten gemeldet.",
   noServer: "Der Server antwortet nicht.",
+  loading: "Wird geladen ...",
+  serverError: "Der Server hat mit einem Fehler geantwortet.",
   language: "Sprache",
   chain: "Audiokette",
   simulatedData: "Simulierte Werte: nicht an echten Geräten gemessen.",

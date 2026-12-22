@@ -7,6 +7,8 @@ const texts = {
   offline: "Sin conexión",
   noNodes: "Ningún nodo ha informado todavía.",
   noServer: "El servidor no responde.",
+  loading: "Cargando...",
+  serverError: "El servidor respondió con un error.",
   language: "Idioma",
   chain: "Cadena de audio",
   simulatedData: "Valores simulados: no medidos en equipos reales.",
