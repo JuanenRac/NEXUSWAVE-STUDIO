@@ -21,6 +21,10 @@ The themes, the selectors of theme and language, the panels, the list of alarms 
 
 `views/Rds.tsx` edits the RDS settings of a station and saves them as a file of the form described in `docs/RDS.md` of NEXUSWAVE-NODE-RDS. It applies the rules of the node; both read `tests/vectors/station.rds` in their tests. It does not call the server and nothing is sent to a node.
 
+## Automation
+
+`views/Automation.tsx` shows the audio automation of the server (`/api/v1/automation`): what is selected and why, a week calendar and the single dates, and the history. A signed in operator may override by hand and release; an administrator or technician edits the schedule (`views/ScheduleEditor.tsx`) and the server checks it. The texts are in `views/automationText.ts`. It only selects a source and a profile and never switches RF on. It needs the matching NEXUSWAVE-SERVER change, with its simulation on, and has not been seen in a browser.
+
 ## Alarms
 
 `views/Alarms.tsx` shows `GET /api/v1/alarms`, read with the other data, and acknowledges with the session of an account that may. The titles and actions come from `src/alarms/catalogue.json`, a copy of the catalogue of NEXUSWAVE-CORE; a code that is not there is shown as it is.
