@@ -4,12 +4,14 @@
 import { useEffect, useState } from "react";
 import type { Session } from "./api/accounts";
 import { fetchAlarms, NO_ALARMS } from "./api/alarms";
+import { fetchAutomation, NO_AUTOMATION } from "./api/automation";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { About } from "./views/About";
 import { Alarms } from "./views/Alarms";
+import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
@@ -28,6 +30,8 @@ export function App() {
   const [chainState, setChainState] = useState<LoadState>("loading");
   const [alarms, setAlarms] = useState(NO_ALARMS);
   const [alarmsState, setAlarmsState] = useState<LoadState>("loading");
+  const [automation, setAutomation] = useState(NO_AUTOMATION);
+  const [automationState, setAutomationState] = useState<LoadState>("loading");
   // Memory only: reloading the page asks for it again.
   const [token, setToken] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
@@ -47,6 +51,7 @@ export function App() {
         setNodes([]);
         setChain({ simulated: false, nodes: [] });
         setAlarms(NO_ALARMS);
+        setAutomation(NO_AUTOMATION);
         if (session !== null) setSession(null);
         else if (token !== null) setToken(null);
       }
@@ -77,6 +82,14 @@ export function App() {
         },
         (failure) => active && setAlarmsState(failed(failure)),
       );
+      void fetchAutomation(fetch, readWith).then(
+        (data) => {
+          if (!active) return;
+          setAutomation(data);
+          setAutomationState("ready");
+        },
+        (failure) => active && setAutomationState(failed(failure)),
+      );
     };
     void load();
     const timer = setInterval(() => void load(), refreshInterval());
@@ -97,6 +110,7 @@ export function App() {
       <Overview nodes={nodes} state={nodesState} texts={texts} />
       <Alarms alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />
       <Chain chain={chain} state={chainState} texts={texts} />
+      <Automation data={automation} state={automationState} session={session} language={language} texts={texts} />
       <Rds language={language} />
       <Accounts language={language} session={session} onSession={setSession} />
       <Updates texts={texts} session={session} />

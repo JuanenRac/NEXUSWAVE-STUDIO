@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Automation panel in the eight languages: selected source and profile and why, manual override, week calendar and single dates, editor of the schedule with silence fallback, and history. It only selects and never switches RF on. It needs the matching NEXUSWAVE-SERVER change with its simulation on, and has not been seen in a browser.
+
 - Seeded tests feed random and damaged input to the readers of the answers of the server and of RDS files.
 
 - The themes, the selectors of theme and language, the panels, the list of alarms and the online badge are now those of NEXUSWAVE-UI, copied into `src/ui/` by `tools/sync_ui.py` and checked by a test.
