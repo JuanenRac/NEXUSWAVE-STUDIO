@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { startStack, type Stack } from "../stack";
 
-const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
 // The server asks for 24 characters or more.
 const INGEST = randomBytes(24).toString("hex");
 // The page reads the server again every few seconds.
