@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.3] - Alarms, RDS editor, system and account panels
+
 - Automation panel in the eight languages: selected source and profile and why, manual override, week calendar and single dates, editor of the schedule with silence fallback, and history. It only selects and never switches RF on. It needs the matching NEXUSWAVE-SERVER change with its simulation on, and has not been seen in a browser.
 
 - Seeded tests feed random and damaged input to the readers of the answers of the server and of RDS files.
