@@ -8,6 +8,7 @@
 
 ### Changed
 
+- README screenshots of the console taken again with the current panels.
 - Node orders panel: an operator is no longer offered to restart a node; only an administrator or a technician is, as the server now requires. Identify and stopping the transmitter stay for the three roles.
 
 ### Fixed
