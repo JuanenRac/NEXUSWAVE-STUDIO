@@ -6,6 +6,8 @@ import { ApiError, REQUEST_TIMEOUT_MS } from "./client";
 /** The orders the console offers. The server also knows "transmitter.start", which is left out on purpose. */
 export const ORDERS = ["identify", "restart", "transmitter.stop"] as const;
 export type Order = (typeof ORDERS)[number];
+/** The orders a role is offered: the server refuses `restart` to an operator. */
+export const ordersFor = (role: string): readonly Order[] => (role === "operator" ? ORDERS.filter((order) => order !== "restart") : ORDERS);
 /** Every name the list of the server may hold; "rds.apply" is sent by the RDS editor. */
 export const NAMES = [...ORDERS, "transmitter.start", "rds.apply"] as const;
 export type CommandName = (typeof NAMES)[number];
