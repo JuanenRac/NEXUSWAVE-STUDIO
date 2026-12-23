@@ -6,6 +6,7 @@ import type { Session } from "./api/accounts";
 import { fetchAlarms, NO_ALARMS } from "./api/alarms";
 import { fetchAutomation, NO_AUTOMATION } from "./api/automation";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
+import { fetchRedundancy, NO_REDUNDANCY } from "./api/redundancy";
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
@@ -15,11 +16,13 @@ import { Alarms } from "./views/Alarms";
 import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
+import { NodeOrders } from "./views/NodeOrders";
 import { ThemePicker } from "./theme/ThemePicker";
 import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
 import { Rds } from "./views/Rds";
 import { ReadToken } from "./views/ReadToken";
+import { Redundancy } from "./views/Redundancy";
 import { System } from "./views/System";
 import { Updates } from "./views/Updates";
 
@@ -33,6 +36,8 @@ export function App() {
   const [alarmsState, setAlarmsState] = useState<LoadState>("loading");
   const [automation, setAutomation] = useState(NO_AUTOMATION);
   const [automationState, setAutomationState] = useState<LoadState>("loading");
+  const [redundancy, setRedundancy] = useState(NO_REDUNDANCY);
+  const [redundancyState, setRedundancyState] = useState<LoadState>("loading");
   // Memory only: reloading the page asks for it again.
   const [token, setToken] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
@@ -65,6 +70,7 @@ export function App() {
         setChain({ simulated: false, nodes: [] });
         setAlarms(NO_ALARMS);
         setAutomation(NO_AUTOMATION);
+        setRedundancy(NO_REDUNDANCY);
         if (session !== null) setSession(null);
         else if (token !== null) setToken(null);
       }
@@ -103,6 +109,14 @@ export function App() {
         },
         (failure) => active && setAutomationState(failed(failure)),
       );
+      void fetchRedundancy(fetch, readWith).then(
+        (data) => {
+          if (!active) return;
+          setRedundancy(data);
+          setRedundancyState("ready");
+        },
+        (failure) => active && setRedundancyState(failed(failure)),
+      );
     };
     void load();
     const timer = setInterval(() => void load(), refreshInterval());
@@ -127,6 +141,8 @@ export function App() {
       {gate ? null : <Overview key="overview" nodes={nodes} state={nodesState} texts={texts} />}
       {gate ? null : <Alarms key="alarms" alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
       {gate ? null : <Chain key="chain" chain={chain} state={chainState} texts={texts} />}
+      {gate ? null : <Redundancy key="redundancy" data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
+      {gate ? null : <NodeOrders key="orders" nodes={nodes} session={session} language={language} />}
       {gate ? null : <Automation key="automation" data={automation} state={automationState} session={session} language={language} texts={texts} />}
       {/* The RDS editor only works on a file of this computer: it reads nothing from the server. */}
       <Rds key="rds" language={language} />
