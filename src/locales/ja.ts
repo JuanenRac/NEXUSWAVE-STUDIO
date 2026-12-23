@@ -74,5 +74,16 @@ const texts = {
   upDone: "完了しました。",
   upReload: "新しい Studio を表示するにはページを再読み込みしてください。",
   upForbidden: "このロールでは実行できません。",
+  alarms: "アラーム",
+  noAlarms: "アクティブなアラームはありません。",
+  alarmHistory: "アラーム履歴",
+  acknowledge: "確認",
+  acknowledgeFailed: "アラームを確認できませんでした。",
+  alarmRaised: "発生",
+  alarmAcknowledged: "確認済み",
+  alarmCleared: "解消",
+  severityInfo: "情報",
+  severityWarning: "警告",
+  severityCritical: "重大",
 };
 export default texts;
