@@ -7,6 +7,7 @@ import {
   emptyForm, MAX_FILE_BYTES, MAX_NETWORKS, NETWORK_DEFAULTS, parse, psFrames, serialize, validate,
   type Form, type Key, type NetworkKey,
 } from "../rds/config";
+import { DisclosurePanel } from "../ui/components/Panel";
 import { PTY_NAMES, RDS_TEXTS, type RdsTexts } from "../rds/text";
 
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
@@ -70,9 +71,7 @@ export function Rds({ language }: { language: Language }) {
   };
 
   return (
-    <section className="nx-panel">
-      <h2 className="nx-title">{t.title}</h2>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t.hide : t.show}</button>
+    <DisclosurePanel id="rds" title={t.title} open={open} onToggle={() => setOpen(!open)} showText={t.show} hideText={t.hide}>
       {open ? (
         <div className="nx-rds">
           <p>{t.note}</p>
@@ -182,6 +181,6 @@ export function Rds({ language }: { language: Language }) {
           <button type="button" disabled={problems.length > 0} onClick={save}>{t.save}</button>
         </div>
       ) : null}
-    </section>
+    </DisclosurePanel>
   );
 }

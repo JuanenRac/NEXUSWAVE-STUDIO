@@ -6,6 +6,7 @@ import type { Session } from "../api/accounts";
 import { ApiError, cleanToken } from "../api/client";
 import { SystemApi, type Summary } from "../api/system";
 import type { Language } from "../locales/index";
+import { DisclosurePanel } from "../ui/components/Panel";
 import { duration, megabytes, SYSTEM_TEXTS, systemFailure, type SystemTexts } from "./systemText";
 
 /** Hands a text to the browser as a file, without sending it anywhere. */
@@ -87,9 +88,7 @@ export function System({ language, session }: { language: Language; session: Ses
         ];
 
   return (
-    <section className="nx-panel">
-      <h2 className="nx-title">{texts.system}</h2>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? texts.hide : texts.show}</button>
+    <DisclosurePanel id="system" title={texts.system} open={open} onToggle={() => setOpen(!open)} showText={texts.show} hideText={texts.hide}>
       {!open ? null : (
         <>
           {token === null ? (
@@ -129,6 +128,6 @@ export function System({ language, session }: { language: Language; session: Ses
           ) : null}
         </>
       )}
-    </section>
+    </DisclosurePanel>
   );
 }

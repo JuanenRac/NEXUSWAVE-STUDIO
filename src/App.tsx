@@ -13,6 +13,7 @@ import { Alarms } from "./views/Alarms";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
+import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
 import { Rds } from "./views/Rds";
 import { ReadToken } from "./views/ReadToken";
@@ -89,14 +90,7 @@ export function App() {
     <main>
       <header>
         <h1 className="nx-title">NEXUSWAVE Studio</h1>
-        <label>
-          {texts.language}{" "}
-          <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
-            {Object.keys(LANGUAGES).map((code) => (
-              <option key={code} value={code}>{code}</option>
-            ))}
-          </select>
-        </label>
+        <LanguagePicker label={texts.language} language={language} onChange={setLanguage} />
         <ThemePicker language={language} />
       </header>
       {(refused && session === null) || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}

@@ -63,7 +63,9 @@ test("the style sheet starts with the brand theme and names only colours the the
 
 test("each state has a shape of its own besides its colour", () => {
   const shape = (state: string) => css.match(new RegExp(`\\[data-state="${state}"\\]::before \\{ content: "([^"]+)"`))?.[1];
-  assert.ok(shape("online") && shape("offline") && shape("online") !== shape("offline"));
+  // Online and offline are told by the shared badge, which carries its own shape.
+  const badge = readFileSync("src/ui/components/StatusBadge.tsx", "utf8");
+  assert.ok(badge.includes("\\u25cf") && badge.includes("\\u25cb"));
   assert.equal(new Set([shape("active"), shape("idle"), shape("off")].filter(Boolean)).size, 3);
   assert.match(css, /\[role="alert"\]::before \{ content:/);
 });

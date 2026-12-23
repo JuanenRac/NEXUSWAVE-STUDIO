@@ -1,0 +1,22 @@
+/* NEXUSWAVE-UI - styles of the shared components. Colours come from the variables a theme paints. */
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later. */
+
+.nx-panel { background: var(--nx-panel); border: 1px solid var(--nx-line); border-radius: 0.75rem; padding: 1rem; }
+.nx-title { color: var(--nx-accent); margin: 0 0 0.5rem; }
+:focus-visible { outline: 2px solid var(--nx-accent); outline-offset: 2px; }
+
+/* A state is never told by colour alone: each one also has its own shape or line. */
+.nx-badge { color: var(--nx-muted); }
+.nx-badge-on { color: var(--nx-ok); }
+.nx-node { display: grid; gap: 0.25rem; }
+.nx-chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.nx-chain-stage { border-left: 4px solid var(--nx-muted); padding: 0.25rem 0.75rem; }
+.nx-chain-ok { border-left-color: var(--nx-accent); }
+.nx-chain-degraded { border-left-style: dashed; }
+.nx-chain-fault { border-left-style: double; border-left-width: 6px; }
+.nx-alarms { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.nx-alarms .nx-alarm { display: block; border-left: 4px solid var(--nx-muted); padding: 0.25rem 0.75rem; }
+.nx-alarms .nx-alarm-warning { border-left-style: dashed; border-left-color: var(--nx-warn); }
+.nx-alarms .nx-alarm-critical { border-left-style: double; border-left-width: 6px; border-left-color: var(--nx-warn); }
+.nx-alarm-critical strong { color: var(--nx-warn); }
+.nx-alarm-acknowledged em { color: var(--nx-muted); }
