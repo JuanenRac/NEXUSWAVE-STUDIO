@@ -7,8 +7,10 @@ import type { Session } from "../api/accounts";
 import { acknowledgeAlarm, type Alarm, type Alarms as AlarmsData } from "../api/alarms";
 import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
+import { AlarmList } from "../ui/components/AlarmList";
+import { LoadNotice } from "../ui/components/LoadNotice";
+import { Panel } from "../ui/components/Panel";
 
-const SEVERITY_TEXT = { info: "severityInfo", warning: "severityWarning", critical: "severityCritical" } as const;
 const KIND_TEXT = { raised: "alarmRaised", acknowledged: "alarmAcknowledged", cleared: "alarmCleared" } as const;
 export const HISTORY_SHOWN = 20;
 
@@ -30,25 +32,32 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
     // The next refresh shows the result.
     void acknowledgeAlarm(alarm, token).catch(() => setFailed(true));
   };
+  const shown = alarms.active.map((alarm) => {
+    const { title, action } = alarmText(alarm.code, language);
+    return {
+      nodeId: alarm.node_id,
+      code: alarm.code,
+      severity: alarm.severity,
+      acknowledged: alarm.acknowledged,
+      message: title,
+      detail: action,
+      since: time(alarm.since_ms),
+      source: alarm,
+    };
+  });
   return (
-    <section className="nx-panel" aria-busy={state === "loading"}>
-      <h2 className="nx-title">{texts.alarms}</h2>
-      {state === "ready" ? (alarms.active.length === 0 ? <p>{texts.noAlarms}</p> : null) : <p role={state === "loading" ? "status" : "alert"} data-state={state}>{texts[STATE_TEXT[state]]}</p>}
+    <Panel id="alarms" title={texts.alarms} busy={state === "loading"}>
+      {state === "ready" ? null : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {failed ? <p role="alert">{texts.acknowledgeFailed}</p> : null}
-      <ul className="nx-alarms">
-        {alarms.active.map((alarm) => {
-          const { title, action } = alarmText(alarm.code, language);
-          return (
-            <li key={`${alarm.node_id} ${alarm.code}`} data-severity={alarm.severity}>
-              <strong>{texts[SEVERITY_TEXT[alarm.severity]]}: {title}</strong> ({alarm.node_id}, {time(alarm.since_ms)})
-              {action === "" ? null : <div>{action}</div>}
-              {alarm.acknowledged ? <span>{texts.alarmAcknowledged}</span> : operator === null ? null : (
-                <button type="button" onClick={() => acknowledge(alarm, operator.token)}>{texts.acknowledge}</button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      {state !== "ready" && shown.length === 0 ? null : (
+        <AlarmList
+          alarms={shown}
+          texts={{ ...texts, acknowledged: texts.alarmAcknowledged }}
+          action={operator === null ? undefined : (alarm) => (
+            <button type="button" onClick={() => acknowledge(alarm.source, operator.token)}>{texts.acknowledge}</button>
+          )}
+        />
+      )}
       {alarms.history.length === 0 ? null : (
         <details>
           <summary>{texts.alarmHistory}</summary>
@@ -61,6 +70,6 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
           </ul>
         </details>
       )}
-    </section>
+    </Panel>
   );
 }

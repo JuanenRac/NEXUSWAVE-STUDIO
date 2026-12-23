@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- The themes, the selectors of theme and language, the panels, the list of alarms and the online badge are now those of NEXUSWAVE-UI, copied into `src/ui/` by `tools/sync_ui.py` and checked by a test.
+- Accessibility: the language selector names each language in itself, each panel is a region named by its title, the shapes of states are hidden from screen readers and the audit log can be scrolled with the keyboard. Alarms not acknowledged and most severe are shown first. Not tried with a screen reader.
+- The pictures of the README are taken again from the running console with simulated data.
+
 - README (eight languages): mention the RDS editor and the alarms panel, and say that neither has been seen in a browser.
 
 - RDS editor in the eight languages: PI, static or scrolling programme name, RadioText, programme type, TP, TA, music/speech, decoder identification, clock time, alternative frequencies and other networks, with the same strict rules as NEXUSWAVE-NODE-RDS, a preview of the names a receiver is sent and the settings saved to and opened from a file. Nothing is sent to any node; not tried in a browser.

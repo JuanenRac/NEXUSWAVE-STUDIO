@@ -6,11 +6,16 @@ A web page built with React and Vite. It has no server of its own and keeps no d
 |---|---|
 | `src/api/` | the calls to the server: reading, accounts, system, updates |
 | `src/views/` | the pages: overview, chain, accounts, system, updates, about |
-| `src/theme/` | colour themes |
+| `src/theme/` | the theme selector and where its choice is kept |
+| `src/ui/` | copy of the shared components and themes of NEXUSWAVE-UI |
 | `src/rds/` | settings of RDS: text form, rules, character table and texts |
 | `src/locales/` | the eight languages |
 
 Who serves the page decides how `/api` reaches the server: the development server of Vite, the nginx of the container or the HTTPS front of an installation.
+
+## Shared components
+
+The themes, the selectors of theme and language, the panels, the list of alarms and the online badge are those of NEXUSWAVE-UI. `src/ui/` is a copy, so the console builds on its own: change them in NEXUSWAVE-UI and run `python tools/sync_ui.py` with both folders side by side. A test refuses a copy edited here (`src/ui/ui.lock.json`); `python tools/sync_ui.py --check` says whether the copy is behind.
 
 ## RDS editor
 

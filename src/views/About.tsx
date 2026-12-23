@@ -4,15 +4,14 @@
 import { useState } from "react";
 import packageInfo from "../../package.json";
 import type { Language } from "../locales/index";
+import { DisclosurePanel } from "../ui/components/Panel";
 import { SYSTEM_TEXTS } from "./systemText";
 
 export function About({ language }: { language: Language }) {
   const texts = SYSTEM_TEXTS[language];
   const [open, setOpen] = useState(false);
   return (
-    <section className="nx-panel">
-      <h2 className="nx-title">{texts.help}</h2>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? texts.hide : texts.show}</button>
+    <DisclosurePanel id="help" title={texts.help} open={open} onToggle={() => setOpen(!open)} showText={texts.show} hideText={texts.hide}>
       {!open ? null : (
         <>
           <p>{texts.helpOverview}</p>
@@ -24,6 +23,6 @@ export function About({ language }: { language: Language }) {
           <p>{texts.untested}</p>
         </>
       )}
-    </section>
+    </DisclosurePanel>
   );
 }

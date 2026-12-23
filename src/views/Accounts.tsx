@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AccountApi, PASSWORD_MIN, ROLES, type Account, type AuditEntry, type Role, type Session } from "../api/accounts";
 import { ApiError, cleanToken } from "../api/client";
 import type { Language } from "../locales/index";
+import { DisclosurePanel } from "../ui/components/Panel";
 import { ACCOUNT_TEXTS, accountFailure, type AccountText } from "./accountText";
 import { QrCode } from "./QrCode";
 
@@ -133,9 +134,7 @@ export function Accounts({ language, session, onSession }: Props) {
   );
 
   return (
-    <section className="nx-panel">
-      <h2 className="nx-title">{t.accounts}</h2>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t.hide : t.show}</button>
+    <DisclosurePanel id="accounts" title={t.accounts} open={open} onToggle={() => setOpen(!open)} showText={t.show} hideText={t.hide}>
       {!open ? null : (
         <>
           {message !== null ? <p role="alert">{t[message]}</p> : null}
@@ -294,7 +293,7 @@ export function Accounts({ language, session, onSession }: Props) {
               <button type="button" disabled={busy} onClick={() => void run(async () => setAudit(await api.audit()))}>{t.refresh}</button>
               {audit !== null && !audit.persistent ? <p role="note">{t.notStored}</p> : null}
               {audit !== null ? (
-                <div className="nx-table">
+                <div className="nx-table" tabIndex={0} role="region" aria-label={t.audit}>
                   <table>
                     <thead><tr><th>{t.when}</th><th>{t.who}</th><th>{t.action}</th><th>{t.answer}</th></tr></thead>
                     <tbody>
@@ -314,6 +313,6 @@ export function Accounts({ language, session, onSession }: Props) {
           ) : null}
         </>
       )}
-    </section>
+    </DisclosurePanel>
   );
 }
