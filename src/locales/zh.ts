@@ -76,5 +76,16 @@ const texts = {
   upForbidden: "您的角色无权执行此操作。",
   signInFirst: "请登录后查看节点和音频链路。",
   haveReadToken: "我有读取令牌",
+  alarms: "告警",
+  noAlarms: "当前没有告警。",
+  alarmHistory: "告警历史",
+  acknowledge: "确认",
+  acknowledgeFailed: "无法确认该告警。",
+  alarmRaised: "已触发",
+  alarmAcknowledged: "已确认",
+  alarmCleared: "已解除",
+  severityInfo: "信息",
+  severityWarning: "警告",
+  severityCritical: "严重",
 };
 export default texts;

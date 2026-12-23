@@ -4,7 +4,7 @@ import { devices, expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { startStack, type Stack } from "../stack";
 
-const themes = JSON.parse(readFileSync(new URL("../../src/theme/themes.json", import.meta.url), "utf8")) as { id: string; colors: { bg: string } }[];
+const themes = JSON.parse(readFileSync(new URL("../../src/ui/theme/themes.json", import.meta.url), "utf8")) as { id: string; colors: { bg: string } }[];
 const LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"];
 const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
@@ -39,8 +39,12 @@ async function signInAndOpenAll(page: Page) {
   await page.locator('form:has(input[name="name"]) button[type="submit"]').click();
   await expect(page.locator("tbody tr").first()).toBeVisible();
   await expect(page.locator(".nx-chain-node").first()).toBeVisible();
-  await page.locator("section:last-of-type > button[aria-expanded=false]").click();
+  const closed = page.locator("section > button[aria-expanded=false]");
+  while ((await closed.count()) > 0) await closed.first().click();
   await expect(page.locator('select[name="component"]')).toBeVisible();
+  // The editor of the schedule is the widest form of the page.
+  await page.locator("section[aria-labelledby=automation-title] > button").click();
+  await expect(page.locator('section[aria-labelledby=automation-title] input[type="time"], section[aria-labelledby=automation-title] fieldset').first()).toBeVisible();
 }
 
 test("every theme paints the page and the choice is kept", async ({ page }) => {

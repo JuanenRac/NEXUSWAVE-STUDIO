@@ -33,8 +33,6 @@
 }
 
 body { margin: 0; background: var(--nx-bg); color: var(--nx-text); font-family: system-ui, "Segoe UI", sans-serif; }
-.nx-panel { background: var(--nx-panel); border: 1px solid var(--nx-line); border-radius: 0.75rem; padding: 1rem; }
-.nx-title { color: var(--nx-accent); margin: 0 0 0.5rem; }
 
 /* The column may be narrower than its content: a wide table scrolls inside its panel instead of widening the page. */
 main { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -43,8 +41,8 @@ header h1 { flex: 1 0 100%; }
 input, select, button { font: inherit; color: var(--nx-text); background: var(--nx-panel); border: 1px solid var(--nx-line); border-radius: 0.4rem; padding: 0.25rem 0.5rem; }
 button { cursor: pointer; }
 button[type="submit"] { background: var(--nx-accent); border-color: var(--nx-accent); color: var(--nx-on-accent); }
-:focus-visible { outline: 2px solid var(--nx-accent); outline-offset: 2px; }
 ul { list-style: none; margin: 0; padding: 0; }
+.nx-log { max-height: 20rem; overflow: auto; border: 1px solid var(--nx-line); border-radius: 0.4rem; padding: 0.5rem; font-size: 0.85rem; }
 li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--nx-line); }
 
 .nx-chain-node { border-top: 1px solid var(--nx-line); padding-top: 0.5rem; }
@@ -53,10 +51,6 @@ li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bo
 .nx-chain-node dd { margin: 0; }
 
 /* A state is never told by colour alone: each one has its own words and its own shape. */
-[data-state="online"] { color: var(--nx-ok); }
-[data-state="online"]::before { content: "\25CF  "; }
-[data-state="offline"] { color: var(--nx-muted); }
-[data-state="offline"]::before { content: "\25CB  "; }
 .nx-chain-node dd[data-state="active"] { color: var(--nx-warn); font-weight: 700; }
 .nx-chain-node dd[data-state="active"]::before { content: "\25B2  "; }
 .nx-chain-node dd[data-state="idle"]::before { content: "\25CF  "; }
@@ -66,10 +60,17 @@ li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bo
 [role="alert"]::before { content: "\26A0  "; }
 [role="note"] { color: var(--nx-warn); border: 1px dashed currentColor; border-radius: 0.4rem; padding: 0.3rem 0.5rem; }
 
+/* The RDS editor: one field under another, flags beside their box. */
+.nx-rds label { display: grid; gap: 0.2rem; margin: 0.5rem 0; }
+.nx-rds label.nx-check { display: flex; align-items: center; gap: 0.5rem; }
+.nx-rds fieldset { border: 1px solid var(--nx-line); border-radius: 0.4rem; margin: 0.5rem 0; min-width: 0; }
+.nx-frames code { white-space: pre; }
+
 /* The accounts panel: forms one under another, and a table that scrolls on a narrow screen. */
 .nx-panel form { margin: 0.5rem 0; }
 .nx-panel li { flex-wrap: wrap; gap: 0.4rem; }
 .nx-table { overflow-x: auto; }
 .nx-table table { border-collapse: collapse; width: 100%; }
 .nx-table th, .nx-table td { text-align: left; padding: 0.2rem 0.5rem; border-bottom: 1px solid var(--nx-line); }
-input, code { max-width: 100%; overflow-wrap: anywhere; }
+input, select, code { max-width: 100%; overflow-wrap: anywhere; }
+.nx-panel fieldset { min-width: 0; }

@@ -4,14 +4,15 @@
 import type { ChainStatus } from "../api/client";
 import type { Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
+import { LoadNotice } from "../ui/components/LoadNotice";
+import { Panel } from "../ui/components/Panel";
 import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } from "./chainFormat";
 
 export function Chain({ chain, state, texts }: { chain: ChainStatus; state: LoadState; texts: Texts }) {
   return (
-    <section className="nx-panel" aria-busy={state === "loading"}>
-      <h2 className="nx-title">{texts.chain}</h2>
+    <Panel id="chain" title={texts.chain} busy={state === "loading"}>
       {chain.simulated ? <p role="note">{texts.simulatedData}</p> : null}
-      {state === "ready" ? (chain.nodes.length === 0 ? <p>{texts.noChain}</p> : null) : <p role={state === "loading" ? "status" : "alert"} data-state={state}>{texts[STATE_TEXT[state]]}</p>}
+      {state === "ready" ? (chain.nodes.length === 0 ? <p>{texts.noChain}</p> : null) : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {chain.nodes.map((node) => {
         const limiter = limiterState(node);
         return (
@@ -38,6 +39,6 @@ export function Chain({ chain, state, texts }: { chain: ChainStatus; state: Load
           </article>
         );
       })}
-    </section>
+    </Panel>
   );
 }

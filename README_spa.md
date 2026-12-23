@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-La consola de navegador para gestionar uno o varios nodos a través del servidor. Los nodos conservan su autonomía. Hoy muestra el estado del servidor y la lista de nodos. También tiene una vista de la cadena de audio, leída del servidor con un intervalo fijado en un fichero de ajustes (cinco segundos por defecto, nunca menos de uno), con los valores que simula el servidor marcados como simulados; sus errores de API llevan el estado HTTP y el código del servidor. Solo se ha abierto en un navegador sin ventana, para hacer las capturas de abajo. Con un servidor que pide token de lectura, se lo pide a la persona y lo guarda solo en la memoria de la página. Tiene un panel de cuentas (inicio de sesión con segundo factor opcional y, según el rol, gestionar cuentas, leer el registro de auditoría y guardar o restaurar una copia cifrada) y un panel de actualizaciones para el administrador, que necesita las actualizaciones encendidas en el servidor, donde están apagadas por defecto. Los temas de color se eligen en la cabecera. Los paneles de cuentas y actualizaciones no se han probado en un navegador contra el servidor, y de los temas solo se ha visto el de la marca.
+La consola de navegador para gestionar uno o varios nodos a través del servidor. Los nodos conservan su autonomía. Hoy muestra el estado del servidor y la lista de nodos. También tiene una vista de la cadena de audio, leída del servidor con un intervalo fijado en un fichero de ajustes (cinco segundos por defecto, nunca menos de uno), con los valores que simula el servidor marcados como simulados; sus errores de API llevan el estado HTTP y el código del servidor. Solo se ha abierto en un navegador sin ventana, para hacer las capturas de abajo. Con un servidor que pide token de lectura, se lo pide a la persona y lo guarda solo en la memoria de la página. Tiene un panel de cuentas (inicio de sesión con segundo factor opcional y, según el rol, gestionar cuentas, leer el registro de auditoría y guardar o restaurar una copia cifrada) y un panel de actualizaciones para el administrador, que necesita las actualizaciones encendidas en el servidor, donde están apagadas por defecto. Los temas de color se eligen en la cabecera. Los paneles de cuentas y actualizaciones no se han probado en un navegador contra el servidor, y de los temas solo se ha visto el de la marca. Un editor de RDS comprueba los ajustes de una emisora y los guarda en un fichero; no envía nada y no se ha probado en un navegador. Muestra las alarmas activas y su historial, con el título y la acción de cada una en los ocho idiomas, y permite reconocerlas a los roles autorizados. Este panel no se ha visto en un navegador.
 
 ## Capturas de pantalla
 
@@ -59,13 +59,55 @@ La consola de navegador para gestionar uno o varios nodos a través del servidor
 
 <p align="center"><em>Al ancho de un teléfono, con datos simulados.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Cuentas, copia de seguridad y registro de auditoría, con un administrador creado para la captura. Las horas del registro van tapadas." width="70%">
+</p>
+
+<p align="center"><em>Cuentas, copia de seguridad y registro de auditoría, con un administrador creado para la captura. Las horas del registro van tapadas.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Activar el segundo factor. El código QR y el secreto van tapados." width="70%">
+</p>
+
+<p align="center"><em>Activar el segundo factor. El código QR y el secreto van tapados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Códigos de recuperación, que solo se muestran una vez (aquí tapados)." width="70%">
+</p>
+
+<p align="center"><em>Códigos de recuperación, que solo se muestran una vez (aquí tapados).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Actualizaciones contra el simulador del servidor: una versión inventada para la prueba, verificada y en espera." width="70%">
+</p>
+
+<p align="center"><em>Actualizaciones contra el simulador del servidor: una versión inventada para la prueba, verificada y en espera.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="El tema claro de la marca, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>El tema claro de la marca, con datos simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="El tema Forest, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>El tema Forest, con datos simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="El tema oscuro de alto contraste, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>El tema oscuro de alto contraste, con datos simulados.</em></p>
+
 ## Estado del proyecto
 
 🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer
 
 | Área | Estado | Qué significa aquí |
 |---|---|---|
-| Software | 🟠 | Escrito en parte: el estado de la cadena de audio, el token de lectura, las cuentas y las actualizaciones están escritos y probados solo con pruebas y en simulación; otras funciones previstas no están escritas. |
+| Software | 🟠 | Escrito en parte: el estado de la cadena de audio, las alarmas, el token de lectura, las cuentas y las actualizaciones están escritos y probados solo con pruebas y en simulación; otras funciones previstas no están escritas. |
 | Pruebas | 🟠 | Pruebas automáticas con datos sintéticos y dobles; sin equipos reales, sin broker real y sin navegador. |
 | Hardware | 🔴 | Nada ha funcionado en hardware real. |
 | Documentación | 🟠 | Ocho README y primeras notas; crecerá con el código. |

@@ -7,6 +7,7 @@ import { COMPONENTS, signatureHeader, UpdateApi, type Component, type UpdateStat
 import { refreshInterval } from "../config";
 import type { Session } from "../api/accounts";
 import type { Texts } from "../locales/index";
+import { DisclosurePanel } from "../ui/components/Panel";
 import { codeText, failureText } from "./updateText";
 
 export function Updates({ texts, session }: { texts: Texts; session: Session | null }) {
@@ -110,9 +111,7 @@ export function Updates({ texts, session }: { texts: Texts; session: Session | n
   const running = busy || job?.state === "running";
 
   return (
-    <section className="nx-panel">
-      <h2 className="nx-title">{texts.updates}</h2>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? texts.upHide : texts.upShow}</button>
+    <DisclosurePanel id="updates" title={texts.updates} open={open} onToggle={() => setOpen(!open)} showText={texts.upShow} hideText={texts.upHide}>
       {!open ? null : (
         <>
           {token === null ? (
@@ -181,6 +180,6 @@ export function Updates({ texts, session }: { texts: Texts; session: Session | n
           ) : null}
         </>
       )}
-    </section>
+    </DisclosurePanel>
   );
 }

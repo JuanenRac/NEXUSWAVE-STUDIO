@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/NEXUSWAVE-SERVER
-          ref: db8004ea6346ea6c9ee91cce8016ef4599da33a6
+          ref: fa400d40088ac86cb5c8734ef57bb2adc5338ead
           path: nexuswave-server
           persist-credentials: false
       - name: Set up Node.js

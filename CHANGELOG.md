@@ -4,12 +4,29 @@
 
 ### Added
 
-- Second factor: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a NEXUSWAVE-SERVER that has them.
-- Browser tests of Studio against NEXUSWAVE-SERVER as it is installed (HTTPS front, sign-in required, simulated chain and updates): first administrator, sign-in, roles, password, second factor, backup and restore, updates, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
+- Browser tests of Studio against NEXUSWAVE-SERVER as it is installed (HTTPS front, sign-in required, simulated chain, automation and updates): first administrator, sign-in, roles, password, second factor, backup and restore, updates, alarms, automation, RDS editor, system and help panels, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
 
+- Automation panel in the eight languages: selected source and profile and why, manual override, week calendar and single dates, editor of the schedule with silence fallback, and history. It only selects and never switches RF on. It needs the matching NEXUSWAVE-SERVER change with its simulation on, and has not been seen in a browser.
+
+- Seeded tests feed random and damaged input to the readers of the answers of the server and of RDS files.
+
+- The themes, the selectors of theme and language, the panels, the list of alarms and the online badge are now those of NEXUSWAVE-UI, copied into `src/ui/` by `tools/sync_ui.py` and checked by a test.
+- Accessibility: the language selector names each language in itself, each panel is a region named by its title, the shapes of states are hidden from screen readers and the audit log can be scrolled with the keyboard. Alarms not acknowledged and most severe are shown first. Not tried with a screen reader.
+- The pictures of the README are taken again from the running console with simulated data.
+
+- README (eight languages): mention the RDS editor and the alarms panel, and say that neither has been seen in a browser.
+
+- RDS editor in the eight languages: PI, static or scrolling programme name, RadioText, programme type, TP, TA, music/speech, decoder identification, clock time, alternative frequencies and other networks, with the same strict rules as NEXUSWAVE-NODE-RDS, a preview of the names a receiver is sent and the settings saved to and opened from a file. Nothing is sent to any node; not tried in a browser.
+- Alarms panel: active alarms with their title and what to do in the eight languages, acknowledgement for a signed in administrator, technician or operator, and the latest changes. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.
+- Documentation of architecture, installation, configuration and tests (`docs/`), with a test of the documented settings.
+
+- System panel for an administrator or technician: health of the server, its log (view and download), a diagnostics file without secrets and, when the server allows it, a restart with confirmation. Help and about panel. Eight languages and tests. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.
 ### Changed
 
+- Pictures of the accounts, the second factor (secrets covered), the updates and three themes, taken against the simulated server; the earlier pictures are taken again.
 - README (eight languages): describe the accounts panel, the updates panel and the colour themes, and say what has not been tried in a browser.
+
+- Second factor: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a NEXUSWAVE-SERVER that has them.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - Accounts panel in the eight languages: sign in (with a second factor code when the account has one), change the password, turn the second factor on or off, and, by role, manage accounts, read the audit log and download or restore an encrypted backup. A signed in administrator or technician uses the update panel without typing the administrator token. It needs the matching NEXUSWAVE-SERVER change; not tried in a browser against it.
 - Updates panel for the administrator: installed versions of the server and Studio, check of the newest GitHub release, upload of a signed package, installation after typing the program name, going back and the state of the job; texts in the eight languages. The administrator token is kept only in memory. nginx lets the package through. It needs the matching change of NEXUSWAVE-SERVER and has not been seen in a browser.

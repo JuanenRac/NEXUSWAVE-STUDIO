@@ -3,16 +3,24 @@
 
 import { useEffect, useState } from "react";
 import type { Session } from "./api/accounts";
+import { fetchAlarms, NO_ALARMS } from "./api/alarms";
+import { fetchAutomation, NO_AUTOMATION } from "./api/automation";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { loadLanguage, saveLanguage } from "./theme/store";
+import { About } from "./views/About";
+import { Alarms } from "./views/Alarms";
+import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
+import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
+import { Rds } from "./views/Rds";
 import { ReadToken } from "./views/ReadToken";
+import { System } from "./views/System";
 import { Updates } from "./views/Updates";
 
 export function App() {
@@ -21,6 +29,10 @@ export function App() {
   const [nodesState, setNodesState] = useState<LoadState>("loading");
   const [chain, setChain] = useState<ChainStatus>({ simulated: false, nodes: [] });
   const [chainState, setChainState] = useState<LoadState>("loading");
+  const [alarms, setAlarms] = useState(NO_ALARMS);
+  const [alarmsState, setAlarmsState] = useState<LoadState>("loading");
+  const [automation, setAutomation] = useState(NO_AUTOMATION);
+  const [automationState, setAutomationState] = useState<LoadState>("loading");
   // Memory only: reloading the page asks for it again.
   const [token, setToken] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
@@ -51,6 +63,8 @@ export function App() {
         // What was read with a token is not left on the screen.
         setNodes([]);
         setChain({ simulated: false, nodes: [] });
+        setAlarms(NO_ALARMS);
+        setAutomation(NO_AUTOMATION);
         if (session !== null) setSession(null);
         else if (token !== null) setToken(null);
       }
@@ -73,6 +87,22 @@ export function App() {
         },
         (failure) => active && setChainState(failed(failure)),
       );
+      void fetchAlarms(fetch, readWith).then(
+        (list) => {
+          if (!active) return;
+          setAlarms(list);
+          setAlarmsState("ready");
+        },
+        (failure) => active && setAlarmsState(failed(failure)),
+      );
+      void fetchAutomation(fetch, readWith).then(
+        (data) => {
+          if (!active) return;
+          setAutomation(data);
+          setAutomationState("ready");
+        },
+        (failure) => active && setAutomationState(failed(failure)),
+      );
     };
     void load();
     const timer = setInterval(() => void load(), refreshInterval());
@@ -86,23 +116,20 @@ export function App() {
     <main>
       <header>
         <h1 className="nx-title">NEXUSWAVE Studio</h1>
-        <label>
-          {texts.language}{" "}
-          <select value={language} onChange={(event) => {
-              saveLanguage(event.target.value);
-              setLanguage(event.target.value as Language);
-            }}>
-            {Object.keys(LANGUAGES).map((code) => (
-              <option key={code} value={code}>{code}</option>
-            ))}
-          </select>
-        </label>
+        <LanguagePicker label={texts.language} language={language} onChange={(next) => {
+            saveLanguage(next);
+            setLanguage(next);
+          }} />
         <ThemePicker language={language} />
       </header>
       {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
       {token !== null ? <ReadToken key="token" inUse onChange={useReadToken} texts={texts} /> : null}
       {gate ? null : <Overview key="overview" nodes={nodes} state={nodesState} texts={texts} />}
+      {gate ? null : <Alarms key="alarms" alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
       {gate ? null : <Chain key="chain" chain={chain} state={chainState} texts={texts} />}
+      {gate ? null : <Automation key="automation" data={automation} state={automationState} session={session} language={language} texts={texts} />}
+      {/* The RDS editor only works on a file of this computer: it reads nothing from the server. */}
+      <Rds key="rds" language={language} />
       {/* Keyed: it keeps what was typed and its messages when the rest of the page appears around it. */}
       <Accounts key="accounts" language={language} session={session} onSession={setSession} required={gate} />
       {gate ? (
@@ -113,6 +140,8 @@ export function App() {
         </details>
       ) : null}
       {gate ? null : <Updates key="updates" texts={texts} session={session} />}
+      {gate ? null : <System key="system" language={language} session={session} />}
+      <About key="about" language={language} />
     </main>
   );
 }

@@ -4,20 +4,22 @@
 import type { NodeState } from "../api/client";
 import type { Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
+import { LoadNotice } from "../ui/components/LoadNotice";
+import { Panel } from "../ui/components/Panel";
+import { StatusBadge } from "../ui/components/StatusBadge";
 
 export function Overview({ nodes, state, texts }: { nodes: NodeState[]; state: LoadState; texts: Texts }) {
   return (
-    <section className="nx-panel" aria-busy={state === "loading"}>
-      <h2 className="nx-title">{texts.nodes}</h2>
-      {state === "ready" ? (nodes.length === 0 ? <p>{texts.noNodes}</p> : null) : <p role={state === "loading" ? "status" : "alert"} data-state={state}>{texts[STATE_TEXT[state]]}</p>}
+    <Panel id="nodes" title={texts.nodes} busy={state === "loading"}>
+      {state === "ready" ? (nodes.length === 0 ? <p>{texts.noNodes}</p> : null) : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       <ul>
         {nodes.map((node) => (
           <li key={node.node_id}>
             <span>{node.node_id}</span>
-            <span data-state={node.online ? "online" : "offline"}>{node.online ? texts.online : texts.offline}</span>
+            <StatusBadge online={node.online} label={node.online ? texts.online : texts.offline} />
           </li>
         ))}
       </ul>
-    </section>
+    </Panel>
   );
 }

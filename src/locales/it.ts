@@ -76,5 +76,16 @@ const texts = {
   upForbidden: "Il tuo ruolo non lo consente.",
   signInFirst: "Accedi per vedere i nodi e la catena audio.",
   haveReadToken: "Ho un token di lettura",
+  alarms: "Allarmi",
+  noAlarms: "Nessun allarme attivo.",
+  alarmHistory: "Cronologia degli allarmi",
+  acknowledge: "Riconosci",
+  acknowledgeFailed: "Non è stato possibile riconoscere l'allarme.",
+  alarmRaised: "Attivato",
+  alarmAcknowledged: "Riconosciuto",
+  alarmCleared: "Risolto",
+  severityInfo: "Informazione",
+  severityWarning: "Avviso",
+  severityCritical: "Critico",
 };
 export default texts;

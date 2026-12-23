@@ -76,5 +76,16 @@ const texts = {
   upForbidden: "Votre rôle ne le permet pas.",
   signInFirst: "Connectez-vous pour voir les nœuds et la chaîne audio.",
   haveReadToken: "J’ai un jeton de lecture",
+  alarms: "Alarmes",
+  noAlarms: "Aucune alarme active.",
+  alarmHistory: "Historique des alarmes",
+  acknowledge: "Acquitter",
+  acknowledgeFailed: "L'alarme n'a pas pu être acquittée.",
+  alarmRaised: "Déclenchée",
+  alarmAcknowledged: "Acquittée",
+  alarmCleared: "Résolue",
+  severityInfo: "Information",
+  severityWarning: "Avertissement",
+  severityCritical: "Critique",
 };
 export default texts;

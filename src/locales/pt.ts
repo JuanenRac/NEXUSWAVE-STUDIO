@@ -76,5 +76,16 @@ const texts = {
   upForbidden: "A sua função não permite isto.",
   signInFirst: "Inicie sessão para ver os nós e a cadeia de áudio.",
   haveReadToken: "Tenho um token de leitura",
+  alarms: "Alarmes",
+  noAlarms: "Não há alarmes ativos.",
+  alarmHistory: "Histórico de alarmes",
+  acknowledge: "Confirmar",
+  acknowledgeFailed: "Não foi possível confirmar o alarme.",
+  alarmRaised: "Ativado",
+  alarmAcknowledged: "Confirmado",
+  alarmCleared: "Resolvido",
+  severityInfo: "Informação",
+  severityWarning: "Aviso",
+  severityCritical: "Crítico",
 };
 export default texts;

@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto. Con un server che richiede un token di lettura, lo chiede alla persona e lo tiene solo nella memoria della pagina. Ha un pannello degli account (accesso con secondo fattore facoltativo e, secondo il ruolo, gestione degli account, lettura del registro di audit, salvataggio o ripristino di un backup cifrato) e un pannello degli aggiornamenti per l'amministratore, che richiede gli aggiornamenti attivati nel server, dove sono disattivati per impostazione predefinita. I temi colore si scelgono nell'intestazione. I pannelli di account e aggiornamenti non sono stati provati in un browser con il server, e dei temi è stato visto solo quello del marchio.
+La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto. Con un server che richiede un token di lettura, lo chiede alla persona e lo tiene solo nella memoria della pagina. Ha un pannello degli account (accesso con secondo fattore facoltativo e, secondo il ruolo, gestione degli account, lettura del registro di audit, salvataggio o ripristino di un backup cifrato) e un pannello degli aggiornamenti per l'amministratore, che richiede gli aggiornamenti attivati nel server, dove sono disattivati per impostazione predefinita. I temi colore si scelgono nell'intestazione. I pannelli di account e aggiornamenti non sono stati provati in un browser con il server, e dei temi è stato visto solo quello del marchio. Un editor RDS controlla le impostazioni di un'emittente e le salva in un file; non invia nulla e non è stato provato in un browser. Mostra gli allarmi attivi e la loro cronologia, con titolo e azione di ciascuno nelle otto lingue, e consente ai ruoli autorizzati di riconoscerli. Questo pannello non è stato visto in un browser.
 
 ## Schermate
 
@@ -59,13 +59,55 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 
 <p align="center"><em>Alla larghezza di un telefono, con dati simulati.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti." width="70%">
+</p>
+
+<p align="center"><em>Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Attivazione del secondo fattore. Codice QR e segreto sono coperti." width="70%">
+</p>
+
+<p align="center"><em>Attivazione del secondo fattore. Codice QR e segreto sono coperti.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Codici di recupero, mostrati una sola volta (qui coperti)." width="70%">
+</p>
+
+<p align="center"><em>Codici di recupero, mostrati una sola volta (qui coperti).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Aggiornamenti con il simulatore del server: una versione inventata per la prova, verificata e in attesa." width="70%">
+</p>
+
+<p align="center"><em>Aggiornamenti con il simulatore del server: una versione inventata per la prova, verificata e in attesa.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="Il tema chiaro del marchio, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Il tema chiaro del marchio, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="Il tema Forest, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Il tema Forest, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Il tema scuro ad alto contrasto, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Il tema scuro ad alto contrasto, con dati simulati.</em></p>
+
 ## Stato del progetto
 
 🟢 Fatto e verificato · 🟡 Funziona con limiti noti · 🟠 Parziale o non verificato · 🔴 Non fatto
 
 | Area | Stato | Cosa significa |
 |---|---|---|
-| Software | 🟠 | Scritto in parte: lo stato della catena audio, il token di lettura, gli account e gli aggiornamenti sono scritti e provati solo con test e in simulazione; altre funzioni previste non sono scritte. |
+| Software | 🟠 | Scritto in parte: lo stato della catena audio, gli allarmi, il token di lettura, gli account e gli aggiornamenti sono scritti e provati solo con test e in simulazione; altre funzioni previste non sono scritte. |
 | Test | 🟠 | Test automatici con dati sintetici e sostituti; nessun apparecchio reale, nessun broker reale e nessun browser. |
 | Hardware | 🔴 | Nulla è stato eseguito su hardware reale. |
 | Documentazione | 🟠 | Otto README e prime note; crescerà con il codice. |

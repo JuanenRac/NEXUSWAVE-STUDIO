@@ -76,5 +76,16 @@ const texts = {
   upForbidden: "Ihre Rolle erlaubt das nicht.",
   signInFirst: "Melden Sie sich an, um die Knoten und die Audiokette zu sehen.",
   haveReadToken: "Ich habe ein Lese-Token",
+  alarms: "Alarme",
+  noAlarms: "Kein aktiver Alarm.",
+  alarmHistory: "Alarmverlauf",
+  acknowledge: "Quittieren",
+  acknowledgeFailed: "Der Alarm konnte nicht quittiert werden.",
+  alarmRaised: "Ausgelöst",
+  alarmAcknowledged: "Quittiert",
+  alarmCleared: "Behoben",
+  severityInfo: "Information",
+  severityWarning: "Warnung",
+  severityCritical: "Kritisch",
 };
 export default texts;

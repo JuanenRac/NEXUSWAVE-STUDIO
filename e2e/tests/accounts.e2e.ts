@@ -62,7 +62,7 @@ test("a first visit is offered signing in, not a read token", async () => {
   await expect(page.getByText("Sign in to see the nodes and the audio chain.")).toBeVisible();
   await expect(signInForm()).toBeVisible();
   await expect(page.getByLabel("Read token")).toBeHidden();
-  await expect(page.getByRole("heading", { name: "Audio chain" })).toHaveCount(0);
+  for (const name of ["Audio chain", "Alarms", "Automation", "Updates", "System"]) await expect(page.getByRole("heading", { name, exact: true })).toHaveCount(0);
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
@@ -80,7 +80,7 @@ test("a wrong password says so and the right one shows the chain", async () => {
   await signIn("boss", PASSWORD);
   await expect(panel().getByText("Signed in as boss")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Audio chain" })).toBeVisible();
-  await expect(page.getByText("Simulated values: not measured on real equipment.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Audio chain" }).getByText("Simulated values: not measured on real equipment.")).toBeVisible();
   await expect(page.locator(".nx-chain-node").first()).toBeVisible();
 });
 

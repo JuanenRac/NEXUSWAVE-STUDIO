@@ -1,0 +1,17 @@
+{
+  "source": "NEXUSWAVE-UI",
+  "files": {
+    "alarms.ts": "dfcbe3edab10591b1ef96718c84369bbaeca1220dcb8b0670fc97c2a220e6358",
+    "components.css": "432f8d82aa74fb012b527d08381ae2e2ab1c895acfd976e359f3f3cee9e15e68",
+    "languages.ts": "09a75c8d8eadf986faabfa98ac8bc43f907f91ec92984c449cbf03dff15c5ab2",
+    "components/AlarmList.tsx": "147ea20ec1de06bac93e743275570157e8f0c44538b38d1e56e942000c84e439",
+    "components/LanguagePicker.tsx": "e908493cfd72c7ca7da4a6fc434968fea3dd5423b3c0841bf2725100fe54734c",
+    "components/LoadNotice.tsx": "371f74b70be4d9207960bb6db989ef2028c9583c2a1f596c6df5bebaca9e484d",
+    "components/Panel.tsx": "eb00c0fb8aff0f46f716ff038a85407e10e0f0b8c8ac6af019933d44954d7c4b",
+    "components/StatusBadge.tsx": "eb76108e5e644f0b86725309d5e09178c0e344761cc041e3764c1596e71dd5af",
+    "theme/ThemePicker.tsx": "e05a06686bfd889f4e17c77488409865e1ba0a5e3e3713ae2fc358fea663daab",
+    "theme/catalogue.ts": "89f2408c1805bd93ebd97a84497897c5073e17615d9d1f566590c3526488e851",
+    "theme/texts.ts": "75f036a4b64fe12eb6edd33283afc145fe451020b4fac69eb09c65c59a34778d",
+    "theme/themes.json": "23a631b4a94a6ee72d525414272df48a6e40bed8e41ffbec794240200dbc2a06"
+  }
+}

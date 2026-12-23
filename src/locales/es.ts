@@ -76,5 +76,16 @@ const texts = {
   upForbidden: "Tu rol no permite esto.",
   signInFirst: "Inicia sesión para ver los nodos y la cadena de audio.",
   haveReadToken: "Tengo un token de lectura",
+  alarms: "Alarmas",
+  noAlarms: "No hay alarmas activas.",
+  alarmHistory: "Historial de alarmas",
+  acknowledge: "Reconocer",
+  acknowledgeFailed: "No se pudo reconocer la alarma.",
+  alarmRaised: "Activada",
+  alarmAcknowledged: "Reconocida",
+  alarmCleared: "Resuelta",
+  severityInfo: "Información",
+  severityWarning: "Aviso",
+  severityCritical: "Crítica",
 };
 export default texts;

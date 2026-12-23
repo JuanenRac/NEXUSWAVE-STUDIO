@@ -1,5 +1,5 @@
 // NEXUSWAVE-STUDIO - browser tests: the installation as it is deployed. The server of the sibling checkout (built before) with its
-// simulated chain and its simulated updates, login required, and in front of it the HTTPS front of the same server serving the
+// simulated chain, automation and updates, login required, and in front of it the HTTPS front of the same server serving the
 // built Studio. Everything is on 127.0.0.1, in a folder of its own that is deleted at the end.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
@@ -71,6 +71,7 @@ export async function startStack(extra: Record<string, string> = {}): Promise<St
   start("dist/server.mjs", {
     NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(apiPort), NEXUSWAVE_DATA_DIR: join(folder, "data"), NEXUSWAVE_ADMIN_TOKEN: adminToken,
     NEXUSWAVE_READ_TOKEN: "", NEXUSWAVE_REQUIRE_LOGIN: "1", NEXUSWAVE_TRUSTED_PROXY: "127.0.0.2", NEXUSWAVE_SIMULATE_CHAIN: "1",
+    NEXUSWAVE_SIMULATE_AUTOMATION: "1",
     NEXUSWAVE_UPDATE_SIMULATE: "1", NEXUSWAVE_UPDATE: "", NEXUSWAVE_MQTT_URL: "", ...extra,
   });
   start("dist/web.mjs", {

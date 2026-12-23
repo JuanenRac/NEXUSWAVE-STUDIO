@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. Die Knoten bleiben eigenständig. Heute zeigt sie den Serverzustand und die Knotenliste. Außerdem gibt es eine Ansicht der Audiokette, die in einem in einer Einstellungsdatei festgelegten Intervall vom Server gelesen wird (standardmäßig fünf Sekunden, nie unter einer Sekunde); vom Server simulierte Werte sind als simuliert gekennzeichnet, und die API-Fehler tragen den HTTP-Status und den Servercode. Geöffnet wurde sie bisher nur in einem Browser ohne Fenster, für die Bilder unten. Verlangt der Server ein Lese-Token, fragt Studio danach und hält es nur im Speicher der Seite. Es gibt ein Kontenfeld (Anmeldung mit optionalem zweitem Faktor und je nach Rolle Konten verwalten, das Protokoll lesen und eine verschlüsselte Sicherung speichern oder zurückspielen) und ein Aktualisierungsfeld für den Administrator; dafür müssen die Aktualisierungen im Server eingeschaltet sein, wo sie standardmäßig aus sind. Farbthemen werden in der Kopfzeile gewählt. Konten- und Aktualisierungsfeld wurden nicht im Browser gegen den Server erprobt, und von den Themen wurde nur das Markenthema gesehen.
+Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. Die Knoten bleiben eigenständig. Heute zeigt sie den Serverzustand und die Knotenliste. Außerdem gibt es eine Ansicht der Audiokette, die in einem in einer Einstellungsdatei festgelegten Intervall vom Server gelesen wird (standardmäßig fünf Sekunden, nie unter einer Sekunde); vom Server simulierte Werte sind als simuliert gekennzeichnet, und die API-Fehler tragen den HTTP-Status und den Servercode. Geöffnet wurde sie bisher nur in einem Browser ohne Fenster, für die Bilder unten. Verlangt der Server ein Lese-Token, fragt Studio danach und hält es nur im Speicher der Seite. Es gibt ein Kontenfeld (Anmeldung mit optionalem zweitem Faktor und je nach Rolle Konten verwalten, das Protokoll lesen und eine verschlüsselte Sicherung speichern oder zurückspielen) und ein Aktualisierungsfeld für den Administrator; dafür müssen die Aktualisierungen im Server eingeschaltet sein, wo sie standardmäßig aus sind. Farbthemen werden in der Kopfzeile gewählt. Konten- und Aktualisierungsfeld wurden nicht im Browser gegen den Server erprobt, und von den Themen wurde nur das Markenthema gesehen. Ein RDS-Editor prüft die Einstellungen eines Senders und speichert sie in einer Datei; er sendet nichts und wurde nicht im Browser erprobt. Es zeigt die aktiven Alarme und ihren Verlauf, mit Titel und Handlungshinweis in den acht Sprachen, und lässt berechtigte Rollen sie quittieren. Diese Ansicht wurde noch in keinem Browser gesehen.
 
 ## Bildschirmfotos
 
@@ -59,13 +59,55 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 
 <p align="center"><em>In Telefonbreite, mit simulierten Daten.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/accounts.png" alt="Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt." width="70%">
+</p>
+
+<p align="center"><em>Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-setup.png" alt="Einschalten des zweiten Faktors. QR-Code und Geheimnis sind abgedeckt." width="70%">
+</p>
+
+<p align="center"><em>Einschalten des zweiten Faktors. QR-Code und Geheimnis sind abgedeckt.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/two-factor-recovery-codes.png" alt="Wiederherstellungscodes, nur einmal angezeigt (hier abgedeckt)." width="70%">
+</p>
+
+<p align="center"><em>Wiederherstellungscodes, nur einmal angezeigt (hier abgedeckt).</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/updates.png" alt="Aktualisierungen mit dem Simulator des Servers: eine für den Versuch erfundene Version, geprüft und wartend." width="70%">
+</p>
+
+<p align="center"><em>Aktualisierungen mit dem Simulator des Servers: eine für den Versuch erfundene Version, geprüft und wartend.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-nexuswave-light.png" alt="Das helle Markendesign, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Das helle Markendesign, mit simulierten Daten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-forest.png" alt="Das Design Forest, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Das Design Forest, mit simulierten Daten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-contrast-dark.png" alt="Das dunkle Design mit hohem Kontrast, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Das dunkle Design mit hohem Kontrast, mit simulierten Daten.</em></p>
+
 ## Projektstatus
 
 🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Teilweise geschrieben: Zustand der Audiokette, Lese-Token, Konten und Aktualisierungen sind geschrieben und nur mit Tests und in der Simulation erprobt; andere geplante Funktionen fehlen. |
+| Software | 🟠 | Teilweise geschrieben: Zustand der Audiokette, Alarme, Lese-Token, Konten und Aktualisierungen sind geschrieben und nur mit Tests und in der Simulation erprobt; andere geplante Funktionen fehlen. |
 | Tests | 🟠 | Automatische Tests mit synthetischen Daten und Ersatzobjekten; keine echten Geräte, kein echter Broker und kein Browser. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
