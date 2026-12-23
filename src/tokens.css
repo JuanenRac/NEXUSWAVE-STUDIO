@@ -47,6 +47,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 .nx-log { max-height: 20rem; overflow: auto; border: 1px solid var(--nx-line); border-radius: 0.4rem; padding: 0.5rem; font-size: 0.85rem; }
 li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--nx-line); }
 
+.nx-alarms { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.nx-alarms li { border-left: 3px solid var(--nx-muted); padding-left: 0.6rem; }
+.nx-alarms li[data-severity="warning"], .nx-alarms li[data-severity="critical"] { border-left-color: var(--nx-warn); }
+.nx-alarms li[data-severity="critical"] strong { color: var(--nx-warn); }
 .nx-chain-node { border-top: 1px solid var(--nx-line); padding-top: 0.5rem; }
 .nx-chain-node h3 { margin: 0 0 0.25rem; color: var(--nx-muted); }
 .nx-chain-node dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0; }

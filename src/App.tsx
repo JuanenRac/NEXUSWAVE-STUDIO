@@ -3,11 +3,13 @@
 
 import { useEffect, useState } from "react";
 import type { Session } from "./api/accounts";
+import { fetchAlarms, NO_ALARMS } from "./api/alarms";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { refreshInterval } from "./config";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { About } from "./views/About";
+import { Alarms } from "./views/Alarms";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
@@ -22,6 +24,8 @@ export function App() {
   const [nodesState, setNodesState] = useState<LoadState>("loading");
   const [chain, setChain] = useState<ChainStatus>({ simulated: false, nodes: [] });
   const [chainState, setChainState] = useState<LoadState>("loading");
+  const [alarms, setAlarms] = useState(NO_ALARMS);
+  const [alarmsState, setAlarmsState] = useState<LoadState>("loading");
   // Memory only: reloading the page asks for it again.
   const [token, setToken] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
@@ -40,6 +44,7 @@ export function App() {
         // What was read with a token is not left on the screen.
         setNodes([]);
         setChain({ simulated: false, nodes: [] });
+        setAlarms(NO_ALARMS);
         if (session !== null) setSession(null);
         else if (token !== null) setToken(null);
       }
@@ -61,6 +66,14 @@ export function App() {
           setChainState("ready");
         },
         (failure) => active && setChainState(failed(failure)),
+      );
+      void fetchAlarms(fetch, readWith).then(
+        (list) => {
+          if (!active) return;
+          setAlarms(list);
+          setAlarmsState("ready");
+        },
+        (failure) => active && setAlarmsState(failed(failure)),
       );
     };
     void load();
@@ -87,6 +100,7 @@ export function App() {
       </header>
       {(refused && session === null) || token !== null ? <ReadToken inUse={token !== null} onChange={setToken} texts={texts} /> : null}
       <Overview nodes={nodes} state={nodesState} texts={texts} />
+      <Alarms alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />
       <Chain chain={chain} state={chainState} texts={texts} />
       <Accounts language={language} session={session} onSession={setSession} />
       <Updates texts={texts} session={session} />

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Alarms panel: active alarms with their title and what to do in the eight languages, acknowledgement for a signed in administrator, technician or operator, and the latest changes. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.
 - Documentation of architecture, installation, configuration and tests (`docs/`), with a test of the documented settings.
 
 - System panel for an administrator or technician: health of the server, its log (view and download), a diagnostics file without secrets and, when the server allows it, a restart with confirmation. Help and about panel. Eight languages and tests. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.

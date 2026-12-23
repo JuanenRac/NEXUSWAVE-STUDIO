@@ -74,5 +74,16 @@ const texts = {
   upDone: "Fatto.",
   upReload: "Ricarica la pagina per vedere il nuovo Studio.",
   upForbidden: "Il tuo ruolo non lo consente.",
+  alarms: "Allarmi",
+  noAlarms: "Nessun allarme attivo.",
+  alarmHistory: "Cronologia degli allarmi",
+  acknowledge: "Riconosci",
+  acknowledgeFailed: "Non è stato possibile riconoscere l'allarme.",
+  alarmRaised: "Attivato",
+  alarmAcknowledged: "Riconosciuto",
+  alarmCleared: "Risolto",
+  severityInfo: "Informazione",
+  severityWarning: "Avviso",
+  severityCritical: "Critico",
 };
 export default texts;
