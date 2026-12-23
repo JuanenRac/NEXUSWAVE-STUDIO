@@ -5,6 +5,7 @@
 - README in eight languages (generated from NEXUSWAVE-DOCS): the RDS settings that travel from the server to the RDS node.
 
 - RDS editor: a signed in operator, technician or administrator can send the settings to an RDS node, after choosing it and confirming; the answer of the node is listed with the node orders, in the eight languages. It needs a NEXUSWAVE-SERVER that has the route. Not tried with a real node.
+## [0.0.3] - Alarms, RDS editor, system and account panels
 
 ### Fixed
 
