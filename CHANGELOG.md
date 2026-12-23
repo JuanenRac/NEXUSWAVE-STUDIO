@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Container: nginx passes `Host` with its port, so the event socket is no longer refused when Studio is published on a port other than 80.
+- Container: nginx tells the server the address of each client in `X-Real-IP`, replacing what the client sent. With the new settings `NEXUSWAVE_PROXY_SOURCE` and `NEXUSWAVE_LISTEN` and a network shared with the server, `NEXUSWAVE_TRUSTED_PROXY` counts failed sign ins for each client (`docs/INSTALL.md`). Not run with Docker.
+
 ### Added
 
 - Main and backup chain panel in the eight languages: selected leg, mode, locks, health of each leg, choice of a leg by hand, return to automatic, unlock and history. It only selects a leg and never switches RF on. Only the simulated chain of the server has something to show.
