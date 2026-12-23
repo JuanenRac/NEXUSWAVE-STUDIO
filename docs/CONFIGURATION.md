@@ -6,4 +6,4 @@
 | `src/studio.config.json` (build time) | `minRefreshMs` | 1000 | the fastest that is allowed; a bad `refreshMs` falls back to it |
 | environment of the container | `NEXUSWAVE_SERVER_UPSTREAM` | `server:18190` | where nginx passes `/api` |
 
-In the browser only the name of the colour theme is stored. Tokens are asked for in the page; see [SECURITY_MODEL.md](SECURITY_MODEL.md).
+In the browser only the names of the colour theme and of the language are stored. Tokens are asked for in the page; see [SECURITY_MODEL.md](SECURITY_MODEL.md).

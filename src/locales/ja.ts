@@ -74,6 +74,8 @@ const texts = {
   upDone: "完了しました。",
   upReload: "新しい Studio を表示するにはページを再読み込みしてください。",
   upForbidden: "このロールでは実行できません。",
+  signInFirst: "ノードと音声チェーンを表示するにはサインインしてください。",
+  haveReadToken: "読み取りトークンを持っています",
   alarms: "アラーム",
   noAlarms: "アクティブなアラームはありません。",
   alarmHistory: "アラーム履歴",

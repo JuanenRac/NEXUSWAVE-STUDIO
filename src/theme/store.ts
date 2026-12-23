@@ -1,6 +1,6 @@
-// NEXUSWAVE-STUDIO - remembers the chosen theme in this browser.
+// NEXUSWAVE-STUDIO - remembers the chosen theme and language in this browser.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
-// This is the only file of the console that writes to the storage of the browser, and it keeps the name of a theme only.
+// This is the only file of the console that writes to the storage of the browser, and it keeps those two choices only.
 
 import { isChoice, SYSTEM } from "./catalogue";
 
@@ -29,6 +29,25 @@ export function saveChoice(choice: string, store: Store | null = browserStore())
   if (!isChoice(choice)) return;
   try {
     store?.setItem(THEME_KEY, choice);
+  } catch {
+    return;
+  }
+}
+
+export const LANGUAGE_KEY = "nexuswave.studio.language";
+
+/** The language chosen before in this browser, or null; whoever reads it checks that it is one of the console. */
+export function loadLanguage(store: Store | null = browserStore()): string | null {
+  try {
+    return store?.getItem(LANGUAGE_KEY) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLanguage(language: string, store: Store | null = browserStore()): void {
+  try {
+    store?.setItem(LANGUAGE_KEY, language);
   } catch {
     return;
   }
