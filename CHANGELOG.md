@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Node orders panel: an operator is no longer offered to restart a node; only an administrator or a technician is, as the server now requires. Identify and stopping the transmitter stay for the three roles.
+
 ## [0.0.3] - Alarms, RDS editor, system and account panels
 
 ### Fixed

@@ -4,6 +4,10 @@ Studio only talks to its own origin, which forwards to the server. A server can 
 
 An account signs in from the accounts panel. The session token, like the typed tokens, is kept in the memory of the page only: reloading signs out. Passwords are sent to the server and never kept; without HTTPS they travel in clear.
 
+## Node orders
+
+The panel offers to restart a node to an administrator or a technician only; an operator identifies nodes and stops a transmitter. The server decides: it refuses an operator that asks for a restart.
+
 ## System panel
 
 The log and the diagnostics file are read with the token of an administrator or technician and stay in the page until it is closed; a download is made in the browser. The diagnostics file is cleaned by the server. The restart button appears only when the server has restarting switched on, and asks first.

@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ApiError } from "../src/api/client";
-import { fetchCommands, ORDERS, parseCommands, sendOrder } from "../src/api/commands";
+import { fetchCommands, ORDERS, ordersFor, parseCommands, sendOrder } from "../src/api/commands";
 import { fetchRedundancy, parseChains, parseEvents, releaseChain, selectLeg, unlockChain } from "../src/api/redundancy";
 import { orderFailure } from "../src/views/operationFormat";
 import { OPERATION_TEXTS } from "../src/views/operationText";
@@ -43,6 +43,11 @@ test("the chains are read with their events, and the orders name the chain and t
   ]);
   assert.ok(asked.every(([, , authorization]) => authorization === "Bearer t"));
   assert.deepEqual(asked[2][3], { leg: "backup" });
+});
+
+test("an operator is not offered to restart a node, an administrator and a technician are", () => {
+  assert.deepEqual(ordersFor("operator"), ["identify", "transmitter.stop"]);
+  for (const role of ["admin", "technician"]) assert.deepEqual(ordersFor(role), ORDERS);
 });
 
 test("an order is sent without a confirmation of RF, and starting a transmitter is not among them", async () => {
