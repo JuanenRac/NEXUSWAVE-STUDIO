@@ -10,6 +10,10 @@
 
 - Node orders panel: an operator is no longer offered to restart a node; only an administrator or a technician is, as the server now requires. Identify and stopping the transmitter stay for the three roles.
 
+### Fixed
+
+- Browser tests make their throwaway passwords with the random generator of `node:crypto` instead of `Math.random`.
+
 ## [0.0.3] - Alarms, RDS editor, system and account panels
 
 ### Fixed

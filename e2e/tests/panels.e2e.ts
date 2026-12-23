@@ -1,9 +1,10 @@
 // NEXUSWAVE-STUDIO - browser tests: alarms, automation, RDS editor, system and help panels of a signed in administrator.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { expect, test, type Page } from "@playwright/test";
+import { randomBytes } from "node:crypto";
 import { startStack, type Stack } from "../stack";
 
-const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
 // The page reads the server again every few seconds.
 const slow = { timeout: 15_000 };
 

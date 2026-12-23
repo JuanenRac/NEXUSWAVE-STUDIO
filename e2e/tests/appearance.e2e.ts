@@ -1,12 +1,13 @@
 // NEXUSWAVE-STUDIO - browser tests: themes, the eight languages and narrow windows.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { devices, expect, test, type Page } from "@playwright/test";
+import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { startStack, type Stack } from "../stack";
 
 const themes = JSON.parse(readFileSync(new URL("../../src/ui/theme/themes.json", import.meta.url), "utf8")) as { id: string; colors: { bg: string } }[];
 const LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt"];
-const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
 
 let stack: Stack;

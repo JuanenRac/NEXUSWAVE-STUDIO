@@ -1,6 +1,7 @@
 // NEXUSWAVE-STUDIO - browser tests: updating against the simulated machine of the server.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { expect, test } from "@playwright/test";
+import { randomBytes } from "node:crypto";
 import { startStack, type Stack } from "../stack";
 
 let stack: Stack;
@@ -12,7 +13,7 @@ test.afterAll(async () => {
 });
 
 test("checking, installing and going back, with the confirmations", async ({ page }) => {
-  const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
+  const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
   const headers = { authorization: `Bearer ${stack.adminToken}` };
   expect((await page.request.post(`${stack.url}/api/v1/users`, { headers, data: { name: "boss", password: PASSWORD, role: "admin" } })).status()).toBe(201);
   page.on("dialog", (dialog) => void dialog.accept());
