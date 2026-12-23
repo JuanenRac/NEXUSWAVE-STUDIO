@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- README in eight languages (generated from NEXUSWAVE-DOCS): the RDS settings that travel from the server to the RDS node.
+
+- RDS editor: a signed in operator, technician or administrator can send the settings to an RDS node, after choosing it and confirming; the answer of the node is listed with the node orders, in the eight languages. It needs a NEXUSWAVE-SERVER that has the route. Not tried with a real node.
+
 ### Fixed
 
 - Container: nginx passes `Host` with its port, so the event socket is no longer refused when Studio is published on a port other than 80.

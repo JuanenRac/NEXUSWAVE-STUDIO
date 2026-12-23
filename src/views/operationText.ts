@@ -59,6 +59,7 @@ const english = {
   busy: "Too many orders are still waiting.",
   denied: "Your account may not do this.",
   notDone: "It could not be done.",
+  rdsApply: "RDS settings",
   neverStarts: "Starting a transmitter is not offered here.",
 };
 
@@ -120,6 +121,7 @@ const spanish: OperationTexts = {
   busy: "Hay demasiadas órdenes en espera.",
   denied: "Su cuenta no puede hacer esto.",
   notDone: "No se ha podido hacer.",
+  rdsApply: "Ajustes RDS",
   neverStarts: "Aquí no se ofrece arrancar un transmisor.",
 };
 
@@ -179,6 +181,7 @@ const german: OperationTexts = {
   busy: "Zu viele Befehle warten noch.",
   denied: "Ihr Konto darf das nicht.",
   notDone: "Es ging nicht.",
+  rdsApply: "RDS-Einstellungen",
   neverStarts: "Das Starten eines Senders wird hier nicht angeboten.",
 };
 
@@ -238,6 +241,7 @@ const french: OperationTexts = {
   busy: "Trop d'ordres sont encore en attente.",
   denied: "Votre compte ne peut pas faire cela.",
   notDone: "Cela n'a pas pu être fait.",
+  rdsApply: "Réglages RDS",
   neverStarts: "Le démarrage d'un émetteur n'est pas proposé ici.",
 };
 
@@ -297,6 +301,7 @@ const italian: OperationTexts = {
   busy: "Troppi ordini sono ancora in attesa.",
   denied: "Il tuo account non può farlo.",
   notDone: "Non è stato possibile.",
+  rdsApply: "Impostazioni RDS",
   neverStarts: "L'avvio di un trasmettitore non è offerto qui.",
 };
 
@@ -356,6 +361,7 @@ const japanese: OperationTexts = {
   busy: "応答待ちの指示が多すぎます。",
   denied: "このアカウントではできません。",
   notDone: "実行できませんでした。",
+  rdsApply: "RDS設定",
   neverStarts: "送信機の起動はここでは提供しません。",
 };
 
@@ -415,6 +421,7 @@ const chinese: OperationTexts = {
   busy: "等待中的指令过多。",
   denied: "你的账户无权这样做。",
   notDone: "未能完成。",
+  rdsApply: "RDS 设置",
   neverStarts: "此处不提供启动发射机。",
 };
 
@@ -474,6 +481,7 @@ const portuguese: OperationTexts = {
   busy: "Há demasiadas ordens em espera.",
   denied: "A sua conta não pode fazer isto.",
   notDone: "Não foi possível.",
+  rdsApply: "Definições RDS",
   neverStarts: "Arrancar um transmissor não é oferecido aqui.",
 };
 

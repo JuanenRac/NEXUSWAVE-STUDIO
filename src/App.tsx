@@ -144,8 +144,8 @@ export function App() {
       {gate ? null : <Redundancy key="redundancy" data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
       {gate ? null : <NodeOrders key="orders" nodes={nodes} session={session} language={language} />}
       {gate ? null : <Automation key="automation" data={automation} state={automationState} session={session} language={language} texts={texts} />}
-      {/* The RDS editor only works on a file of this computer: it reads nothing from the server. */}
-      <Rds key="rds" language={language} />
+      {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
+      <Rds key="rds" language={language} nodes={nodes} session={session} />
       {/* Keyed: it keeps what was typed and its messages when the rest of the page appears around it. */}
       <Accounts key="accounts" language={language} session={session} onSession={setSession} required={gate} />
       {gate ? (
