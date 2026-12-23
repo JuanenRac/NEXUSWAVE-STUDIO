@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
 - README in eight languages (generated from NEXUSWAVE-DOCS): the RDS settings that travel from the server to the RDS node.
 
 - RDS editor: a signed in operator, technician or administrator can send the settings to an RDS node, after choosing it and confirming; the answer of the node is listed with the node orders, in the eight languages. It needs a NEXUSWAVE-SERVER that has the route. Not tried with a real node.
