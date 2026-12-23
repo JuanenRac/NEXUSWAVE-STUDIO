@@ -1,7 +1,10 @@
-// NEXUSWAVE-STUDIO - editor of the RDS settings of a station. It only edits a file: nothing is sent.
+// NEXUSWAVE-STUDIO - editor of the RDS settings of a station: a file, or an RDS node when a signed in person asks for it.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 import { useState, type ChangeEvent } from "react";
+import type { Session } from "../api/accounts";
+import type { NodeState } from "../api/client";
+import { sendRds } from "../api/commands";
 import type { Language } from "../locales/index";
 import {
   emptyForm, MAX_FILE_BYTES, MAX_NETWORKS, NETWORK_DEFAULTS, parse, psFrames, serialize, validate,
@@ -9,18 +12,36 @@ import {
 } from "../rds/config";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { PTY_NAMES, RDS_TEXTS, type RdsTexts } from "../rds/text";
+import { orderFailure } from "./operationFormat";
+import { OPERATION_TEXTS } from "./operationText";
 
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
 /** Half hours from -12:00 to +14:00. */
 const OFFSETS = Array.from({ length: 53 }, (_, index) => index - 24);
 
-export function Rds({ language }: { language: Language }) {
+export function Rds({ language, nodes, session }: { language: Language; nodes: NodeState[]; session: Session | null }) {
   const t: RdsTexts = RDS_TEXTS[language];
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<Form>(emptyForm);
   const [refusedLine, setRefusedLine] = useState<number | null>(null);
   const problems = validate(form);
   const fields = form.fields;
+  const token = session !== null && session.role !== "observer" ? session.token : null;
+  // No node is chosen until the person does: the list also holds nodes that are not RDS nodes.
+  const [chosen, setChosen] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const [sentText, setSentText] = useState<string | null>(null);
+  const [problem, setProblem] = useState<unknown>(null);
+  const nodeId = nodes.some((node) => node.node_id === chosen) ? chosen : "";
+
+  const send = () => {
+    if (token === null) return;
+    const settings = serialize(form);
+    setConfirmed(false);
+    setSentText(null);
+    setProblem(null);
+    void sendRds(nodeId, settings, token).then(() => setSentText(settings), (failure: unknown) => setProblem(failure));
+  };
 
   const set = (key: Key, value: string) => setForm((old) => ({ ...old, fields: { ...old.fields, [key]: value } }));
   const setNetwork = (index: number, key: NetworkKey, value: string) =>
@@ -179,6 +200,24 @@ export function Rds({ language }: { language: Language }) {
             </div>
           )}
           <button type="button" disabled={problems.length > 0} onClick={save}>{t.save}</button>
+          {token === null ? <p>{t.signIn}</p> : nodes.length === 0 ? <p>{t.noNodes}</p> : (
+            <fieldset>
+              <label>
+                {t.node}
+                <select value={nodeId} onChange={(event) => { setChosen(event.target.value); setConfirmed(false); setSentText(null); }}>
+                  <option value="">{t.chooseNode}</option>
+                  {nodes.map((node) => <option key={node.node_id} value={node.node_id}>{node.node_id}</option>)}
+                </select>
+              </label>
+              <label className="nx-check">
+                <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
+                {t.confirmSend}
+              </label>
+              <button type="button" disabled={problems.length > 0 || nodeId === "" || !confirmed} onClick={send}>{t.sendRds}</button>
+            </fieldset>
+          )}
+          {sentText !== null && sentText === serialize(form) ? <p role="status">{t.sentRds}</p> : null}
+          {problem === null ? null : <p role="alert">{orderFailure(problem, OPERATION_TEXTS[language])}</p>}
         </div>
       ) : null}
     </DisclosurePanel>

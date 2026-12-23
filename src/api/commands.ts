@@ -8,8 +8,8 @@ export const ORDERS = ["identify", "restart", "transmitter.stop"] as const;
 export type Order = (typeof ORDERS)[number];
 /** The orders a role is offered: the server refuses `restart` to an operator. */
 export const ordersFor = (role: string): readonly Order[] => (role === "operator" ? ORDERS.filter((order) => order !== "restart") : ORDERS);
-/** Every name the list of the server may hold. */
-export const NAMES = [...ORDERS, "transmitter.start"] as const;
+/** Every name the list of the server may hold; "rds.apply" is sent by the RDS editor. */
+export const NAMES = [...ORDERS, "transmitter.start", "rds.apply"] as const;
 export type CommandName = (typeof NAMES)[number];
 export const STATUSES = ["sent", "acknowledged", "done", "rejected", "failed", "timed_out"] as const;
 export type CommandStatus = (typeof STATUSES)[number];
@@ -55,4 +55,9 @@ export async function fetchCommands(token: string, fetcher: typeof fetch = fetch
 
 export async function sendOrder(nodeId: string, name: Order, token: string, fetcher: typeof fetch = fetch): Promise<void> {
   await call(fetcher, `/api/v1/nodes/${encodeURIComponent(nodeId)}/commands`, token, { name });
+}
+
+/** The text of the RDS editor for one RDS node, which checks it and answers like to any order. */
+export async function sendRds(nodeId: string, settings: string, token: string, fetcher: typeof fetch = fetch): Promise<void> {
+  await call(fetcher, `/api/v1/nodes/${encodeURIComponent(nodeId)}/rds`, token, { settings });
 }

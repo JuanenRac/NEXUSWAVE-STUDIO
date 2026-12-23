@@ -19,7 +19,7 @@ The themes, the selectors of theme and language, the panels, the list of alarms 
 
 ## RDS editor
 
-`views/Rds.tsx` edits the RDS settings of a station and saves them as a file of the form described in `docs/RDS.md` of NEXUSWAVE-NODE-RDS. It applies the rules of the node; both read `tests/vectors/station.rds` in their tests. It does not call the server and nothing is sent to a node.
+`views/Rds.tsx` edits the RDS settings of a station and saves them as a file of the form described in `docs/RDS.md` of NEXUSWAVE-NODE-RDS. It applies the rules of the node; both read `tests/vectors/station.rds` in their tests. A signed in operator, technician or administrator can also send that text to an RDS node (`POST /api/v1/nodes/{node_id}/rds` of NEXUSWAVE-SERVER), after choosing the node and confirming; the answer of the node is listed with the other orders. Not tried with a real node.
 
 ## Automation
 

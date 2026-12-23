@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ApiError } from "../src/api/client";
-import { fetchCommands, ORDERS, ordersFor, parseCommands, sendOrder } from "../src/api/commands";
+import { fetchCommands, ORDERS, ordersFor, parseCommands, sendOrder, sendRds } from "../src/api/commands";
 import { fetchRedundancy, parseChains, parseEvents, releaseChain, selectLeg, unlockChain } from "../src/api/redundancy";
 import { orderFailure } from "../src/views/operationFormat";
 import { OPERATION_TEXTS } from "../src/views/operationText";
@@ -60,6 +60,16 @@ test("an order is sent without a confirmation of RF, and starting a transmitter 
   await sendOrder("mpx-1", "transmitter.stop", "t", fetcher);
   assert.deepEqual(sent[0], ["/api/v1/nodes/mpx-1/commands", { name: "transmitter.stop" }]);
   assert.equal((await fetchCommands("t", fetcher))[0].actor, "eva");
+});
+
+test("the RDS settings go to the route of the node and come back as an order of the list", async () => {
+  const sent: unknown[][] = [];
+  await sendRds("rds-1", "nexuswave-rds=1\npi=C201\n", "t", async (path, init) => {
+    sent.push([String(path), JSON.parse(String(init?.body))]);
+    return new Response("{}", { status: 202 });
+  });
+  assert.deepEqual(sent, [["/api/v1/nodes/rds-1/rds", { settings: "nexuswave-rds=1\npi=C201\n" }]]);
+  assert.equal(parseCommands({ commands: [{ ...command, name: "rds.apply" }] }).length, 1);
 });
 
 test("a refused order says why", async () => {
