@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README (eight languages): mention the RDS editor and the alarms panel, and say that neither has been seen in a browser.
+
 - RDS editor in the eight languages: PI, static or scrolling programme name, RadioText, programme type, TP, TA, music/speech, decoder identification, clock time, alternative frequencies and other networks, with the same strict rules as NEXUSWAVE-NODE-RDS, a preview of the names a receiver is sent and the settings saved to and opened from a file. Nothing is sent to any node; not tried in a browser.
 - Alarms panel: active alarms with their title and what to do in the eight languages, acknowledgement for a signed in administrator, technician or operator, and the latest changes. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.
 - Documentation of architecture, installation, configuration and tests (`docs/`), with a test of the documented settings.
