@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Container: nginx passes `Host` with its port, so the event socket is no longer refused when Studio is published on a port other than 80.
+- Container: nginx tells the server the address of each client in `X-Real-IP`, replacing what the client sent. With the new settings `NEXUSWAVE_PROXY_SOURCE` and `NEXUSWAVE_LISTEN` and a network shared with the server, `NEXUSWAVE_TRUSTED_PROXY` counts failed sign ins for each client (`docs/INSTALL.md`). Not run with Docker.
+
 ### Added
 
 - Browser tests of Studio against NEXUSWAVE-SERVER as it is installed (HTTPS front, sign-in required, simulated chain, automation and updates): first administrator, sign-in, roles, password, second factor, backup and restore, updates, alarms, automation, RDS editor, system and help panels, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
