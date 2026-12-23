@@ -72,6 +72,8 @@ export async function startStack(extra: Record<string, string> = {}): Promise<St
     NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(apiPort), NEXUSWAVE_DATA_DIR: join(folder, "data"), NEXUSWAVE_ADMIN_TOKEN: adminToken,
     NEXUSWAVE_READ_TOKEN: "", NEXUSWAVE_REQUIRE_LOGIN: "1", NEXUSWAVE_TRUSTED_PROXY: "127.0.0.2", NEXUSWAVE_SIMULATE_CHAIN: "1",
     NEXUSWAVE_SIMULATE_AUTOMATION: "1",
+    // Every page of a test comes from one address: the request limit of the server is left out.
+    NEXUSWAVE_RATE_LIMIT_PER_MINUTE: "0",
     NEXUSWAVE_UPDATE_SIMULATE: "1", NEXUSWAVE_UPDATE: "", NEXUSWAVE_MQTT_URL: "", ...extra,
   });
   start("dist/web.mjs", {

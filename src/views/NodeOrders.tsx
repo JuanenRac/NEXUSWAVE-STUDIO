@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
-import { fetchCommands, ORDERS, sendOrder, type Command, type Order } from "../api/commands";
+import { fetchCommands, ordersFor, sendOrder, type Command, type Order } from "../api/commands";
 import { refreshInterval } from "../config";
 import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
@@ -19,7 +19,10 @@ export function NodeOrders({ nodes, session, language }: { nodes: NodeState[]; s
   const token = operator?.token ?? null;
   const [commands, setCommands] = useState<Command[]>([]);
   const [chosen, setChosen] = useState("");
-  const [order, setOrder] = useState<Order>("identify");
+  const [picked, setOrder] = useState<Order>("identify");
+  const offered = operator === null ? [] : ordersFor(operator.role);
+  // Another account may sign in while an order it is not offered is selected.
+  const order: Order = offered.includes(picked) ? picked : "identify";
   const [confirmed, setConfirmed] = useState(false);
   const [problem, setProblem] = useState<unknown>(null);
   // Counts the orders sent from here, so that the list is read again at once.
@@ -68,7 +71,7 @@ export function NodeOrders({ nodes, session, language }: { nodes: NodeState[]; s
             <label>
               {t.order}
               <select value={order} onChange={(event) => { setOrder(event.target.value as Order); setConfirmed(false); }}>
-                {ORDERS.map((name) => <option key={name} value={name}>{t[NAME_TEXT[name]]}</option>)}
+                {offered.map((name) => <option key={name} value={name}>{t[NAME_TEXT[name]]}</option>)}
               </select>
             </label>
             {needsConfirmation ? (
