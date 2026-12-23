@@ -2,12 +2,13 @@
 
 ## [Unreleased]
 
+- Documentation of architecture, installation, configuration and tests (`docs/`), with a test of the documented settings.
+
 - System panel for an administrator or technician: health of the server, its log (view and download), a diagnostics file without secrets and, when the server allows it, a restart with confirmation. Help and about panel. Eight languages and tests. It needs the matching NEXUSWAVE-SERVER change and has not been seen in a browser.
 ### Changed
 
 - Pictures of the accounts, the second factor (secrets covered), the updates and three themes, taken against the simulated server; the earlier pictures are taken again.
 - README (eight languages): describe the accounts panel, the updates panel and the colour themes, and say what has not been tried in a browser.
-
 
 - Second factor: a QR code of the new secret, drawn in the page without any service or new dependency, and recovery codes: shown once, their number left, new ones with the password, and accepted at sign in. Eight languages and tests; not tried with a real authenticator application or camera. The recovery codes need a NEXUSWAVE-SERVER that has them.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
