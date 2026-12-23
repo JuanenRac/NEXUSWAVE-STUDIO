@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below. With a server that asks for a read token, it asks the person for it and keeps it only in the memory of the page. It has an accounts panel (sign in with an optional second factor and, by role, manage accounts, read the audit log and save or restore an encrypted backup) and an updates panel for the administrator, which needs updates switched on in the server, where they are off by default. Colour themes are chosen in the header. The accounts and updates panels have not been tried in a browser against the server, and of the themes only the brand one has been seen.
+The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below. With a server that asks for a read token, it asks the person for it and keeps it only in the memory of the page. It has an accounts panel (sign in with an optional second factor and, by role, manage accounts, read the audit log and save or restore an encrypted backup) and an updates panel for the administrator, which needs updates switched on in the server, where they are off by default. Colour themes are chosen in the header. The accounts and updates panels have not been tried in a browser against the server, and of the themes only the brand one has been seen. An RDS editor checks the settings of a station and saves them to a file; it sends nothing and has not been tried in a browser. It shows the active alarms and their history, with the title and action of each in the eight languages, and lets the roles that may do it acknowledge them. This panel has not been seen in a browser.
 
 ## Screenshots
 
@@ -107,7 +107,7 @@ The browser console to manage one or several nodes through the server. Nodes kee
 
 | Area | State | What it means here |
 |---|---|---|
-| Software | 🟠 | Partly written: the audio chain status, the read token, accounts and updates are written and tried only with tests and in simulation; other planned features are not written. |
+| Software | 🟠 | Partly written: the audio chain status, alarms, the read token, accounts and updates are written and tried only with tests and in simulation; other planned features are not written. |
 | Tests | 🟠 | Automated tests with synthetic data and stand-ins; no real equipment, no real broker and no browser. |
 | Hardware | 🔴 | Nothing has run on real hardware. |
 | Documentation | 🟠 | Eight READMEs and first notes; it will grow with the code. |
