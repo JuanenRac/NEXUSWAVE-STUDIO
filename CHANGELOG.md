@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.3] - Alarms, RDS editor, system and account panels
+
 ### Fixed
 
 - Container: nginx passes `Host` with its port, so the event socket is no longer refused when Studio is published on a port other than 80.
