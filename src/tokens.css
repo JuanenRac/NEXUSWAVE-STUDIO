@@ -61,7 +61,7 @@ li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bo
 [role="note"] { color: var(--nx-warn); border: 1px dashed currentColor; border-radius: 0.4rem; padding: 0.3rem 0.5rem; }
 
 /* The RDS editor: one field under another, flags beside their box. */
-.nx-rds label { display: grid; gap: 0.2rem; margin: 0.5rem 0; }
+.nx-rds label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; margin: 0.5rem 0; }
 .nx-rds label.nx-check { display: flex; align-items: center; gap: 0.5rem; }
 .nx-rds fieldset { border: 1px solid var(--nx-line); border-radius: 0.4rem; margin: 0.5rem 0; min-width: 0; }
 .nx-frames code { white-space: pre; }

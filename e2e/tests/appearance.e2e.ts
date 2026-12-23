@@ -40,7 +40,12 @@ async function signInAndOpenAll(page: Page) {
   await expect(page.locator("tbody tr").first()).toBeVisible();
   await expect(page.locator(".nx-chain-node").first()).toBeVisible();
   const closed = page.locator("section > button[aria-expanded=false]");
-  while ((await closed.count()) > 0) await closed.first().click();
+  // Checked after each one: a panel that widens a phone page is named here, instead of the next button being out of reach.
+  while ((await closed.count()) > 0) {
+    const panel = await closed.first().getAttribute("aria-describedby");
+    await closed.first().click();
+    expect(await overflow(page), `after opening ${panel}`).toBe("");
+  }
   await expect(page.locator('select[name="component"]')).toBeVisible();
   // The editor of the schedule is the widest form of the page.
   await page.locator("section[aria-labelledby=automation-title] > button").click();
