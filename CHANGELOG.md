@@ -11,6 +11,9 @@
 
 ### Added
 
+- Main and backup chain panel in the eight languages: selected leg, mode, locks, health of each leg, choice of a leg by hand, return to automatic, unlock and history. It only selects a leg and never switches RF on. Only the simulated chain of the server has something to show.
+- Node orders panel in the eight languages: identify, restart and stop the transmitter for a signed in operator, technician or administrator, with a confirmation for the last two, and how the latest orders ended. Starting a transmitter is not offered. Not tried with a real node.
+
 - Browser tests of Studio against NEXUSWAVE-SERVER as it is installed (HTTPS front, sign-in required, simulated chain, automation and updates): first administrator, sign-in, roles, password, second factor, backup and restore, updates, alarms, automation, RDS editor, system and help panels, themes, the eight languages and narrow and phone windows. They run in GitHub Actions (`e2e.yml`).
 
 - Automation panel in the eight languages: selected source and profile and why, manual override, week calendar and single dates, editor of the schedule with silence fallback, and history. It only selects and never switches RF on. It needs the matching NEXUSWAVE-SERVER change with its simulation on, and has not been seen in a browser.
