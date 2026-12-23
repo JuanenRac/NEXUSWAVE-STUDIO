@@ -1,10 +1,12 @@
 // NEXUSWAVE-STUDIO - browser tests: the simulated main and backup chain and the orders to a node, with no MQTT broker.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+import { randomBytes } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { startStack, type Stack } from "../stack";
 
 const PASSWORD = `Run-${Math.random().toString(36).slice(2)}-phrase`;
-const INGEST = `ingest-${Math.random().toString(36).slice(2)}`;
+// The server asks for 24 characters or more.
+const INGEST = randomBytes(24).toString("hex");
 // The page reads the server again every few seconds.
 const slow = { timeout: 15_000 };
 
