@@ -1,3 +1,31 @@
 # End-to-end tests
 
-Not written yet.
+Browser tests (Playwright) of Studio against NEXUSWAVE-SERVER as it is installed: the built console behind the HTTPS front of the server, with sign-in required and the audio chain, the automation and the updates simulated. No hardware and no secret is used; each test file starts its own server in a temporary folder.
+
+| File | What it covers |
+| --- | --- |
+| `tests/accounts.e2e.ts` | First visit, first administrator, sign-in, roles, password, second factor with QR and recovery codes, backup and restore, nothing left on screen after signing out |
+| `tests/panels.e2e.ts` | Alarms panel, manual override, saving the schedule and its history, RDS editor, system panel and log, help |
+| `tests/updates.e2e.ts` | Check, install and go back on the simulated machine, with the confirmations |
+| `tests/appearance.e2e.ts` | Themes, the eight languages, narrow and phone windows |
+
+The alarms panel is only checked to read the server: no alarm is raised or acknowledged.
+
+## In GitHub Actions
+
+The workflow `Browser tests against the server` (`.github/workflows/e2e.yml`) runs them on every pull request and on `main`, with a fixed commit of NEXUSWAVE-SERVER. A failed run keeps the traces for seven days.
+
+## On a PC
+
+Node.js 22 or newer and `openssl`, with NEXUSWAVE-SERVER next to this repository (or its folder in `NEXUSWAVE_SERVER_DIR`):
+
+```sh
+(cd ../NEXUSWAVE-SERVER && npm ci && npm run build)
+npm ci && npm run build
+cd e2e
+npm ci
+npm run install-browser
+npm test
+```
+
+`NEXUSWAVE_E2E_CHANNEL=msedge` or `chrome` uses an installed browser instead of the downloaded Chromium.

@@ -74,6 +74,8 @@ const texts = {
   upDone: "完成。",
   upReload: "请重新加载页面以查看新的 Studio。",
   upForbidden: "您的角色无权执行此操作。",
+  signInFirst: "请登录后查看节点和音频链路。",
+  haveReadToken: "我有读取令牌",
   alarms: "告警",
   noAlarms: "当前没有告警。",
   alarmHistory: "告警历史",

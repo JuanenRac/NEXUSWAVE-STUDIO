@@ -74,6 +74,8 @@ const texts = {
   upDone: "Fatto.",
   upReload: "Ricarica la pagina per vedere il nuovo Studio.",
   upForbidden: "Il tuo ruolo non lo consente.",
+  signInFirst: "Accedi per vedere i nodi e la catena audio.",
+  haveReadToken: "Ho un token di lettura",
   alarms: "Allarmi",
   noAlarms: "Nessun allarme attivo.",
   alarmHistory: "Cronologia degli allarmi",
