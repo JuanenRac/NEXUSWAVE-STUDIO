@@ -14,6 +14,7 @@ import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { ThemePicker } from "./theme/ThemePicker";
 import { Overview } from "./views/Overview";
+import { Rds } from "./views/Rds";
 import { ReadToken } from "./views/ReadToken";
 import { System } from "./views/System";
 import { Updates } from "./views/Updates";
@@ -102,6 +103,7 @@ export function App() {
       <Overview nodes={nodes} state={nodesState} texts={texts} />
       <Alarms alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />
       <Chain chain={chain} state={chainState} texts={texts} />
+      <Rds language={language} />
       <Accounts language={language} session={session} onSession={setSession} />
       <Updates texts={texts} session={session} />
       <System language={language} session={session} />
