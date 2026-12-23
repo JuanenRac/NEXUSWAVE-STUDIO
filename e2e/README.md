@@ -6,6 +6,7 @@ Browser tests (Playwright) of Studio against NEXUSWAVE-SERVER as it is installed
 | --- | --- |
 | `tests/accounts.e2e.ts` | First visit, first administrator, sign-in, roles, password, second factor with QR and recovery codes, backup and restore, nothing left on screen after signing out |
 | `tests/panels.e2e.ts` | Alarms panel, manual override, saving the schedule and its history, RDS editor, system panel and log, help |
+| `tests/operation.e2e.ts` | Simulated main and backup chain chosen by hand and returned, an order refused without an MQTT broker, no start of a transmitter offered |
 | `tests/updates.e2e.ts` | Check, install and go back on the simulated machine, with the confirmations |
 | `tests/appearance.e2e.ts` | Themes, the eight languages, narrow and phone windows |
 
