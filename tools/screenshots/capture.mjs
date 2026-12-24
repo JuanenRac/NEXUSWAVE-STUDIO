@@ -101,6 +101,10 @@ async function pages() {
     [/^RadioText \(up to/, "Now playing Blue Sky by The Waves"], [/^Title of what plays/, "Blue Sky"], [/^Artist of what plays/, "The Waves"],
     [/^Long programme name/, "Nexus Wave Radio"], [/^Extended country code/, "E2"], [/^Language code/, "0A"], [/^Alternative frequencies/, "87.6,98.7"],
   ]) await rds.getByLabel(label).fill(value);
+  await rds.getByLabel(/^Programme type \(PTY\)/).selectOption("11");
+  await rds.getByLabel(/^Traffic programme/).check();
+  // Back to the top: the preview and the menu follow the scroll.
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
   await page.waitForTimeout(400);
   await page.screenshot({ path: resolve(output, "area-rds.png"), fullPage: true });
   await rds.getByRole("button", { name: "Hide" }).click();

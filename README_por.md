@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Testes | 136 (`node --test`, Playwright) |
+| Testes | 139 (`node --test`, Playwright) |
 
 ## Resumo
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-A consola no navegador para gerir um ou vários nós através do servidor. Os nós mantêm a sua autonomia. Hoje mostra o estado do servidor e a lista de nós. Tem também uma vista da cadeia de áudio, lida do servidor com um intervalo definido num ficheiro de definições (cinco segundos por predefinição, nunca abaixo de um), com os valores simulados pelo servidor marcados como simulados; os seus erros de API trazem o estado HTTP e o código do servidor. Só foi aberta num navegador sem janela, para fazer as capturas abaixo. Com um servidor que pede um token de leitura, pede-o à pessoa e guarda-o apenas na memória da página. Tem um painel de contas (início de sessão com segundo fator opcional e, conforme a função, gerir contas, ler o registo de auditoria e guardar ou repor uma cópia cifrada) e um painel de atualizações para o administrador, que precisa das atualizações ligadas no servidor, onde estão desligadas por predefinição. Os temas de cor escolhem-se no cabeçalho. Os painéis de contas e de atualizações não foram experimentados num navegador com o servidor e, dos temas, só se viu o da marca. Um editor de RDS verifica as definições de uma estação e guarda-as num ficheiro; um operador, técnico ou administrador com sessão pode também enviá-las a um nó RDS através do servidor. O envio não foi experimentado com um nó real. Mostra os alarmes ativos e o seu histórico, com o título e a ação de cada um nos oito idiomas, e permite aos papéis autorizados confirmá-los. Este painel não foi visto num navegador. Uma área de Histórico desenha as leituras que o servidor guarda de cada nó, de 15 minutos a 7 dias, com os valores simulados marcados e descarga em CSV; experimentada apenas com leituras inventadas e simuladas.
+A consola no navegador para gerir um ou vários nós através do servidor. Os nós mantêm a sua autonomia. Hoje mostra o estado do servidor e a lista de nós. Tem também uma vista da cadeia de áudio, lida do servidor com um intervalo definido num ficheiro de definições (cinco segundos por predefinição, nunca abaixo de um), com os valores simulados pelo servidor marcados como simulados; os seus erros de API trazem o estado HTTP e o código do servidor. Só foi aberta num navegador sem janela, para fazer as capturas abaixo. Com um servidor que pede um token de leitura, pede-o à pessoa e guarda-o apenas na memória da página. Tem um painel de contas (início de sessão com segundo fator opcional e, conforme a função, gerir contas, ler o registo de auditoria e guardar ou repor uma cópia cifrada) e um painel de atualizações para o administrador, que precisa das atualizações ligadas no servidor, onde estão desligadas por predefinição. Os temas de cor escolhem-se no cabeçalho. Os painéis de contas e de atualizações não foram experimentados num navegador com o servidor e, dos temas, só se viu o da marca. Um editor de RDS verifica as definições de uma estação e guarda-as num ficheiro; um operador, técnico ou administrador com sessão pode também enviá-las a um nó RDS através do servidor. O envio não foi experimentado com um nó real. O editor aceita também o nome do tipo de programa, os códigos de país e de língua, o nome longo, o RadioText Plus e uma sequência de grupos, e desenha uma pré-visualização do que foi escrito. Mostra os alarmes ativos e o seu histórico, com o título e a ação de cada um nos oito idiomas, e permite aos papéis autorizados confirmá-los. Este painel não foi visto num navegador. Uma área de Histórico desenha as leituras que o servidor guarda de cada nó, de 15 minutos a 7 dias, com os valores simulados marcados e descarga em CSV; experimentada apenas com leituras inventadas e simuladas.
 
 ## Capturas de ecrã
 
@@ -80,6 +80,18 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 </p>
 
 <p align="center"><em>As ordens aos nós, num grupo à parte no fim do menu. Não se oferece ligar um transmissor.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-rds.png" alt="O editor de RDS com definições inventadas e a pré-visualização do que dizem. É um desenho do que foi escrito, não a leitura de um recetor; nada é enviado." width="70%">
+</p>
+
+<p align="center"><em>O editor de RDS com definições inventadas e a pré-visualização do que dizem. É um desenho do que foi escrito, não a leitura de um recetor; nada é enviado.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-history.png" alt="O histórico de leituras de um nó, da cadeia de áudio simulada do servidor: todos os valores são simulados." width="70%">
+</p>
+
+<p align="center"><em>O histórico de leituras de um nó, da cadeia de áudio simulada do servidor: todos os valores são simulados.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Contas, cópia de segurança e registo de auditoria, com um administrador criado para a captura. As horas do registo estão tapadas." width="70%">
