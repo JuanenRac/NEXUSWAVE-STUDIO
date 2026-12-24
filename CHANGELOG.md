@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README (eight languages): the number of automated tests counts the browser tests that the CI runs today.
+
 - Help inside the console, in the eight languages: every section has its own help, the help panel gathers all the topics with a search, and a test fails if a panel has none.
 - Alarms: the reading that raised one, the mark of simulated values, who acknowledged it and, in the history, how long it was active.
 - Browser test of an alarm from end to end: NEXUSWAVE-MONITORING raises it on the server and Studio shows, acknowledges and clears it.
