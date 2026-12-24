@@ -17,11 +17,15 @@ import { orderFailure } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
 import { RdsPreview } from "./RdsPreview";
 import { RdsLive } from "./RdsLive";
+import { OpenInputsWarning, RdsInput } from "./RdsInputs";
+import { RdsGroups } from "./RdsGroups";
+import { RdsTimetable } from "./RdsTimetable";
+import { inputText } from "../rds/inputText";
 import { liveText } from "../rds/liveText";
 import { atLeast, hiddenInUse, loadPresets, loadProfile, PROFILES, profileOf, removePreset, savePreset, saveProfile, type Profile } from "../rds/profile";
 import { ALIGNMENTS, messageFrames, presentationOf, PRESENTATIONS, repeatOf, secondsOf, type Alignment, type Presentation } from "../rds/psModes";
 
-const UNSUPPORTED = ["freeGroups", "oda", "tmc", "uecp", "levels"];
+const UNSUPPORTED = ["tmc", "levels"];
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
 /** Half hours from -12:00 to +14:00. */
 const OFFSETS = Array.from({ length: 53 }, (_, index) => index - 24);
@@ -41,6 +45,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
   const [problem, setProblem] = useState<unknown>(null);
   const nodeId = nodes.some((node) => node.node_id === chosen) ? chosen : "";
   const p = liveText(language);
+  const x = inputText(language);
   const user = session?.name ?? "";
   const [profile, setProfile] = useState<Profile>(() => loadProfile(user));
   const [presets, setPresets] = useState(() => loadPresets(user));
@@ -75,6 +80,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
       return { ...old, fields, frames };
     });
   };
+  const change = (next: Partial<Form>) => setForm((old) => ({ ...old, ...next }));
   const setFrames = (frames: Form["frames"]) => setForm((old) => ({ ...old, frames }));
   // The preview goes through the names at about the pace a receiver would see them.
   const [step, setStep] = useState(0);
@@ -350,6 +356,18 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
           </button>
           </>
           ) : null}
+          {shows("advanced") ? (
+            <>
+              <RdsTimetable language={language} form={form} set={set} change={change} />
+              <RdsInput input="now_playing" language={language} form={form} set={set} />
+            </>
+          ) : null}
+          {shows("complete") ? (
+            <>
+              <RdsInput input="uecp" language={language} form={form} set={set} />
+              <RdsGroups language={language} form={form} change={change} />
+            </>
+          ) : null}
           {shows("complete") ? (
             <fieldset disabled>
               <legend>{p("unsupported")}</legend>
@@ -365,6 +383,8 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
           </div>
           <RdsPreview form={form} frame={step} texts={t} typeName={PTY_NAMES[language][Number(fields.pty)] ?? ""} used={contentGroups(form)} missing={missingFromSequence(form)} />
           </div>
+
+          <OpenInputsWarning language={language} form={form} />
 
           {problems.length === 0 ? (
             <>
@@ -382,7 +402,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
               <ul>
                 {problems.map((problem) => (
                   <li key={`${problem.code} ${problem.key ?? ""}`}>
-                    {problem.code === "format" ? `${t.format}: ${problem.key}` : problem.code === "ps_frame_invalid" ? p(problem.code) : t[problem.code as keyof RdsTexts]}
+                    {problem.code === "format" ? `${t.format}: ${problem.key}` : problem.code === "ps_frame_invalid" ? p(problem.code) : problem.code in t ? t[problem.code as keyof RdsTexts] : x(problem.code)}
                   </li>
                 ))}
               </ul>

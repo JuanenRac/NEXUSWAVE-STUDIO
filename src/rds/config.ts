@@ -2,9 +2,15 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // The same rules and the same text form as core/rds_config.hpp of NEXUSWAVE-NODE-RDS; both are tested with
-// tests/vectors/station.rds. Nothing here sends anything.
+// tests/vectors/station.rds; the live inputs, free groups and timetable are those of docs/LIVE.md of NEXUSWAVE-AUDIO-DSP.
+// Nothing here sends anything.
 
 import { rdsCodes } from "./charset";
+import {
+  freeReadable, freeTypeAllowed, freeValue, INPUT_DEFAULTS, inputProblems, INPUT_CODES, MAX_FREE_GROUPS, MAX_ODA, MAX_SLOTS, odaReadable,
+  odaValue, parseFree, parseOda, sequenceFreeType, slotLines, slotReadable, slotValid, newSlot, SLOT_KEYS,
+  type FreeGroup, type Oda, type Slot, type SlotKey,
+} from "./live";
 
 /** Keys of the station, in the order they are written, with their default. */
 export const DEFAULTS = {
@@ -34,6 +40,8 @@ export const DEFAULTS = {
   rtplus_artist: "",
   sequence: "",
   rt_ab: "",
+  schedule: "0",
+  ...INPUT_DEFAULTS,
 };
 
 /** Keys of another network, without the "eon." prefix; "pi" starts it. */
@@ -53,9 +61,12 @@ export interface Form {
   fields: Record<Key, string>;
   frames: Frame[];
   networks: Network[];
+  freeGroups: FreeGroup[];
+  oda: Oda[];
+  slots: Slot[];
 }
 
-export const emptyForm = (): Form => ({ fields: { ...DEFAULTS }, frames: [], networks: [] });
+export const emptyForm = (): Form => ({ fields: { ...DEFAULTS }, frames: [], networks: [], freeGroups: [], oda: [], slots: [] });
 
 export const MAX_FILE_BYTES = 8192;
 export const MAX_NETWORKS = 8;
@@ -66,8 +77,10 @@ export const MAX_SEQUENCE = 32;
 export const MAX_FRAMES = 40;
 // Written only when they hold something: a node with an older engine refuses a text that has them.
 const OPTIONAL: ReadonlySet<string> = new Set(["ptyn", "ecc", "lic", "long_ps", "rtplus_title", "rtplus_artist", "sequence", "rt_ab"]);
+// The same for the switches of the live inputs: written only when they are not as from the factory.
+const WHEN_CHANGED: ReadonlySet<string> = new Set(["schedule", ...Object.keys(INPUT_DEFAULTS)]);
 // Keys whose unreadable value is told with the code of the node instead of as a format error.
-const JUDGED: ReadonlySet<string> = new Set(["pi", "ecc", "lic", "sequence"]);
+const JUDGED: ReadonlySet<string> = new Set(["pi", "ecc", "lic", "sequence", ...Object.keys(INPUT_CODES)]);
 const HEX_BYTE = /^[0-9A-F]{2}$/;
 const GROUP = /^\d{1,4}A$/;
 const GROUP_TYPES: ReadonlySet<number> = new Set([0, 1, 2, 3, 10, 11, 14, 15]);
@@ -80,6 +93,7 @@ const NUMBER = /^-?\d{1,4}$/;
 const within = (value: string, lowest: number, highest: number): boolean =>
   NUMBER.test(value) && Number(value) >= lowest && Number(value) <= highest;
 const flag = (value: string): boolean => value === "0" || value === "1";
+const wholeNumber = (value: string): boolean => /^-?\d{1,5}$/.test(value);
 const list = (value: string): string[] => (value === "" ? [] : value.split(","));
 const tenths = (frequency: string): number => Math.round(Number(frequency) * 10);
 
@@ -121,6 +135,20 @@ const READABLE: Record<Key, (value: string) => boolean> = {
   rtplus_artist: () => true,
   sequence: sequenceReadable,
   rt_ab: (v) => v === "" || v === "change" || v === "keep",
+  schedule: flag,
+  uecp: flag,
+  uecp_port: wholeNumber,
+  uecp_allow: () => true,
+  uecp_pi: flag,
+  uecp_site: wholeNumber,
+  uecp_encoder: wholeNumber,
+  uecp_psn: wholeNumber,
+  now_playing: flag,
+  now_playing_port: wholeNumber,
+  now_playing_allow: () => true,
+  now_playing_format: () => true,
+  now_playing_rtplus: flag,
+  now_playing_hold: wholeNumber,
 };
 const NETWORK_READABLE: Record<NetworkKey, (value: string) => boolean> = {
   pi: (v) => PI.test(v),
@@ -136,9 +164,13 @@ export function serialize(form: Form): string {
   const lines = [HEADER];
   for (const key of Object.keys(DEFAULTS) as Key[]) {
     // A PI that is not there is not written as an empty one, which could not be read back.
+    if (WHEN_CHANGED.has(key) && form.fields[key] === DEFAULTS[key]) continue;
     if (!(OPTIONAL.has(key) || key === "pi") || form.fields[key] !== "") lines.push(`${key}=${form.fields[key].normalize("NFC")}`);
   }
   if (form.fields.ps_mode === "frames") for (const frame of form.frames) lines.push(`ps_frame=${frame.repeat}:${frame.text.normalize("NFC")}`);
+  for (const group of form.freeGroups) lines.push(`free_group=${freeValue(group)}`);
+  for (const application of form.oda) lines.push(`oda=${odaValue(application)}`);
+  for (const slot of form.slots) lines.push(...slotLines(slot));
   for (const network of form.networks) {
     for (const key of Object.keys(NETWORK_DEFAULTS) as NetworkKey[]) lines.push(`eon.${key}=${network[key].normalize("NFC")}`);
   }
@@ -153,6 +185,7 @@ export function parse(text: string): Parsed {
   const form = emptyForm();
   const seen = new Set<string>();
   let seenInNetwork = new Set<string>();
+  let seenInSlot = new Set<string>();
   let header = false;
   for (const [index, raw] of text.split("\n").entries()) {
     const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
@@ -172,6 +205,25 @@ export function parse(text: string): Parsed {
       const found = /^(\d{1,3}):(.*)$/.exec(value);
       if (found === null || form.frames.length >= MAX_FRAMES) return refused;
       form.frames.push({ repeat: found[1], text: found[2] });
+    } else if (key === "free_group") {
+      const group = parseFree(value);
+      if (group === null || form.freeGroups.length >= MAX_FREE_GROUPS) return refused;
+      form.freeGroups.push(group);
+    } else if (key === "oda") {
+      const application = parseOda(value);
+      if (application === null || form.oda.length >= MAX_ODA) return refused;
+      form.oda.push(application);
+    } else if (key === "slot.days") {
+      // Starts an entry of the timetable; the "slot." keys after it belong to it.
+      if (form.slots.length >= MAX_SLOTS) return refused;
+      form.slots.push({ ...newSlot(), days: value });
+      seenInSlot = new Set();
+    } else if (key.startsWith("slot.")) {
+      const name = key.slice(5) as SlotKey;
+      const slot = form.slots.at(-1);
+      if (slot === undefined || seenInSlot.has(name) || !SLOT_KEYS.includes(name) || !slotReadable(name, value)) return refused;
+      seenInSlot.add(name);
+      slot[name] = value;
     } else if (key === "eon.pi") {
       if (form.networks.length >= MAX_NETWORKS || !PI.test(value)) return refused;
       form.networks.push({ ...NETWORK_DEFAULTS, pi: value });
@@ -245,6 +297,13 @@ export function validate(form: Form): Problem[] {
   }
   if (problems.length > 0) return problems;
 
+  for (const code of inputProblems(f)) add(code);
+  if (form.freeGroups.length > MAX_FREE_GROUPS || !form.freeGroups.every((group) => freeReadable(group) && freeTypeAllowed(f, group.type))) add("free_group_invalid");
+  if (form.oda.length > MAX_ODA || !form.oda.every((application) => odaReadable(application) && application.aid !== "0000" && freeTypeAllowed(f, application.type))) add("oda_invalid");
+  if (form.slots.length > MAX_SLOTS || !form.slots.every(slotValid)) add("slot_invalid");
+  // The node does not read a text of more than this.
+  if (new TextEncoder().encode(serialize(form)).length > MAX_FILE_BYTES) add("file_too_long");
+
   if (!piValid(f.pi)) add("pi_invalid");
   if (!fits(f.ps, 8)) add("ps_invalid");
   if (!fits(f.scroll_text, 64) || (f.ps_mode === "scroll" && f.scroll_text === "")) add("scroll_text_invalid");
@@ -268,7 +327,8 @@ export function validate(form: Form): Problem[] {
   if (f.rtplus_title !== "" && (coded(f.rtplus_artist)?.length ?? 0) > 32) add("rtplus_artist_invalid");
   if (f.sequence !== "") {
     const items = list(f.sequence);
-    const known = sequenceReadable(f.sequence) && items.length <= MAX_SEQUENCE && items.every((item) => GROUP_TYPES.has(Number(item.slice(0, -1))));
+    const known = sequenceReadable(f.sequence) && items.length <= MAX_SEQUENCE &&
+      items.every((item) => GROUP_TYPES.has(Number(item.slice(0, -1))) || sequenceFreeType(form.freeGroups, Number(item.slice(0, -1))));
     if (!known) add("sequence_invalid");
     // The name, the traffic flags and the frequencies travel in 0A: it keeps at least two groups in five.
     if (sequenceReadable(f.sequence) && items.filter((item) => Number(item.slice(0, -1)) === 0).length * 5 < items.length * 2) add("sequence_needs_0a");
@@ -309,18 +369,20 @@ export function contentGroups(form: Form): string[] {
   const wanted: [string, boolean][] = [
     ["1A", f.ecc !== "" || f.lic !== ""],
     ["2A", f.radiotext !== ""],
-    ["3A", plus],
+    ["3A", plus || form.oda.length > 0],
     ["10A", f.ptyn !== ""],
     ["11A", plus],
     ["14A", form.networks.length > 0],
     ["15A", f.long_ps !== ""],
   ];
-  return wanted.filter(([, used]) => used).map(([group]) => group);
+  const groups = wanted.filter(([, used]) => used).map(([group]) => group);
+  return [...new Set([...groups, ...form.freeGroups.map((group) => group.type)])];
 }
 
 /** With a sequence of its own, what it leaves out is not sent. */
 export function missingFromSequence(form: Form): string[] {
   if (form.fields.sequence === "") return [];
+  // A version B group cannot be listed, so a sequence leaves it out.
   const sent = new Set(list(form.fields.sequence).map((item) => `${Number(item.slice(0, -1))}A`));
   return contentGroups(form).filter((group) => !sent.has(group));
 }

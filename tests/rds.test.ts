@@ -4,10 +4,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { LANGUAGES } from "../src/locales/index";
 import { rdsCodes } from "../src/rds/charset";
 import { contentGroups, emptyForm, missingFromSequence, NETWORK_DEFAULTS, parse, psFrames, radiotextParts, serialize, validate, type Form } from "../src/rds/config";
 import { PTY_NAMES, RDS_TEXTS } from "../src/rds/text";
+import { RdsGroups } from "../src/views/RdsGroups";
+import { OpenInputsWarning, RdsInput } from "../src/views/RdsInputs";
+import { RdsTimetable } from "../src/views/RdsTimetable";
+import { inputText, INPUT_TEXT_KEYS } from "../src/rds/inputText";
 
 // The same file as tests/vectors/station.rds of NEXUSWAVE-NODE-RDS.
 const vector = readFileSync(new URL("vectors/station.rds", import.meta.url), "utf8").replaceAll("\r\n", "\n");
@@ -141,4 +147,73 @@ test("the preview marks the title and the artist, and says what a sequence leave
   assert.deepEqual(contentGroups(small(extra)), ["1A", "2A", "3A", "10A", "11A", "15A"]);
   assert.deepEqual(missingFromSequence(small(extra)), ["1A", "10A", "15A"]);
   assert.deepEqual(missingFromSequence(small({ radiotext: "x" })), []);
+});
+
+const LIVE = [
+  "nexuswave-rds=1", "pi=C201", "ps=NEXUS", "ps_mode=static", "scroll_text=", "scroll_step=1", "scroll_repeat=2", "radiotext=", "pty=0", "tp=0", "ta=0",
+  "music=1", "stereo=1", "artificial_head=0", "compressed=0", "dynamic_pty=0", "af=", "clock=0", "clock_offset=2", "sequence=0A,2A,0A,8A,3A",
+  "schedule=1", "uecp=1", "uecp_port=5500", "uecp_allow=192.168.1.20", "uecp_pi=1", "uecp_site=10", "uecp_encoder=3", "uecp_psn=1",
+  "now_playing=1", "now_playing_format={title}", "now_playing_rtplus=1", "now_playing_hold=0",
+  "free_group=8A:1F:1234:ABCD", "free_group=9B:00:3333", "oda=12A:CD46:0000",
+  "slot.days=12345", "slot.from=07:00", "slot.to=10:00", "slot.ps=MORNING", "slot.radiotext=The morning programme", "slot.pty=10", "slot.music=0",
+  "slot.days=67", "slot.from=00:00", "slot.to=00:00", "slot.on=0",
+].join("\n") + "\n";
+
+test("the live inputs, free groups, open data and timetable are read, written back and checked", () => {
+  const read = parse(LIVE);
+  assert.ok(read.ok);
+  assert.deepEqual(validate(read.form), []);
+  assert.equal(serialize(read.form), LIVE);
+  // As from the factory none of them is written, so a node with an older engine still takes the settings.
+  const plain = emptyForm();
+  plain.fields.pi = "C201";
+  assert.doesNotMatch(serialize(plain), /uecp|now_playing|schedule|free_group|oda=|slot\./);
+
+  const codes = (change: (form: ReturnType<typeof emptyForm>) => void): string[] => {
+    const form = structuredClone(read.form);
+    change(form);
+    return validate(form).map((problem) => problem.code);
+  };
+  assert.deepEqual(codes((f) => (f.fields.uecp_port = "5402")), ["input_port_invalid"]);
+  assert.deepEqual(codes((f) => (f.fields.now_playing_port = "")), ["input_port_invalid"]);
+  assert.deepEqual(codes((f) => (f.fields.uecp_allow = "10.0.0.256")), ["input_allow_invalid"]);
+  assert.deepEqual(codes((f) => (f.fields.uecp_encoder = "64")), ["uecp_address_invalid"]);
+  assert.deepEqual(codes((f) => (f.fields.now_playing_format = "")), ["now_playing_invalid"]);
+  assert.deepEqual(codes((f) => (f.freeGroups[0].type = "11A")), ["free_group_invalid", "sequence_invalid"]);
+  assert.deepEqual(codes((f) => (f.oda[0].aid = "0000")), ["oda_invalid"]);
+  assert.deepEqual(codes((f) => (f.slots[0].days = "")), ["slot_invalid"]);
+  assert.deepEqual(codes((f) => (f.slots[0].pty = "32")), ["slot_invalid"]);
+  assert.deepEqual(codes((f) => (f.freeGroups = [])), ["sequence_invalid"]);
+  assert.ok(codes((f) => (f.fields.radiotext = "x".repeat(9000))).includes("file_too_long"));
+  for (const refused of ["free_group=8A:20:0000:0000", "free_group=8A:00:0000", "oda=12A:CD46", "slot.ps=X", "uecp=2", "slot.days=1\nslot.from=7:00", "slot.days=1\nslot.ps=A\nslot.ps=B"]) {
+    assert.equal(parse(`nexuswave-rds=1\n${refused}\n`).ok, false, refused);
+  }
+});
+
+test("every text of the live inputs exists in the eight languages and every problem has one", () => {
+  for (const language of ["en", "es", "de", "fr", "it", "ja", "zh", "pt"] as const) {
+    const t = inputText(language);
+    for (const key of INPUT_TEXT_KEYS) assert.ok(t(key).length > 0 && (t(key) !== key || language === "en"), `${language} ${key}`);
+    for (const code of ["free_group_invalid", "oda_invalid", "slot_invalid", "input_port_invalid", "input_allow_invalid", "uecp_address_invalid", "now_playing_invalid", "file_too_long"]) {
+      assert.notEqual(t(code), code);
+    }
+  }
+});
+
+test("the parts of the live inputs render, and an open input is warned with its address", () => {
+  const read = parse(LIVE);
+  assert.ok(read.ok);
+  const set = (): void => undefined;
+  const html = [
+    createElement(OpenInputsWarning, { language: "en", form: read.form }),
+    createElement(RdsInput, { input: "uecp", language: "en", form: read.form, set }),
+    createElement(RdsInput, { input: "now_playing", language: "es", form: read.form, set }),
+    createElement(RdsGroups, { language: "de", form: read.form, change: set }),
+    createElement(RdsTimetable, { language: "ja", form: read.form, set, change: set }),
+  ].map((element) => renderToStaticMarkup(element));
+  assert.match(html[0], /192\.168\.1\.20/);
+  assert.match(html[0], /any address may connect/);
+  assert.match(html[1], /no password/);
+  assert.match(html[2], /no tiene contraseña/);
+  assert.equal(renderToStaticMarkup(createElement(OpenInputsWarning, { language: "en", form: emptyForm() })), "");
 });

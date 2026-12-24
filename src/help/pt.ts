@@ -93,6 +93,8 @@ const help: HelpText = {
       "Os problemas são listados por baixo dos campos; guardar e enviar ficam desativados até serem resolvidos. Quando as definições estão certas, o editor lista os nomes enviados a um recetor.",
       "Para as enviar a um nó, inicie sessão como operador, técnico ou administrador, escolha o nó RDS (a lista tem todos os nós, não apenas os de RDS), assinale a confirmação e prima «{rds.sendRds}». A resposta do nó aparece em «{ops.orders}». O envio para um nó real não foi experimentado.",
       "O tipo de programa 31 é o alarme de emergência: os recetores reagem a ele.",
+      "O perfil completo acrescenta a entrada UECP, os grupos livres e as aplicações de dados abertos; o avançado, o horário que o nó segue e a entrada «a tocar». Tudo está desligado até o ligar.",
+      "As entradas UECP e «a tocar» não têm palavra-passe: indique o único endereço permitido ou mantenha os portos numa rede de confiança. Enquanto uma estiver ligada, há um aviso no ecrã, em qualquer perfil.",
     ],
     accounts: [
       "Inicie sessão com o nome e a palavra-passe, e com um código ou um código de recuperação se tiver o segundo fator ativo. O servidor precisa de uma pasta de dados para ter contas.",
