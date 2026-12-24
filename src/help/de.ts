@@ -55,8 +55,22 @@ const help: HelpText = {
       "Zeigt die jetzt gewählte Quelle und das Profil, den Grund (Standard, Zeitplan, Stille-Reserve oder von Hand) und die Uhrzeit, die der Zeitplan verwendet. Es wählt nur Quelle und Profil; HF wird nie eingeschaltet. Ist die Automatik auf dem Server aus, meldet der Abschnitt „{auto.off}“",
       "Angemeldete Bediener, Techniker und Administratoren können von Hand wählen: Quelle, Profil und „{auto.select}“. Geben Sie Minuten an oder lassen Sie das Feld leer, damit die Wahl bis „{auto.release}“ bleibt.",
       "„{auto.calendar}“ zeigt, was an jedem Wochentag und an einzelnen Daten geplant ist.",
-      "Techniker und Administratoren haben „{auto.edit}“: Zeitzone, Quellen, Profile, was läuft, wenn nichts geplant ist, wöchentliche oder datierte Einträge und die Stille-Reserve (Pegel in dBFS, Zeiten in Millisekunden und Reservequelle). „{auto.save}“ sendet ihn an den Server, der ihn prüft. Hat inzwischen jemand anderes den Zeitplan geändert, abbrechen und neu bearbeiten.",
+      "Techniker und Administratoren haben „{auto.edit}“: Zeitzone, Quellen, Profile, was läuft, wenn nichts geplant ist, wöchentliche oder datierte Einträge. „{auto.save}“ sendet ihn an den Server, der ihn prüft. Hat inzwischen jemand anderes den Zeitplan geändert, abbrechen und neu bearbeiten.",
       "„{auto.history}“ listet die letzten 20 Änderungen.",
+      "Die Umschaltung bei Stille steht auf der Seite „{air.title}“.",
+    ],
+    silence: [
+      "Zeigt, was auf Sendung ist (Quelle, Profil und Grund) und ob die Umschaltung bei Stille an ist. Sie ist aus, bis ein Techniker oder Administrator sie einschaltet. Sie wählt nur eine Quelle; HF wird nie eingeschaltet.",
+      "Ist sie an und bleibt die Quelle des Zeitplans die angegebene Zeit unter dem Pegel, wird die Reservequelle gewählt; nach ebenso langem Ton geht es zurück. Eine von Hand gewählte Quelle bleibt. „{auto.save}“ sendet die Einstellungen an den Server.",
+      "Dafür ist die Automatik des Servers nötig. Heute kommen ihre Pegel nur aus der Simulation und sind als simuliert gekennzeichnet.",
+    ],
+    emission: [
+      "Eine Zeile je Abschnitt mit derselben Quelle, demselben Profil und Grund: Beginn, Ende, Dauer und bei Wahl von Hand, wer gewählt hat. Zeitraum wählen; „{air.csv}“ speichert die gezeigten Zeilen.",
+      "„{air.interrupted}“ heißt, der Server stand während des Abschnitts: Sein Ende ist der letzte Schreibzeitpunkt. Simulierte Abschnitte sind gekennzeichnet und kein Nachweis einer echten Sendung.",
+    ],
+    retention: [
+      "Wie lange der Server die unter „{history.title}“ gezeigten Messwerte behält. Ab Werk 24 Stunden. Techniker und Administratoren können das ändern, bis zu dem, was in den freien Speicherplatz und den Arbeitsspeicher des Servers passt.",
+      "Eine kürzere Zeit löscht nach Rückfrage die älteren Messwerte. 0 schaltet den Verlauf ab.",
     ],
     rds: [
       "Der Editor arbeitet in diesem Browser und braucht zum Bearbeiten keine Anmeldung. „{rds.open}“ liest eine .rds-Datei, „{rds.save}“ lädt die Einstellungen als station-PI.rds herunter.",

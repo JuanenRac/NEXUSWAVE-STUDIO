@@ -17,6 +17,7 @@ import { Alarms } from "./views/Alarms";
 import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
+import { Emission } from "./views/Emission";
 import { Glance } from "./views/Glance";
 import { History } from "./views/History";
 import { NAV_TEXTS } from "./views/navText";
@@ -27,6 +28,7 @@ import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
 import { Rds } from "./views/Rds";
 import { ReadToken } from "./views/ReadToken";
+import { Retention } from "./views/Retention";
 import { Redundancy } from "./views/Redundancy";
 import { System } from "./views/System";
 import { Updates } from "./views/Updates";
@@ -206,6 +208,9 @@ export function App() {
         <div key="automation" className="nx-area" hidden={area !== "automation"}>
           {gate ? null : <Automation data={automation} state={automationState} session={session} language={language} texts={texts} />}
         </div>
+        <div key="emission" className="nx-area" hidden={area !== "emission"}>
+          {gate ? null : <Emission automation={automation} state={automationState} active={area === "emission"} token={readWith} session={session} language={language} texts={texts} />}
+        </div>
         {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
         <div key="rds" className="nx-area" hidden={area !== "rds"}>
           <Rds language={language} nodes={nodes} session={session} />
@@ -225,6 +230,7 @@ export function App() {
           {gate ? null : <Updates language={language} texts={texts} session={session} />}
         </div>
         <div key="system" className="nx-area" hidden={area !== "system"}>
+          {gate ? null : <Retention active={area === "system"} token={readWith} session={session} language={language} texts={texts} />}
           {gate ? null : <System language={language} session={session} />}
         </div>
         <div key="help" className="nx-area" hidden={area !== "help"}>
