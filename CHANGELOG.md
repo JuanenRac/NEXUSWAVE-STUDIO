@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - Built-in help, alarms with their reading and RDS editor
+
 - README (eight languages): the number of automated tests counts the browser tests that the CI runs today.
 
 - Help inside the console, in the eight languages: every section has its own help, the help panel gathers all the topics with a search, and a test fails if a panel has none.
