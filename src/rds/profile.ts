@@ -1,0 +1,76 @@
+// NEXUSWAVE-STUDIO - the four profiles of the RDS editor, each person's choice, and the saved station settings (presets).
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+//
+// A profile only chooses what is shown. What a lower profile hides is kept, saved and sent; who may send is a permission.
+
+import { DEFAULTS, type Form, type Key } from "./config";
+
+export const PROFILES = ["basic", "intermediate", "advanced", "complete"] as const;
+export type Profile = (typeof PROFILES)[number];
+
+export const atLeast = (chosen: Profile, needed: Profile): boolean => PROFILES.indexOf(chosen) >= PROFILES.indexOf(needed);
+
+const BASIC: Key[] = ["pi", "ps", "ps_mode", "radiotext", "pty", "tp", "ta"];
+const INTERMEDIATE: Key[] = ["af", "clock", "clock_offset", "music", "scroll_text", "scroll_step", "scroll_repeat"];
+
+export const profileOf = (key: Key): Profile => (BASIC.includes(key) ? "basic" : INTERMEDIATE.includes(key) ? "intermediate" : "advanced");
+
+/** How many settings that are in use are not shown with this profile. */
+export function hiddenInUse(form: Form, chosen: Profile): number {
+  const keys = (Object.keys(DEFAULTS) as Key[]).filter((key) => !atLeast(chosen, profileOf(key)) && form.fields[key] !== DEFAULTS[key]);
+  return keys.length + (atLeast(chosen, "advanced") ? 0 : form.networks.length);
+}
+
+const read = <T>(storage: Storage | undefined, key: string, fallback: T, valid: (value: unknown) => value is T): T => {
+  try {
+    const value: unknown = JSON.parse(storage?.getItem(key) ?? "null");
+    return valid(value) ? value : fallback;
+  } catch {
+    return fallback;
+  }
+};
+const write = (storage: Storage | undefined, key: string, value: unknown): void => {
+  try {
+    storage?.setItem(key, JSON.stringify(value));
+  } catch {
+    // A browser that does not let the page store keeps the choice until the page is closed.
+  }
+};
+export const browserStorage = (): Storage | undefined => {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+};
+
+const isProfile = (value: unknown): value is Profile => (PROFILES as readonly unknown[]).includes(value);
+const profileKey = (user: string): string => `nexuswave.rds.profile.${user}`;
+export const loadProfile = (user: string, storage = browserStorage()): Profile => read(storage, profileKey(user), "basic", isProfile);
+export const saveProfile = (user: string, profile: Profile, storage = browserStorage()): void => write(storage, profileKey(user), profile);
+
+export interface Preset {
+  name: string;
+  /** The text form of the settings. */
+  settings: string;
+}
+
+export const MAX_PRESETS = 32;
+const isPresets = (value: unknown): value is Preset[] =>
+  Array.isArray(value) && value.length <= MAX_PRESETS &&
+  value.every((entry) => typeof (entry as Preset)?.name === "string" && typeof (entry as Preset)?.settings === "string");
+const presetKey = (user: string): string => `nexuswave.rds.presets.${user}`;
+export const loadPresets = (user: string, storage = browserStorage()): Preset[] => read(storage, presetKey(user), [], isPresets);
+
+/** Saves under a name, replacing the preset of that name. The newest goes last; the oldest goes when there is no room. */
+export function savePreset(user: string, preset: Preset, storage = browserStorage()): Preset[] {
+  const list = [...loadPresets(user, storage).filter((entry) => entry.name !== preset.name), preset].slice(-MAX_PRESETS);
+  write(storage, presetKey(user), list);
+  return list;
+}
+
+export function removePreset(user: string, name: string, storage = browserStorage()): Preset[] {
+  const list = loadPresets(user, storage).filter((entry) => entry.name !== name);
+  write(storage, presetKey(user), list);
+  return list;
+}

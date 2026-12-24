@@ -203,3 +203,18 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-emission tr[data-reason="silence"] td:first-child { border-left: 4px double var(--nx-warn); }
 .nx-emission td .nx-chip { margin-right: 0.3rem; min-height: 1.4rem; font-size: 0.75rem; }
 .nx-panel fieldset > label.nx-check { display: flex; align-items: center; gap: 0.5rem; margin: 0.3rem 0 0.5rem; }
+
+/* RDS profiles, names in turn and the live texts of a node. */
+.nx-rds-names { padding-left: 1.4rem; }
+.nx-rds-names li { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0; }
+.nx-rds-names input[type="number"] { width: 5rem; }
+.nx-rds-live { margin-top: 1.2rem; border-top: 1px solid var(--nx-muted); padding-top: 0.6rem; }
+.nx-rds-live details { margin: 0.8rem 0; }
+.nx-rds-live summary { cursor: pointer; font-weight: 600; }
+.nx-row { margin: 0.5rem 0; }
+.nx-row-actions { display: flex; gap: 0.4rem; margin-top: 0.3rem; }
+.nx-days { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.nx-week { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.4rem; margin: 0.5rem 0; }
+.nx-week div { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; }
+.nx-week span[data-on="true"] { font-weight: 700; text-decoration: underline; }
+.nx-shown code, .nx-rds-status code { margin-right: 0.4rem; white-space: pre; }

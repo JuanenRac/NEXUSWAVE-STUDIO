@@ -58,6 +58,9 @@ test("the RDS editor checks what is typed", async ({ page }) => {
   await openArea(page, "rds");
   const rds = page.getByRole("region", { name: "RDS editor" });
   await rds.getByRole("button", { name: "Show" }).click();
+  // RadioText Plus is shown from the Advanced profile; the editor starts in the Basic one.
+  await expect(rds.getByLabel(/^Title of what plays/)).toHaveCount(0);
+  await rds.getByRole("radio", { name: "Advanced" }).check();
   const invalid = rds.getByText("PI must be four hexadecimal digits and not begin with 0.");
   await expect(invalid).toBeVisible();
   await rds.getByLabel(/^Programme identification/).fill("c201");

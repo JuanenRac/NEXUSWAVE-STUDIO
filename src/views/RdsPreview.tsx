@@ -6,7 +6,7 @@ import type { RdsTexts } from "../rds/text";
 
 const DASH = "\u2014";
 
-export function RdsPreview({ form, texts: t, typeName, used, missing }: { form: Form; texts: RdsTexts; typeName: string; used: string[]; missing: string[] }) {
+export function RdsPreview({ form, frame = 0, texts: t, typeName, used, missing }: { form: Form; frame?: number; texts: RdsTexts; typeName: string; used: string[]; missing: string[] }) {
   const f = form.fields;
   const parts = radiotextParts(form);
   const marks = [f.tp === "1" ? "TP" : "", f.ta === "1" ? "TA" : "", f.stereo === "1" ? "STEREO" : "MONO", f.clock === "1" ? "CT" : "", f.af !== "" ? "AF" : "", form.networks.length > 0 ? "EON" : ""];
@@ -21,7 +21,7 @@ export function RdsPreview({ form, texts: t, typeName, used, missing }: { form: 
           {f.ecc === "" ? null : <span>ECC {f.ecc}</span>}
           {f.lic === "" ? null : <span>LIC {f.lic}</span>}
         </p>
-        <p className="nx-receiver-name"><span className="nx-visually-hidden">{t.previewName}: </span><code data-testid="rds-preview-name">{psFrames(form)[0]}</code></p>
+        <p className="nx-receiver-name"><span className="nx-visually-hidden">{t.previewName}: </span><code data-testid="rds-preview-name">{psFrames(form)[frame % psFrames(form).length]}</code></p>
         <p className="nx-receiver-marks">{marks.filter((mark) => mark !== "").map((mark) => <span key={mark}>{mark}</span>)}</p>
         <dl>
           <div><dt>{t.previewLongName}</dt><dd>{f.long_ps === "" ? DASH : f.long_ps}</dd></div>
