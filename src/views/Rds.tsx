@@ -1,7 +1,7 @@
 // NEXUSWAVE-STUDIO - editor of the RDS settings of a station: a file, or an RDS node when a signed in person asks for it.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
 import { sendRds } from "../api/commands";
@@ -16,7 +16,12 @@ import { PTY_NAMES, RDS_TEXTS, type RdsTexts } from "../rds/text";
 import { orderFailure } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
 import { RdsPreview } from "./RdsPreview";
+import { RdsLive } from "./RdsLive";
+import { liveText } from "../rds/liveText";
+import { atLeast, hiddenInUse, loadPresets, loadProfile, PROFILES, profileOf, removePreset, savePreset, saveProfile, type Profile } from "../rds/profile";
+import { ALIGNMENTS, messageFrames, presentationOf, PRESENTATIONS, repeatOf, secondsOf, type Alignment, type Presentation } from "../rds/psModes";
 
+const UNSUPPORTED = ["freeGroups", "oda", "tmc", "uecp", "levels"];
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
 /** Half hours from -12:00 to +14:00. */
 const OFFSETS = Array.from({ length: 53 }, (_, index) => index - 24);
@@ -35,6 +40,51 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
   const [sentText, setSentText] = useState<string | null>(null);
   const [problem, setProblem] = useState<unknown>(null);
   const nodeId = nodes.some((node) => node.node_id === chosen) ? chosen : "";
+  const p = liveText(language);
+  const user = session?.name ?? "";
+  const [profile, setProfile] = useState<Profile>(() => loadProfile(user));
+  const [presets, setPresets] = useState(() => loadPresets(user));
+  const [presetName, setPresetName] = useState("");
+  const [presentation, setPresentation] = useState<Presentation>("static");
+  const [align, setAlign] = useState<Alignment>("left");
+  const [seconds, setSeconds] = useState(3);
+  // Each person has their own choice: it follows whoever signs in.
+  useEffect(() => {
+    setProfile(loadProfile(user));
+    setPresets(loadPresets(user));
+  }, [user]);
+  const shows = (needed: Profile) => atLeast(profile, needed);
+  const hidden = hiddenInUse(form, profile);
+  const chooseProfile = (next: Profile) => {
+    setProfile(next);
+    saveProfile(user, next);
+  };
+  const take = (next: Form) => {
+    setForm(next);
+    setPresentation(presentationOf(next.fields.ps_mode, next.fields.scroll_text, next.frames));
+  };
+  /** The names that follow from the choice of presentation and the message. */
+  const present = (mode: Presentation, message: string, each: number, side: Alignment) => {
+    setPresentation(mode);
+    setAlign(side);
+    setSeconds(each);
+    setForm((old) => {
+      const fields = { ...old.fields, ps_mode: mode === "static" || mode === "scroll" ? mode : "frames", scroll_text: message };
+      if (mode === "word" || mode === "page") return { ...old, fields, frames: messageFrames(mode, message, each, side) };
+      const frames = mode === "dynamic" && old.frames.length === 0 ? [{ repeat: String(repeatOf(each)), text: old.fields.ps }] : old.frames;
+      return { ...old, fields, frames };
+    });
+  };
+  const setFrames = (frames: Form["frames"]) => setForm((old) => ({ ...old, frames }));
+  // The preview goes through the names at about the pace a receiver would see them.
+  const [step, setStep] = useState(0);
+  const count = psFrames(form).length;
+  const stay = Math.max(1, secondsOf(Number(form.fields.ps_mode === "frames" ? form.frames[step % Math.max(1, form.frames.length)]?.repeat : form.fields.scroll_repeat) || 2));
+  useEffect(() => {
+    if (!open || count < 2) return undefined;
+    const timer = setTimeout(() => setStep((old) => old + 1), stay * 1000);
+    return () => clearTimeout(timer);
+  }, [open, count, stay, step]);
 
   const send = () => {
     if (token === null) return;
@@ -91,7 +141,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
     const read = file.size > MAX_FILE_BYTES ? ({ ok: false, line: 0 } as const) : parse(await file.text());
     input.value = "";
     if (read.ok) {
-      setForm(read.form);
+      take(read.form);
       setRefusedLine(null);
     } else {
       setRefusedLine(read.line);
@@ -109,36 +159,114 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
             <input type="file" accept=".rds,text/plain" onChange={(event) => void load(event)} />
           </label>
           {refusedLine !== null ? <p role="alert">{t.refused} {refusedLine}</p> : null}
+          <fieldset className="nx-rds-profile">
+            <legend>{p("profile")}</legend>
+            {PROFILES.map((name) => (
+              <label key={name} className="nx-check">
+                <input type="radio" name="rds-profile" checked={profile === name} onChange={() => chooseProfile(name)} />
+                {p(name)}
+              </label>
+            ))}
+            <p className="nx-rds-hint">{p("profileHint")}</p>
+            {hidden > 0 ? <p role="note">{hidden} {p("kept")}</p> : null}
+          </fieldset>
+          <fieldset>
+            <legend>{p("presets")}</legend>
+            <p className="nx-rds-hint">{p("presetsHint")}</p>
+            <label>
+              {p("name")}
+              <input value={presetName} maxLength={32} onChange={(event) => setPresetName(event.target.value)} />
+            </label>
+            <button type="button" disabled={presetName.trim() === ""} onClick={() => setPresets(savePreset(user, { name: presetName.trim(), settings: serialize(form) }))}>
+              {p("savePreset")}
+            </button>
+            <ul>
+              {presets.map((preset) => (
+                <li key={preset.name}>
+                  {preset.name}{" "}
+                  <button type="button" aria-label={`${p("load")}: ${preset.name}`} onClick={() => { const read = parse(preset.settings); if (read.ok) { take(read.form); setPresetName(preset.name); } }}>{p("load")}</button>
+                  <button type="button" aria-label={`${p("remove")}: ${preset.name}`} onClick={() => setPresets(removePreset(user, preset.name))}>{p("remove")}</button>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
           <div className="nx-rds-layout">
           <div className="nx-rds-form">
           <fieldset>
             <legend>{t.cardStation}</legend>
             {text("pi", 4)}
-            <label>
-              {t.ps_mode}
-              <select value={fields.ps_mode} onChange={(event) => set("ps_mode", event.target.value)}>
-                <option value="static">{t.static}</option>
-                <option value="scroll">{t.scroll}</option>
-              </select>
-            </label>
-            {fields.ps_mode === "scroll" ? (
+            {shows("intermediate") ? (
+              <label>
+                {p("presentation")}
+                <select value={presentation} onChange={(event) => present(event.target.value as Presentation, fields.scroll_text, seconds, align)}>
+                  {PRESENTATIONS.map((mode) => (
+                    <option key={mode} value={mode}>{mode === "static" ? t.static : mode === "scroll" ? t.scroll : p(mode)}</option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            {presentation !== "static" ? <p role="note">{p("iec")}</p> : null}
+            {presentation === "static" ? text("ps", 8) : null}
+            {presentation === "scroll" ? (
               <>
                 <p role="note">{t.scrollNote}</p>
                 {text("scroll_text", 64)}
                 {text("scroll_step", 1)}
                 {text("scroll_repeat", 2)}
               </>
-            ) : (
-              text("ps", 8)
-            )}
+            ) : null}
+            {presentation === "word" || presentation === "page" ? (
+              <>
+                <p role="note">{p("newEngine")}</p>
+                <label>
+                  {p("message")}
+                  <input value={fields.scroll_text} maxLength={64} spellCheck={false} onChange={(event) => present(presentation, event.target.value, seconds, align)} />
+                </label>
+                <label>
+                  {p("seconds")}
+                  <input type="number" min={2} max={60} value={seconds} onChange={(event) => present(presentation, fields.scroll_text, Number(event.target.value), align)} />
+                </label>
+                <label>
+                  {p("align")}
+                  <select value={align} onChange={(event) => present(presentation, fields.scroll_text, seconds, event.target.value as Alignment)}>
+                    {ALIGNMENTS.map((side) => <option key={side} value={side}>{p(side)}</option>)}
+                  </select>
+                </label>
+              </>
+            ) : null}
+            {presentation === "dynamic" ? (
+              <>
+                <p role="note">{p("newEngine")}</p>
+                <ol className="nx-rds-names">
+                  {form.frames.map((frame, index) => (
+                    <li key={index}>
+                      <input aria-label={`PS ${index + 1}`} value={frame.text} maxLength={8} spellCheck={false}
+                        onChange={(event) => setFrames(form.frames.map((other, at) => (at === index ? { ...other, text: event.target.value } : other)))} />
+                      <input aria-label={`${p("seconds")} ${index + 1}`} type="number" min={2} max={60} value={secondsOf(Number(frame.repeat))}
+                        onChange={(event) => setFrames(form.frames.map((other, at) => (at === index ? { ...other, repeat: String(repeatOf(Number(event.target.value))) } : other)))} />
+                      <button type="button" aria-label={`${p("remove")}: PS ${index + 1}`} onClick={() => setFrames(form.frames.filter((_, at) => at !== index))}>{p("remove")}</button>
+                    </li>
+                  ))}
+                </ol>
+                <button type="button" disabled={form.frames.length >= 40} onClick={() => setFrames([...form.frames, { repeat: String(repeatOf(3)), text: "" }])}>{p("add")}</button>
+              </>
+            ) : null}
             {types(fields.pty, (value) => set("pty", value))}
-            {text("ptyn", 8)}
+            {shows("advanced") ? text("ptyn", 8) : null}
             {fields.pty === "31" ? <p role="note">{t.alarmWarning}</p> : null}
           </fieldset>
           <fieldset>
             <legend>{t.cardText}</legend>
             {text("radiotext", 64)}
+            {shows("advanced") ? (
+              <label className="nx-check">
+                <input type="checkbox" checked={fields.rt_ab === "keep"} onChange={(event) => set("rt_ab", event.target.checked ? "keep" : "")} />
+                {p("abKeep")}
+              </label>
+            ) : null}
           </fieldset>
+          {shows("advanced") ? (
+          <>
           <fieldset>
             <legend>{t.cardPlus}</legend>
             <p className="nx-rds-hint">{t.plusHint}</p>
@@ -152,15 +280,17 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
             {text("ecc", 2, t.eccHint)}
             {text("lic", 2, t.licHint)}
           </fieldset>
+          </>
+          ) : null}
           <fieldset>
             <legend>{t.cardOptions}</legend>
-            {FLAGS.map((key) => (
+            {FLAGS.filter((key) => shows(profileOf(key))).map((key) => (
               <label key={key} className="nx-check">
                 <input type="checkbox" checked={fields[key] === "1"} onChange={(event) => set(key, event.target.checked ? "1" : "0")} />
                 {t[key]}
               </label>
             ))}
-            {fields.clock === "1" ? (
+            {shows("intermediate") && fields.clock === "1" ? (
               <label>
                 {t.clock_offset}
                 <select value={fields.clock_offset} onChange={(event) => set("clock_offset", event.target.value)}>
@@ -171,10 +301,14 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
               </label>
             ) : null}
           </fieldset>
+          {shows("intermediate") ? (
           <fieldset>
             <legend>{t.cardFrequencies}</legend>
             {text("af")}
           </fieldset>
+          ) : null}
+          {shows("advanced") ? (
+          <>
           <fieldset>
             <legend>{t.cardSequence}</legend>
             {text("sequence", undefined, t.sequenceHint)}
@@ -214,9 +348,22 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
           >
             {t.addNetwork}
           </button>
+          </>
+          ) : null}
+          {shows("complete") ? (
+            <fieldset disabled>
+              <legend>{p("unsupported")}</legend>
+              {UNSUPPORTED.map((key) => (
+                <label key={key} className="nx-check">
+                  <input type="checkbox" checked={false} readOnly />
+                  {p(key)}
+                </label>
+              ))}
+            </fieldset>
+          ) : null}
 
           </div>
-          <RdsPreview form={form} texts={t} typeName={PTY_NAMES[language][Number(fields.pty)] ?? ""} used={contentGroups(form)} missing={missingFromSequence(form)} />
+          <RdsPreview form={form} frame={step} texts={t} typeName={PTY_NAMES[language][Number(fields.pty)] ?? ""} used={contentGroups(form)} missing={missingFromSequence(form)} />
           </div>
 
           {problems.length === 0 ? (
@@ -235,7 +382,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
               <ul>
                 {problems.map((problem) => (
                   <li key={`${problem.code} ${problem.key ?? ""}`}>
-                    {problem.code === "format" ? `${t.format}: ${problem.key}` : t[problem.code as keyof RdsTexts]}
+                    {problem.code === "format" ? `${t.format}: ${problem.key}` : problem.code === "ps_frame_invalid" ? p(problem.code) : t[problem.code as keyof RdsTexts]}
                   </li>
                 ))}
               </ul>
@@ -260,6 +407,11 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
           )}
           {sentText !== null && sentText === serialize(form) ? <p role="status">{t.sentRds}</p> : null}
           {problem === null ? null : <p role="alert">{orderFailure(problem, OPERATION_TEXTS[language])}</p>}
+          {!shows("advanced") ? null : session !== null && (session.role === "admin" || session.role === "technician") ? (
+            <RdsLive language={language} nodes={nodes} token={session.token} settings={serialize(form)} />
+          ) : (
+            <p className="nx-rds-hint">{p("signInLive")}</p>
+          )}
         </div>
       ) : null}
     </DisclosurePanel>

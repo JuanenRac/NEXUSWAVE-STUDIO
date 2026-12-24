@@ -74,6 +74,7 @@ const help: HelpText = {
       "A shorter time deletes the older readings, after asking. 0 switches the history off.",
     ],
     rds: [
+      "The profile (Basic, Intermediate, Advanced, Complete) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on.",
       "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",
       "It holds the PI code (four hexadecimal digits), the programme name (up to 8 characters, fixed or scrolling), RadioText (up to 64), programme type, traffic and other marks, alternative frequencies, clock time and up to 8 other networks (EON).",
       "Programme type name, extended country and language codes, long programme name, RadioText Plus (title and artist) and a sequence of groups are optional. The preview draws what was typed; it is not a reading of a receiver.",

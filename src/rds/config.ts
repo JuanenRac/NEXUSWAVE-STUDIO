@@ -33,6 +33,7 @@ export const DEFAULTS = {
   rtplus_title: "",
   rtplus_artist: "",
   sequence: "",
+  rt_ab: "",
 };
 
 /** Keys of another network, without the "eon." prefix; "pi" starts it. */
@@ -42,12 +43,19 @@ export type Key = keyof typeof DEFAULTS;
 export type NetworkKey = keyof typeof NETWORK_DEFAULTS;
 export type Network = Record<NetworkKey, string>;
 
+/** One name of the list of names, with the complete transmissions it stays. */
+export interface Frame {
+  repeat: string;
+  text: string;
+}
+
 export interface Form {
   fields: Record<Key, string>;
+  frames: Frame[];
   networks: Network[];
 }
 
-export const emptyForm = (): Form => ({ fields: { ...DEFAULTS }, networks: [] });
+export const emptyForm = (): Form => ({ fields: { ...DEFAULTS }, frames: [], networks: [] });
 
 export const MAX_FILE_BYTES = 8192;
 export const MAX_NETWORKS = 8;
@@ -55,8 +63,9 @@ export const MAX_AF = 25;
 export const MAX_MAPPED = 4;
 export const MAX_LONG_PS_BYTES = 32;
 export const MAX_SEQUENCE = 32;
+export const MAX_FRAMES = 40;
 // Written only when they hold something: a node with an older engine refuses a text that has them.
-const OPTIONAL: ReadonlySet<string> = new Set(["ptyn", "ecc", "lic", "long_ps", "rtplus_title", "rtplus_artist", "sequence"]);
+const OPTIONAL: ReadonlySet<string> = new Set(["ptyn", "ecc", "lic", "long_ps", "rtplus_title", "rtplus_artist", "sequence", "rt_ab"]);
 // Keys whose unreadable value is told with the code of the node instead of as a format error.
 const JUDGED: ReadonlySet<string> = new Set(["pi", "ecc", "lic", "sequence"]);
 const HEX_BYTE = /^[0-9A-F]{2}$/;
@@ -88,7 +97,7 @@ const mappedList = (value: string): boolean =>
 const READABLE: Record<Key, (value: string) => boolean> = {
   pi: (v) => PI.test(v),
   ps: () => true,
-  ps_mode: (v) => v === "static" || v === "scroll",
+  ps_mode: (v) => v === "static" || v === "scroll" || v === "frames",
   scroll_text: () => true,
   scroll_step: (v) => within(v, -999, 999),
   scroll_repeat: (v) => within(v, -999, 999),
@@ -111,6 +120,7 @@ const READABLE: Record<Key, (value: string) => boolean> = {
   rtplus_title: () => true,
   rtplus_artist: () => true,
   sequence: sequenceReadable,
+  rt_ab: (v) => v === "" || v === "change" || v === "keep",
 };
 const NETWORK_READABLE: Record<NetworkKey, (value: string) => boolean> = {
   pi: (v) => PI.test(v),
@@ -128,6 +138,7 @@ export function serialize(form: Form): string {
     // A PI that is not there is not written as an empty one, which could not be read back.
     if (!(OPTIONAL.has(key) || key === "pi") || form.fields[key] !== "") lines.push(`${key}=${form.fields[key].normalize("NFC")}`);
   }
+  if (form.fields.ps_mode === "frames") for (const frame of form.frames) lines.push(`ps_frame=${frame.repeat}:${frame.text.normalize("NFC")}`);
   for (const network of form.networks) {
     for (const key of Object.keys(NETWORK_DEFAULTS) as NetworkKey[]) lines.push(`eon.${key}=${network[key].normalize("NFC")}`);
   }
@@ -156,7 +167,12 @@ export function parse(text: string): Parsed {
     if (equals < 0) return refused;
     const key = line.slice(0, equals);
     const value = line.slice(equals + 1);
-    if (key === "eon.pi") {
+    if (key === "ps_frame") {
+      // The only key, with those of the other networks, that is repeated.
+      const found = /^(\d{1,3}):(.*)$/.exec(value);
+      if (found === null || form.frames.length >= MAX_FRAMES) return refused;
+      form.frames.push({ repeat: found[1], text: found[2] });
+    } else if (key === "eon.pi") {
       if (form.networks.length >= MAX_NETWORKS || !PI.test(value)) return refused;
       form.networks.push({ ...NETWORK_DEFAULTS, pi: value });
       seenInNetwork = new Set();
@@ -232,6 +248,9 @@ export function validate(form: Form): Problem[] {
   if (!piValid(f.pi)) add("pi_invalid");
   if (!fits(f.ps, 8)) add("ps_invalid");
   if (!fits(f.scroll_text, 64) || (f.ps_mode === "scroll" && f.scroll_text === "")) add("scroll_text_invalid");
+  if (f.ps_mode === "frames" && (form.frames.length === 0 || form.frames.length > MAX_FRAMES || !form.frames.every((frame) => within(frame.repeat, 2, 99) && fits(frame.text, 8)))) {
+    add("ps_frame_invalid");
+  }
   if (!within(f.scroll_step, 1, 8)) add("scroll_step_invalid");
   if (!within(f.scroll_repeat, 2, 16)) add("scroll_repeat_invalid");
   if (!fits(f.radiotext, 64)) add("radiotext_invalid");
@@ -271,6 +290,7 @@ export function validate(form: Form): Problem[] {
 
 /** The eight character names a receiver is sent, in order: one for a static name, the windows of a scrolling one. */
 export function psFrames(form: Form): string[] {
+  if (form.fields.ps_mode === "frames" && form.frames.length > 0) return form.frames.map((frame) => [...frame.text.normalize("NFC")].slice(0, 8).join("").padEnd(8, " "));
   const scroll = form.fields.ps_mode === "scroll";
   const text = [...(scroll ? form.fields.scroll_text : form.fields.ps).normalize("NFC")];
   if (text.length <= 8 || !scroll) return [text.slice(0, 8).join("").padEnd(8, " ")];

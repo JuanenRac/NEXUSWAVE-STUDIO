@@ -73,6 +73,7 @@ const help: HelpText = {
       "Um tempo menor apaga as leituras mais antigas, após confirmação. 0 desativa o histórico.",
     ],
     rds: [
+      "O perfil (Básico, Intermédio, Avançado, Completo) escolhe o que é mostrado e é memorizado para cada pessoa neste navegador. A partir de Avançado, o servidor gere os textos em direto de um nó: nomes e RadioText à vez, fontes de dados, horário por faixas e mensagens por horário, cada um com o seu interruptor, tudo desligado até o ligar.",
       "O editor trabalha neste navegador e não exige sessão para editar. «{rds.open}» lê um ficheiro .rds e «{rds.save}» descarrega as definições como station-PI.rds.",
       "Contém o código PI (quatro algarismos hexadecimais), o nome do programa (até 8 caracteres, fixo ou deslizante), RadioText (até 64), o tipo de programa, as marcas de trânsito e outras, as frequências alternativas, a hora e até 8 outras redes (EON).",
       "O nome do tipo de programa, os códigos alargados de país e língua, o nome longo, o RadioText Plus (título e artista) e a sequência de grupos são opcionais. A pré-visualização desenha o que foi escrito; não é a leitura de um recetor.",

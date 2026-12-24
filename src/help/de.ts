@@ -73,6 +73,7 @@ const help: HelpText = {
       "Eine kürzere Zeit löscht nach Rückfrage die älteren Messwerte. 0 schaltet den Verlauf ab.",
     ],
     rds: [
+      "Das Profil (Einfach, Mittel, Fortgeschritten, Vollständig) legt fest, was angezeigt wird, und wird für jede Person in diesem Browser gemerkt. Ab Fortgeschritten führt der Server die Live-Texte eines Knotens: Namen und RadioTexte im Wechsel, Datenquellen, Zeitplan und zeitgesteuerte Meldungen, jeweils mit Schalter, alles aus, bis Sie es einschalten.",
       "Der Editor arbeitet in diesem Browser und braucht zum Bearbeiten keine Anmeldung. „{rds.open}“ liest eine .rds-Datei, „{rds.save}“ lädt die Einstellungen als station-PI.rds herunter.",
       "Er enthält den PI-Code (vier Hexadezimalziffern), den Programmnamen (bis 8 Zeichen, fest oder laufend), RadioText (bis 64), Programmtyp, Verkehrs- und weitere Kennzeichen, alternative Frequenzen, Uhrzeit und bis zu 8 weitere Netze (EON).",
       "Name der Programmart, erweiterter Länder- und Sprachcode, langer Programmname, RadioText Plus (Titel und Interpret) und eine Gruppenfolge sind freiwillig. Die Vorschau zeichnet die Eingaben; sie ist keine Anzeige eines Empfängers.",
