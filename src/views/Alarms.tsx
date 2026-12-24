@@ -10,6 +10,7 @@ import { STATE_TEXT, type LoadState } from "../loadState";
 import { AlarmList } from "../ui/components/AlarmList";
 import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
+import { duration, lastedMs, readingOf } from "./alarmFormat";
 
 const KIND_TEXT = { raised: "alarmRaised", acknowledged: "alarmAcknowledged", cleared: "alarmCleared" } as const;
 export const HISTORY_SHOWN = 20;
@@ -32,15 +33,27 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
     // The next refresh shows the result.
     void acknowledgeAlarm(alarm, token).catch(() => setFailed(true));
   };
+  const by = (name: string): string => texts.alarmBy.replace("{name}", () => name);
+  const lasted = (index: number): string => {
+    const ms = lastedMs(alarms.history, index);
+    return ms === null ? "" : ` - ${texts.alarmLasted.replace("{time}", () => duration(ms))}`;
+  };
   const shown = alarms.active.map((alarm) => {
     const { title, action } = alarmText(alarm.code, language);
+    const { reading, simulated } = readingOf(alarm.message);
+    const detail = [
+      action,
+      reading === "" ? "" : texts.alarmReading.replace("{value}", () => reading),
+      simulated ? texts.simulatedData : "",
+      alarm.acknowledged && alarm.acknowledged_by ? by(alarm.acknowledged_by) : "",
+    ].filter((part) => part !== "").join(" \u00b7 ");
     return {
       nodeId: alarm.node_id,
       code: alarm.code,
       severity: alarm.severity,
       acknowledged: alarm.acknowledged,
       message: title,
-      detail: action,
+      detail,
       since: time(alarm.since_ms),
       source: alarm,
     };
@@ -65,6 +78,8 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
             {alarms.history.slice(0, HISTORY_SHOWN).map((entry, index) => (
               <li key={index}>
                 {time(entry.at_ms)} - {entry.node_id} - {alarmText(entry.code, language).title} - {texts[KIND_TEXT[entry.kind]]}
+                {entry.actor === undefined ? "" : ` ${by(entry.actor)}`}
+                {lasted(index)}
               </li>
             ))}
           </ul>

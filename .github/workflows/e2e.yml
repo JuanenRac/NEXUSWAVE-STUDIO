@@ -3,7 +3,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# Builds the server (a fixed commit, with its simulated subsystem) and Studio, and runs the Playwright tests of e2e/ with the
+# Builds the server (a fixed commit, with its simulated subsystem) and Studio, takes NEXUSWAVE-MONITORING (a fixed commit), and runs the Playwright tests of e2e/ with the
 # Chromium of Playwright. Every test file starts its own server in a temporary folder; no secret and no hardware is used.
 name: Browser tests against the server
 
@@ -37,6 +37,13 @@ jobs:
           ref: fa400d40088ac86cb5c8734ef57bb2adc5338ead
           path: nexuswave-server
           persist-credentials: false
+      - name: Check out NEXUSWAVE-MONITORING
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: JuanenRac/NEXUSWAVE-MONITORING
+          ref: 0ce95b2364898f32fb309cb4c3b3637909a2fd44
+          path: nexuswave-monitoring
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -59,6 +66,7 @@ jobs:
         working-directory: e2e
         env:
           NEXUSWAVE_SERVER_DIR: ${{ github.workspace }}/nexuswave-server
+          NEXUSWAVE_MONITORING_DIR: ${{ github.workspace }}/nexuswave-monitoring
         run: npx playwright test
       - name: Keep the traces of a failure
         if: ${{ failure() }}

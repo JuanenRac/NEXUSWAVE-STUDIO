@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Alarms: the reading that raised one, the mark of simulated values, who acknowledged it and, in the history, how long it was active.
+- Browser test of an alarm from end to end: NEXUSWAVE-MONITORING raises it on the server and Studio shows, acknowledges and clears it.
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - README (eight languages): the number of automated tests is the one the CI runs.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
