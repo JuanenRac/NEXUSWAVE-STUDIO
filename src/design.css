@@ -164,3 +164,36 @@ legend { padding: 0 0.4rem; font-weight: 700; }
   .nx-meter-body rect, .nx-meter-hold { fill: CanvasText; }
   .nx-meter-well, .nx-meter-gap { fill: Canvas; }
 }
+
+/* ---- silver finish of the brand: a brushed edge on the bars and cards, over the colours of the theme ---- */
+.nx-brand, .nx-shell > header { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--nx-accent), #c9d3e2 45%, #f4f7fc 55%, var(--nx-accent)) 1; }
+.nx-sidebar { background: linear-gradient(180deg, color-mix(in srgb, var(--nx-accent) 9%, var(--nx-panel)), var(--nx-panel) 18rem); }
+.nx-panel { background-image: linear-gradient(160deg, color-mix(in srgb, var(--nx-text) 5%, transparent), transparent 9rem); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nx-text) 18%, transparent), 0 6px 18px rgb(2 8 23 / 0.18); }
+.nx-panel > h2.nx-title::after { width: 3.5rem; background: linear-gradient(90deg, var(--nx-accent), #c9d3e2); }
+.nx-history-kept { margin: 0 0 0.75rem; font-size: 0.82rem; color: var(--nx-muted); }
+
+/* ---- RDS editor: the cards of the form beside a drawing of a receiver ---- */
+.nx-rds-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem; align-items: start; }
+.nx-rds-form { min-width: 0; }
+.nx-rds-form fieldset > label:not(.nx-check), .nx-rds-field, .nx-rds-field label { display: flex; flex-direction: column; gap: 0.2rem; }
+.nx-rds-form fieldset > label:not(.nx-check), .nx-rds-field { margin: 0.45rem 0; }
+.nx-rds-field small, .nx-rds-hint { color: var(--nx-muted); font-size: 0.8rem; }
+.nx-rds-preview { position: sticky; top: 0.75rem; min-width: 0; }
+.nx-receiver { padding: 0.9rem 1rem; border: 6px solid #c9d3e2; border-radius: 16px; background: linear-gradient(170deg, #0a1a38, #020817 70%); color: #f8fafc; box-shadow: inset 0 0 24px rgb(56 189 248 / 0.18), 0 8px 22px rgb(2 8 23 / 0.3); overflow-wrap: anywhere; }
+.nx-receiver p { margin: 0; }
+.nx-receiver-top, .nx-receiver-marks { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; font-size: 0.74rem; letter-spacing: 0.08em; color: #b6c2d4; }
+.nx-receiver-name code { display: block; margin: 0.35rem 0; font-size: 2.1rem; font-weight: 700; letter-spacing: 0.18em; white-space: pre; color: #7dd3fc; text-shadow: 0 0 12px rgb(56 189 248 / 0.55); }
+.nx-receiver-marks span { padding: 0 0.4rem; border: 1px solid #5b7399; border-radius: 4px; color: #f8fafc; }
+.nx-receiver dl { display: block; margin: 0.7rem 0 0; }
+.nx-panel .nx-receiver dl > div { display: block; margin-top: 0.45rem; }
+.nx-receiver dt { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b6c2d4; }
+.nx-receiver dd { margin: 0; white-space: pre-wrap; }
+.nx-receiver mark { background: transparent; color: inherit; border-bottom: 2px solid #7dd3fc; }
+.nx-receiver mark[data-tag="artist"] { border-bottom: 2px dashed #c9d3e2; }
+.nx-receiver dt[data-tag="title"]::after { content: " \2014"; border-bottom: 2px solid #7dd3fc; }
+.nx-receiver dt[data-tag="artist"]::after { content: " \2014"; border-bottom: 2px dashed #c9d3e2; }
+.nx-rds-groups { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; padding: 0; list-style: none; }
+.nx-panel .nx-rds-groups li { padding: 0.1rem 0.5rem; border: 1px solid var(--nx-line); border-radius: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.nx-rds-missing { color: var(--nx-warn); }
+.nx-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) { .nx-receiver { border-color: CanvasText; } }

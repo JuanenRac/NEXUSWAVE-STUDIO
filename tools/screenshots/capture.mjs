@@ -92,6 +92,31 @@ async function pages() {
     await page.waitForTimeout(400);
     await page.screenshot({ path: resolve(output, `area-${area}.png`), fullPage: true });
   }
+  // The RDS editor with made-up settings; nothing is sent.
+  await open("rds");
+  const rds = page.getByRole("region", { name: "RDS editor" });
+  await rds.getByRole("button", { name: "Show" }).click();
+  for (const [label, value] of [
+    [/^Programme identification/, "C201"], [/^Programme name \(PS/, "NEXUS FM"], [/^Programme type name/, "ROCK"],
+    [/^RadioText \(up to/, "Now playing Blue Sky by The Waves"], [/^Title of what plays/, "Blue Sky"], [/^Artist of what plays/, "The Waves"],
+    [/^Long programme name/, "Nexus Wave Radio"], [/^Extended country code/, "E2"], [/^Language code/, "0A"], [/^Alternative frequencies/, "87.6,98.7"],
+  ]) await rds.getByLabel(label).fill(value);
+  await rds.getByLabel(/^Programme type \(PTY\)/).selectOption("11");
+  await rds.getByLabel(/^Traffic programme/).check();
+  // Back to the top: the preview and the menu follow the scroll.
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: resolve(output, "area-rds.png"), fullPage: true });
+  await rds.getByRole("button", { name: "Hide" }).click();
+
+  // The history holds the readings of the simulated chain since the server started.
+  await open("status");
+  await open("history");
+  await page.getByTestId("history-span").selectOption("15min");
+  await page.locator(".nx-chart").first().waitFor();
+  await page.waitForTimeout(11_000);
+  await page.screenshot({ path: resolve(output, "area-history.png"), fullPage: true });
+
   await open("accounts");
 
   const accounts = page.locator("section", { has: page.getByRole("heading", { name: "Accounts", exact: true }) });

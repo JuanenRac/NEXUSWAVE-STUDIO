@@ -61,6 +61,7 @@ const help: HelpText = {
     rds: [
       "L'éditeur travaille dans ce navigateur et n'exige pas de connexion pour modifier. « {rds.open} » lit un fichier .rds et « {rds.save} » télécharge les réglages sous station-PI.rds.",
       "Il contient le code PI (quatre chiffres hexadécimaux), le nom du programme (8 caractères au plus, fixe ou défilant), RadioText (64 au plus), le type de programme, les indicateurs trafic et autres, les fréquences alternatives, l'heure et jusqu'à 8 autres réseaux (EON).",
+      "Le nom du type de programme, les codes pays étendu et langue, le nom long, RadioText Plus (titre et artiste) et la suite de groupes sont facultatifs. L'aperçu dessine la saisie ; ce n'est pas la lecture d'un récepteur.",
       "Les problèmes sont listés sous les champs ; enregistrer et envoyer restent désactivés tant qu'ils subsistent. Quand les réglages sont justes, l'éditeur liste les noms envoyés à un récepteur.",
       "Pour les envoyer à un nœud, connectez-vous comme opérateur, technicien ou administrateur, choisissez le nœud RDS (la liste contient tous les nœuds, pas seulement les nœuds RDS), cochez la confirmation et appuyez sur « {rds.sendRds} ». La réponse du nœud apparaît sous « {ops.orders} ». L'envoi à un nœud réel n'a pas été essayé.",
       "Le type de programme 31 est l'alerte d'urgence : les récepteurs y réagissent.",

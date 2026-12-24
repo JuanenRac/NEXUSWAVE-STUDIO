@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 136 (`node --test`, Playwright) |
+| Tests | 139 (`node --test`, Playwright) |
 
 ## Vue d'ensemble
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur. Les nœuds restent autonomes. Elle affiche aujourd'hui l'état du serveur et la liste des nœuds. Elle propose aussi une vue de la chaîne audio, lue sur le serveur à un intervalle défini dans un fichier de réglages (cinq secondes par défaut, jamais moins d'une), avec les valeurs simulées par le serveur marquées comme simulées ; ses erreurs d'API portent l'état HTTP et le code du serveur. Elle n'a été ouverte que dans un navigateur sans fenêtre, pour les captures ci-dessous. Avec un serveur qui demande un jeton de lecture, il le demande à la personne et ne le garde que dans la mémoire de la page. Elle a un panneau des comptes (connexion avec second facteur facultatif et, selon le rôle, gestion des comptes, lecture du journal d'audit, sauvegarde ou restauration chiffrée) et un panneau des mises à jour pour l'administrateur, qui exige que les mises à jour soient activées sur le serveur, où elles sont désactivées par défaut. Les thèmes de couleur se choisissent dans l'en-tête. Les panneaux des comptes et des mises à jour n'ont pas été essayés dans un navigateur face au serveur, et seul le thème de la marque a été vu. Un éditeur RDS vérifie les réglages d'une station et les enregistre dans un fichier ; un opérateur, technicien ou administrateur connecté peut aussi les envoyer à un nœud RDS par le serveur. L'envoi n'a pas été essayé avec un nœud réel. Elle montre les alarmes actives et leur historique, avec le titre et l'action de chacune en huit langues, et permet aux rôles autorisés de les acquitter. Ce panneau n'a pas été vu dans un navigateur. Une zone Historique trace les mesures que le serveur conserve pour chaque nœud, de 15 minutes à 7 jours, avec les valeurs simulées marquées et un téléchargement CSV ; essayée uniquement avec des mesures inventées et simulées.
+La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur. Les nœuds restent autonomes. Elle affiche aujourd'hui l'état du serveur et la liste des nœuds. Elle propose aussi une vue de la chaîne audio, lue sur le serveur à un intervalle défini dans un fichier de réglages (cinq secondes par défaut, jamais moins d'une), avec les valeurs simulées par le serveur marquées comme simulées ; ses erreurs d'API portent l'état HTTP et le code du serveur. Elle n'a été ouverte que dans un navigateur sans fenêtre, pour les captures ci-dessous. Avec un serveur qui demande un jeton de lecture, il le demande à la personne et ne le garde que dans la mémoire de la page. Elle a un panneau des comptes (connexion avec second facteur facultatif et, selon le rôle, gestion des comptes, lecture du journal d'audit, sauvegarde ou restauration chiffrée) et un panneau des mises à jour pour l'administrateur, qui exige que les mises à jour soient activées sur le serveur, où elles sont désactivées par défaut. Les thèmes de couleur se choisissent dans l'en-tête. Les panneaux des comptes et des mises à jour n'ont pas été essayés dans un navigateur face au serveur, et seul le thème de la marque a été vu. Un éditeur RDS vérifie les réglages d'une station et les enregistre dans un fichier ; un opérateur, technicien ou administrateur connecté peut aussi les envoyer à un nœud RDS par le serveur. L'envoi n'a pas été essayé avec un nœud réel. L'éditeur prend aussi le nom du type de programme, les codes de pays et de langue, le nom long, RadioText Plus et une suite de groupes, et dessine un aperçu de la saisie. Elle montre les alarmes actives et leur historique, avec le titre et l'action de chacune en huit langues, et permet aux rôles autorisés de les acquitter. Ce panneau n'a pas été vu dans un navigateur. Une zone Historique trace les mesures que le serveur conserve pour chaque nœud, de 15 minutes à 7 jours, avec les valeurs simulées marquées et un téléchargement CSV ; essayée uniquement avec des mesures inventées et simulées.
 
 ## Captures d'écran
 
@@ -80,6 +80,18 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 </p>
 
 <p align="center"><em>Les ordres aux nœuds, dans un groupe à part à la fin du menu. Le démarrage d'un émetteur n'est pas proposé.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-rds.png" alt="L'éditeur RDS avec des réglages inventés et l'aperçu de ce qu'ils disent. C'est un dessin de la saisie, pas la lecture d'un récepteur ; rien n'est envoyé." width="70%">
+</p>
+
+<p align="center"><em>L'éditeur RDS avec des réglages inventés et l'aperçu de ce qu'ils disent. C'est un dessin de la saisie, pas la lecture d'un récepteur ; rien n'est envoyé.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-history.png" alt="L'historique des mesures d'un nœud, issues de la chaîne audio simulée du serveur : toutes les valeurs sont simulées." width="70%">
+</p>
+
+<p align="center"><em>L'historique des mesures d'un nœud, issues de la chaîne audio simulée du serveur : toutes les valeurs sont simulées.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Comptes, sauvegarde et journal, avec un administrateur créé pour la capture. Les heures du journal sont masquées." width="70%">

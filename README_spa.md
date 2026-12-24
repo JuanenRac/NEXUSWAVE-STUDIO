@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Pruebas | 136 (`node --test`, Playwright) |
+| Pruebas | 139 (`node --test`, Playwright) |
 
 ## Resumen
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-La consola de navegador para gestionar uno o varios nodos a través del servidor. Los nodos conservan su autonomía. Hoy muestra el estado del servidor y la lista de nodos. También tiene una vista de la cadena de audio, leída del servidor con un intervalo fijado en un fichero de ajustes (cinco segundos por defecto, nunca menos de uno), con los valores que simula el servidor marcados como simulados; sus errores de API llevan el estado HTTP y el código del servidor. Solo se ha abierto en un navegador sin ventana, para hacer las capturas de abajo. Con un servidor que pide token de lectura, se lo pide a la persona y lo guarda solo en la memoria de la página. Tiene un panel de cuentas (inicio de sesión con segundo factor opcional y, según el rol, gestionar cuentas, leer el registro de auditoría y guardar o restaurar una copia cifrada) y un panel de actualizaciones para el administrador, que necesita las actualizaciones encendidas en el servidor, donde están apagadas por defecto. Los temas de color se eligen en la cabecera. Los paneles de cuentas y actualizaciones no se han probado en un navegador contra el servidor, y de los temas solo se ha visto el de la marca. Un editor de RDS comprueba los ajustes de una emisora y los guarda en un fichero; un operador, técnico o administrador con sesión puede además enviarlos a un nodo RDS a través del servidor. El envío no se ha probado con un nodo real. Muestra las alarmas activas y su historial, con el título y la acción de cada una en los ocho idiomas, y permite reconocerlas a los roles autorizados. Este panel no se ha visto en un navegador. Un área de Historial dibuja las lecturas que el servidor guarda de cada nodo, de 15 minutos a 7 días, con los valores simulados marcados y descarga en CSV; probada solo con lecturas inventadas y simuladas.
+La consola de navegador para gestionar uno o varios nodos a través del servidor. Los nodos conservan su autonomía. Hoy muestra el estado del servidor y la lista de nodos. También tiene una vista de la cadena de audio, leída del servidor con un intervalo fijado en un fichero de ajustes (cinco segundos por defecto, nunca menos de uno), con los valores que simula el servidor marcados como simulados; sus errores de API llevan el estado HTTP y el código del servidor. Solo se ha abierto en un navegador sin ventana, para hacer las capturas de abajo. Con un servidor que pide token de lectura, se lo pide a la persona y lo guarda solo en la memoria de la página. Tiene un panel de cuentas (inicio de sesión con segundo factor opcional y, según el rol, gestionar cuentas, leer el registro de auditoría y guardar o restaurar una copia cifrada) y un panel de actualizaciones para el administrador, que necesita las actualizaciones encendidas en el servidor, donde están apagadas por defecto. Los temas de color se eligen en la cabecera. Los paneles de cuentas y actualizaciones no se han probado en un navegador contra el servidor, y de los temas solo se ha visto el de la marca. Un editor de RDS comprueba los ajustes de una emisora y los guarda en un fichero; un operador, técnico o administrador con sesión puede además enviarlos a un nodo RDS a través del servidor. El envío no se ha probado con un nodo real. El editor admite además el nombre del tipo de programa, los códigos de país e idioma, el nombre largo, RadioText Plus y una secuencia de grupos, y dibuja una vista previa de lo escrito. Muestra las alarmas activas y su historial, con el título y la acción de cada una en los ocho idiomas, y permite reconocerlas a los roles autorizados. Este panel no se ha visto en un navegador. Un área de Historial dibuja las lecturas que el servidor guarda de cada nodo, de 15 minutos a 7 días, con los valores simulados marcados y descarga en CSV; probada solo con lecturas inventadas y simuladas.
 
 ## Capturas de pantalla
 
@@ -80,6 +80,18 @@ La consola de navegador para gestionar uno o varios nodos a través del servidor
 </p>
 
 <p align="center"><em>Las órdenes a los nodos, en un grupo aparte al final del menú. No se ofrece arrancar un transmisor.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-rds.png" alt="El editor de RDS con ajustes inventados y la vista previa de lo que dicen. Es un dibujo de lo escrito, no la lectura de un receptor; no se envía nada." width="70%">
+</p>
+
+<p align="center"><em>El editor de RDS con ajustes inventados y la vista previa de lo que dicen. Es un dibujo de lo escrito, no la lectura de un receptor; no se envía nada.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-history.png" alt="El histórico de lecturas de un nodo, de la cadena de audio simulada del servidor: todos los valores son simulados." width="70%">
+</p>
+
+<p align="center"><em>El histórico de lecturas de un nodo, de la cadena de audio simulada del servidor: todos los valores son simulados.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Cuentas, copia de seguridad y registro de auditoría, con un administrador creado para la captura. Las horas del registro van tapadas." width="70%">

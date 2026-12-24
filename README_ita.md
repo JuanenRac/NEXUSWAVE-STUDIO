@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Test | 136 (`node --test`, Playwright) |
+| Test | 139 (`node --test`, Playwright) |
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto. Con un server che richiede un token di lettura, lo chiede alla persona e lo tiene solo nella memoria della pagina. Ha un pannello degli account (accesso con secondo fattore facoltativo e, secondo il ruolo, gestione degli account, lettura del registro di audit, salvataggio o ripristino di un backup cifrato) e un pannello degli aggiornamenti per l'amministratore, che richiede gli aggiornamenti attivati nel server, dove sono disattivati per impostazione predefinita. I temi colore si scelgono nell'intestazione. I pannelli di account e aggiornamenti non sono stati provati in un browser con il server, e dei temi è stato visto solo quello del marchio. Un editor RDS controlla le impostazioni di un'emittente e le salva in un file; un operatore, tecnico o amministratore connesso può anche inviarle a un nodo RDS tramite il server. L'invio non è stato provato con un nodo reale. Mostra gli allarmi attivi e la loro cronologia, con titolo e azione di ciascuno nelle otto lingue, e consente ai ruoli autorizzati di riconoscerli. Questo pannello non è stato visto in un browser. Un'area Storico traccia le letture che il server conserva di ogni nodo, da 15 minuti a 7 giorni, con i valori simulati contrassegnati e il download CSV; provata solo con letture inventate e simulate.
+La console nel browser per gestire uno o più nodi tramite il server. I nodi restano autonomi. Oggi mostra lo stato del server e l'elenco dei nodi. Ha anche una vista della catena audio, letta dal server a un intervallo stabilito in un file di impostazioni (cinque secondi per impostazione predefinita, mai meno di uno), con i valori simulati dal server indicati come simulati; i suoi errori API riportano lo stato HTTP e il codice del server. È stata aperta solo in un browser senza finestra, per le immagini qui sotto. Con un server che richiede un token di lettura, lo chiede alla persona e lo tiene solo nella memoria della pagina. Ha un pannello degli account (accesso con secondo fattore facoltativo e, secondo il ruolo, gestione degli account, lettura del registro di audit, salvataggio o ripristino di un backup cifrato) e un pannello degli aggiornamenti per l'amministratore, che richiede gli aggiornamenti attivati nel server, dove sono disattivati per impostazione predefinita. I temi colore si scelgono nell'intestazione. I pannelli di account e aggiornamenti non sono stati provati in un browser con il server, e dei temi è stato visto solo quello del marchio. Un editor RDS controlla le impostazioni di un'emittente e le salva in un file; un operatore, tecnico o amministratore connesso può anche inviarle a un nodo RDS tramite il server. L'invio non è stato provato con un nodo reale. L'editor accetta anche il nome del tipo di programma, i codici paese e lingua, il nome lungo, RadioText Plus e una sequenza di gruppi, e disegna un'anteprima di quanto scritto. Mostra gli allarmi attivi e la loro cronologia, con titolo e azione di ciascuno nelle otto lingue, e consente ai ruoli autorizzati di riconoscerli. Questo pannello non è stato visto in un browser. Un'area Storico traccia le letture che il server conserva di ogni nodo, da 15 minuti a 7 giorni, con i valori simulati contrassegnati e il download CSV; provata solo con letture inventate e simulate.
 
 ## Schermate
 
@@ -80,6 +80,18 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 </p>
 
 <p align="center"><em>Gli ordini ai nodi, in un gruppo a parte in fondo al menu. L'avvio di un trasmettitore non è offerto.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-rds.png" alt="L'editor RDS con impostazioni inventate e l'anteprima di ciò che dicono. È un disegno di quanto scritto, non la lettura di un ricevitore; non viene inviato nulla." width="70%">
+</p>
+
+<p align="center"><em>L'editor RDS con impostazioni inventate e l'anteprima di ciò che dicono. È un disegno di quanto scritto, non la lettura di un ricevitore; non viene inviato nulla.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-history.png" alt="Lo storico delle letture di un nodo, dalla catena audio simulata del server: tutti i valori sono simulati." width="70%">
+</p>
+
+<p align="center"><em>Lo storico delle letture di un nodo, dalla catena audio simulata del server: tutti i valori sono simulati.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti." width="70%">

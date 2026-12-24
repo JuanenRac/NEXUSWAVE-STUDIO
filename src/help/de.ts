@@ -61,6 +61,7 @@ const help: HelpText = {
     rds: [
       "Der Editor arbeitet in diesem Browser und braucht zum Bearbeiten keine Anmeldung. „{rds.open}“ liest eine .rds-Datei, „{rds.save}“ lädt die Einstellungen als station-PI.rds herunter.",
       "Er enthält den PI-Code (vier Hexadezimalziffern), den Programmnamen (bis 8 Zeichen, fest oder laufend), RadioText (bis 64), Programmtyp, Verkehrs- und weitere Kennzeichen, alternative Frequenzen, Uhrzeit und bis zu 8 weitere Netze (EON).",
+      "Name der Programmart, erweiterter Länder- und Sprachcode, langer Programmname, RadioText Plus (Titel und Interpret) und eine Gruppenfolge sind freiwillig. Die Vorschau zeichnet die Eingaben; sie ist keine Anzeige eines Empfängers.",
       "Probleme stehen unter den Feldern; Speichern und Senden bleiben gesperrt, bis sie behoben sind. Sind die Einstellungen richtig, listet der Editor die Namen, die ein Empfänger erhält.",
       "Zum Senden an einen Knoten als Bediener, Techniker oder Administrator anmelden, den RDS-Knoten wählen (die Liste enthält alle Knoten, nicht nur RDS-Knoten), die Bestätigung ankreuzen und „{rds.sendRds}“ drücken. Die Antwort des Knotens erscheint unter „{ops.orders}“. Das Senden an einen echten Knoten wurde nicht erprobt.",
       "Programmtyp 31 ist der Notfallalarm: Empfänger reagieren darauf.",

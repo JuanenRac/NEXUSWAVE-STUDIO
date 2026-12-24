@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 136 (`node --test`, Playwright) |
+| Tests | 139 (`node --test`, Playwright) |
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. Die Knoten bleiben eigenständig. Heute zeigt sie den Serverzustand und die Knotenliste. Außerdem gibt es eine Ansicht der Audiokette, die in einem in einer Einstellungsdatei festgelegten Intervall vom Server gelesen wird (standardmäßig fünf Sekunden, nie unter einer Sekunde); vom Server simulierte Werte sind als simuliert gekennzeichnet, und die API-Fehler tragen den HTTP-Status und den Servercode. Geöffnet wurde sie bisher nur in einem Browser ohne Fenster, für die Bilder unten. Verlangt der Server ein Lese-Token, fragt Studio danach und hält es nur im Speicher der Seite. Es gibt ein Kontenfeld (Anmeldung mit optionalem zweitem Faktor und je nach Rolle Konten verwalten, das Protokoll lesen und eine verschlüsselte Sicherung speichern oder zurückspielen) und ein Aktualisierungsfeld für den Administrator; dafür müssen die Aktualisierungen im Server eingeschaltet sein, wo sie standardmäßig aus sind. Farbthemen werden in der Kopfzeile gewählt. Konten- und Aktualisierungsfeld wurden nicht im Browser gegen den Server erprobt, und von den Themen wurde nur das Markenthema gesehen. Ein RDS-Editor prüft die Einstellungen eines Senders und speichert sie in einer Datei; ein angemeldeter Bediener, Techniker oder Administrator kann sie auch über den Server an einen RDS-Knoten senden. Das Senden wurde nicht mit einem echten Knoten erprobt. Es zeigt die aktiven Alarme und ihren Verlauf, mit Titel und Handlungshinweis in den acht Sprachen, und lässt berechtigte Rollen sie quittieren. Diese Ansicht wurde noch in keinem Browser gesehen. Ein Verlaufsbereich zeichnet die Messwerte, die der Server je Knoten speichert, über 15 Minuten bis 7 Tage, mit Kennzeichnung simulierter Werte und CSV-Download; nur mit erfundenen und simulierten Werten erprobt.
+Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. Die Knoten bleiben eigenständig. Heute zeigt sie den Serverzustand und die Knotenliste. Außerdem gibt es eine Ansicht der Audiokette, die in einem in einer Einstellungsdatei festgelegten Intervall vom Server gelesen wird (standardmäßig fünf Sekunden, nie unter einer Sekunde); vom Server simulierte Werte sind als simuliert gekennzeichnet, und die API-Fehler tragen den HTTP-Status und den Servercode. Geöffnet wurde sie bisher nur in einem Browser ohne Fenster, für die Bilder unten. Verlangt der Server ein Lese-Token, fragt Studio danach und hält es nur im Speicher der Seite. Es gibt ein Kontenfeld (Anmeldung mit optionalem zweitem Faktor und je nach Rolle Konten verwalten, das Protokoll lesen und eine verschlüsselte Sicherung speichern oder zurückspielen) und ein Aktualisierungsfeld für den Administrator; dafür müssen die Aktualisierungen im Server eingeschaltet sein, wo sie standardmäßig aus sind. Farbthemen werden in der Kopfzeile gewählt. Konten- und Aktualisierungsfeld wurden nicht im Browser gegen den Server erprobt, und von den Themen wurde nur das Markenthema gesehen. Ein RDS-Editor prüft die Einstellungen eines Senders und speichert sie in einer Datei; ein angemeldeter Bediener, Techniker oder Administrator kann sie auch über den Server an einen RDS-Knoten senden. Das Senden wurde nicht mit einem echten Knoten erprobt. Der Editor kennt auch den Namen der Programmart, Länder- und Sprachcode, den langen Programmnamen, RadioText Plus und eine Gruppenfolge und zeichnet eine Vorschau der Eingaben. Es zeigt die aktiven Alarme und ihren Verlauf, mit Titel und Handlungshinweis in den acht Sprachen, und lässt berechtigte Rollen sie quittieren. Diese Ansicht wurde noch in keinem Browser gesehen. Ein Verlaufsbereich zeichnet die Messwerte, die der Server je Knoten speichert, über 15 Minuten bis 7 Tage, mit Kennzeichnung simulierter Werte und CSV-Download; nur mit erfundenen und simulierten Werten erprobt.
 
 ## Bildschirmfotos
 
@@ -80,6 +80,18 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 </p>
 
 <p align="center"><em>Befehle an Knoten, in einer eigenen Gruppe am Ende des Menüs. Ein Sender lässt sich nicht einschalten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-rds.png" alt="Der RDS-Editor mit erfundenen Einstellungen und der Vorschau ihres Inhalts. Es ist eine Zeichnung der Eingaben, keine Anzeige eines Empfängers; nichts wird gesendet." width="70%">
+</p>
+
+<p align="center"><em>Der RDS-Editor mit erfundenen Einstellungen und der Vorschau ihres Inhalts. Es ist eine Zeichnung der Eingaben, keine Anzeige eines Empfängers; nichts wird gesendet.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-history.png" alt="Der Verlauf der Messwerte eines Knotens aus der simulierten Audiokette des Servers: alle Werte sind simuliert." width="70%">
+</p>
+
+<p align="center"><em>Der Verlauf der Messwerte eines Knotens aus der simulierten Audiokette des Servers: alle Werte sind simuliert.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt." width="70%">

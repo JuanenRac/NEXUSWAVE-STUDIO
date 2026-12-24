@@ -8,6 +8,7 @@ The pictures in `docs/screenshots/` are taken from the running software: the bui
 | `studio-light.png` | The same, light look |
 | `studio-phone.png` | The same at the width of a phone |
 | `area-chain.png`, `area-automation.png`, `area-orders.png` | The areas of the audio chain, the automation and the node orders |
+| `area-rds.png`, `area-history.png` | The RDS editor with made-up settings and its preview; the history of the readings of the simulated chain |
 | `accounts.png` | Accounts, backup and audit log of an administrator; the times of the log covered |
 | `two-factor-setup.png` | Turning on the second factor; the QR code and the secret covered |
 | `two-factor-recovery-codes.png` | The recovery codes, covered |

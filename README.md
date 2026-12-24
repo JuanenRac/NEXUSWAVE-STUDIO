@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 136 (`node --test`, Playwright) |
+| Tests | 139 (`node --test`, Playwright) |
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below. With a server that asks for a read token, it asks the person for it and keeps it only in the memory of the page. It has an accounts panel (sign in with an optional second factor and, by role, manage accounts, read the audit log and save or restore an encrypted backup) and an updates panel for the administrator, which needs updates switched on in the server, where they are off by default. Colour themes are chosen in the header. The accounts and updates panels have not been tried in a browser against the server, and of the themes only the brand one has been seen. An RDS editor checks the settings of a station and saves them to a file; a signed in operator, technician or administrator can also send them to an RDS node through the server. Sending has not been tried with a real node. It shows the active alarms and their history, with the title and action of each in the eight languages, and lets the roles that may do it acknowledge them. This panel has not been seen in a browser. A History area charts the readings the server keeps of each node, over 15 minutes to 7 days, with simulated values marked and a CSV download; tried with made-up and simulated readings only.
+The browser console to manage one or several nodes through the server. Nodes keep their autonomy. Today it shows the server state and the list of nodes. It also has an audio chain view, read from the server at an interval set in a settings file (five seconds by default, never below one second), with the values the server simulates labelled as simulated; its API errors carry the HTTP status and the server code. It has been opened only in a headless browser, to take the pictures below. With a server that asks for a read token, it asks the person for it and keeps it only in the memory of the page. It has an accounts panel (sign in with an optional second factor and, by role, manage accounts, read the audit log and save or restore an encrypted backup) and an updates panel for the administrator, which needs updates switched on in the server, where they are off by default. Colour themes are chosen in the header. The accounts and updates panels have not been tried in a browser against the server, and of the themes only the brand one has been seen. An RDS editor checks the settings of a station and saves them to a file; a signed in operator, technician or administrator can also send them to an RDS node through the server. Sending has not been tried with a real node. The editor also takes the programme type name, the country and language codes, the long programme name, RadioText Plus and a sequence of groups, and draws a preview of what was typed. It shows the active alarms and their history, with the title and action of each in the eight languages, and lets the roles that may do it acknowledge them. This panel has not been seen in a browser. A History area charts the readings the server keeps of each node, over 15 minutes to 7 days, with simulated values marked and a CSV download; tried with made-up and simulated readings only.
 
 ## Screenshots
 
@@ -80,6 +80,18 @@ The browser console to manage one or several nodes through the server. Nodes kee
 </p>
 
 <p align="center"><em>Orders to nodes, in a group of their own at the end of the menu. Starting a transmitter is not offered.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-rds.png" alt="The RDS editor with made-up settings and the preview of what they say. It is a drawing of what was typed, not a reading of a receiver; nothing is sent." width="70%">
+</p>
+
+<p align="center"><em>The RDS editor with made-up settings and the preview of what they say. It is a drawing of what was typed, not a reading of a receiver; nothing is sent.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-history.png" alt="The history of the readings of a node, from the simulated audio chain of the server: every value is simulated." width="70%">
+</p>
+
+<p align="center"><em>The history of the readings of a node, from the simulated audio chain of the server: every value is simulated.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Accounts, backup and audit log, signed in as an administrator made for the capture. The times of the log are covered." width="70%">

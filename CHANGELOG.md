@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- RDS editor: programme type name, extended country and language codes, long programme name, RadioText Plus (title and artist) and a sequence of group types, with the same rules as the RDS node and in the eight languages. They are written to the file and sent only when used, so a node with an older engine still accepts settings without them.
+- RDS editor: a preview of what the typed settings say, with the title and artist marked in the RadioText, the groups that carry them and a warning for what a sequence leaves out. It is a drawing of the settings, not a reading of a receiver; no real node or receiver has been tried.
+- RDS editor laid out in cards, and a silver finish on the bars and cards of the console.
+- History area: says how long the server keeps the readings and how often it keeps a point.
+
 ## [0.0.5] - History area with charts and CSV download
 
 - Level meters in the status and audio chain areas: peak and RMS of the input left and right in dBFS, and deviation, pilot and RDS of the composite, with green, amber and red zones, peak hold, silence and clipping marks. Only what the node reports is drawn: without readings the meter says there is no data, readings that stop coming are not shown as current, and computed values are marked as simulated. The chain is read twice a second while the meters are on screen (`meterRefreshMs` in `studio.config.json`). It needs a NEXUSWAVE-SERVER that knows the meters.
