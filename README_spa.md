@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Pruebas | 99 (`node --test`) |
+| Pruebas | 119 (`node --test`, Playwright) |
 
 ## Resumen
 

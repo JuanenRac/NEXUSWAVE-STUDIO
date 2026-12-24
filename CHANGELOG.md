@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- CodeQL workflow: newer pinned version of the CodeQL action.
+- README (eight languages): the number of automated tests is the one the CI runs.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
 - README in eight languages (generated from NEXUSWAVE-DOCS): the RDS settings that travel from the server to the RDS node.
 
