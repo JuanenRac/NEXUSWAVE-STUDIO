@@ -57,6 +57,18 @@ export async function fetchNodes(fetcher: typeof fetch = fetch, token: string | 
   return parseNodes(await response.json());
 }
 
+export interface ChannelLevel {
+  peak_dbfs: number;
+  rms_dbfs: number;
+}
+
+/** Readings for level meters. A part the node does not have is left out. */
+export interface ChainMeters {
+  window_ms: number;
+  input?: { left: ChannelLevel; right: ChannelLevel; silence: boolean; clipped_samples: number };
+  mpx?: { deviation_khz?: number; pilot_percent?: number; rds_percent?: number; clipped_samples?: number };
+}
+
 export interface ChainNode {
   node_id: string;
   level_dbfs: number;
@@ -65,6 +77,9 @@ export interface ChainNode {
   peak_limiter: { enabled: boolean; active: boolean };
   rds: { pi: string; ps: string };
   updated_ms: number;
+  /** True when the values were computed by a program and not measured. Absent: not stated. */
+  simulated?: boolean;
+  meters?: ChainMeters;
 }
 
 export interface ChainStatus {
@@ -74,6 +89,17 @@ export interface ChainStatus {
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const isCount = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= 0;
+
+const isDbfs = (value: unknown): boolean => typeof value === "number" && value >= -120 && value <= 0;
+const isChannel = (value: unknown): boolean => isObject(value) && isDbfs(value.peak_dbfs) && isDbfs(value.rms_dbfs);
+
+function validMeters(value: unknown): value is ChainMeters {
+  if (!isObject(value) || !isCount(value.window_ms) || value.window_ms < 1) return false;
+  const { input, mpx } = value;
+  if (input !== undefined && !(isObject(input) && isChannel(input.left) && isChannel(input.right) &&
+    typeof input.silence === "boolean" && isCount(input.clipped_samples))) return false;
+  return mpx === undefined || (isObject(mpx) && Object.values(mpx).every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0));
+}
 
 function parseChainNode(item: unknown): ChainNode | null {
   if (!isObject(item) || !isObject(item.rtp) || !isObject(item.peak_limiter) || !isObject(item.rds)) return null;
@@ -86,7 +112,11 @@ function parseChainNode(item: unknown): ChainNode | null {
     typeof limiter.enabled === "boolean" && typeof limiter.active === "boolean" &&
     typeof rds.pi === "string" && /^[0-9A-F]{4}$/.test(rds.pi) && typeof rds.ps === "string" && rds.ps.length <= 8 &&
     isCount(item.updated_ms);
-  return valid ? (item as unknown as ChainNode) : null;
+  if (!valid) return null;
+  const node = { ...(item as unknown as ChainNode) };
+  // Readings that do not follow the contract are not drawn; the node is still shown.
+  if (node.meters !== undefined && !validMeters(node.meters)) delete node.meters;
+  return node;
 }
 
 /** Keeps only the nodes that follow the contract of GET /api/v1/chain, whatever the server sends. */
@@ -96,8 +126,9 @@ export function parseChain(body: unknown): ChainStatus {
   return { simulated: isObject(body) && body.simulated === true, nodes };
 }
 
-export async function fetchChain(fetcher: typeof fetch = fetch, token: string | null = null): Promise<ChainStatus> {
-  const response = await fetcher("/api/v1/chain", readRequest(token));
+export async function fetchChain(fetcher: typeof fetch = fetch, token: string | null = null, meters = false): Promise<ChainStatus> {
+  // A server older than the meters ignores the query and answers without them.
+  const response = await fetcher(meters ? "/api/v1/chain?detail=meters" : "/api/v1/chain", readRequest(token));
   await ensureOk(response);
   return parseChain(await response.json());
 }

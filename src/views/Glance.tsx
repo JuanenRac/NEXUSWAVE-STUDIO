@@ -11,6 +11,7 @@ import type { LoadState } from "../loadState";
 import { Panel } from "../ui/components/Panel";
 import { nameOf } from "./automationFormat";
 import { AUTOMATION_TEXTS } from "./automationText";
+import { NodeMeters } from "./Meters";
 import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } from "./chainFormat";
 import { NAV_TEXTS } from "./navText";
 import { LEG_TEXT } from "./operationFormat";
@@ -24,6 +25,7 @@ interface Props {
   alarms: AlarmsData;
   alarmsState: LoadState;
   chain: ChainStatus;
+  chainState: LoadState;
   redundancy: RedundancyData;
   automation: AutomationData;
   language: Language;
@@ -41,7 +43,7 @@ function Tile({ label, value, note, level, simulated }: { label: string; value: 
   );
 }
 
-export function Glance({ nodes, nodesState, alarms, alarmsState, chain, redundancy, automation, language, texts }: Props) {
+export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainState, redundancy, automation, language, texts }: Props) {
   const t = NAV_TEXTS[language];
   const ops = OPERATION_TEXTS[language];
   const auto = AUTOMATION_TEXTS[language];
@@ -80,6 +82,7 @@ export function Glance({ nodes, nodesState, alarms, alarmsState, chain, redundan
             return (
               <article key={node.node_id} className="nx-reading">
                 <h3>{node.node_id}</h3>
+                <NodeMeters node={node} simulated={node.simulated ?? chain.simulated} connected={chainState === "ready"} language={language} />
                 <div className="nx-tiles">
                   <Tile label={texts.level} value={formatLevel(node)} simulated={chainMark} />
                   <Tile label={texts.clockDrift} value={formatDrift(node)} simulated={chainMark} />

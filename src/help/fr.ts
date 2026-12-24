@@ -37,6 +37,7 @@ const help: HelpText = {
       "Pour chaque nœud de la chaîne audio : niveau en dBFS, dérive d'horloge en ppm, paquets RTP reçus, perdus et réordonnés, limiteur de crêtes et PI et PS du RDS.",
       "Le limiteur de crêtes est sur « {t.limiterActive} » quand il réduit les crêtes, sur « {t.limiterIdle} » quand il est en service sans être nécessaire, ou sur « {t.limiterOff} ».",
       "Cette section ne fait qu'afficher. Rien ne s'y règle.",
+      "Les vumètres montrent la crête et la valeur efficace de l'entrée, ainsi que l'excursion, le pilote et le RDS du signal composite, quand le nœud les envoie : zones verte, orange et rouge et crête maintenue. Un nœud sans lecture le dit, et les valeurs calculées sont marquées comme simulées.",
     ],
     redundancy: [
       "Montre la branche choisie, principale ou de secours, si le choix est automatique ou manuel, la dernière bascule et l'état de chaque branche avec ses raisons.",

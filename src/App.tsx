@@ -1,13 +1,13 @@
 // NEXUSWAVE-STUDIO - main screen.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Session } from "./api/accounts";
 import { fetchAlarms, NO_ALARMS } from "./api/alarms";
 import { fetchAutomation, NO_AUTOMATION } from "./api/automation";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { fetchRedundancy, NO_REDUNDANCY } from "./api/redundancy";
-import { refreshInterval } from "./config";
+import { meterInterval, refreshInterval } from "./config";
 import { PanelHelp } from "./help/PanelHelp";
 import { failureState, STATE_TEXT, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
@@ -52,6 +52,7 @@ export function App() {
   const texts = LANGUAGES[language];
   // The server asks who is reading and nothing has been given yet: signing in comes first.
   const gate = refused && session === null && token === null;
+  const metersShown = useRef(true);
   // A read token was typed and the server did not take it.
   const [tried, setTried] = useState(false);
   const useReadToken = (value: string | null) => {
@@ -81,6 +82,27 @@ export function App() {
       }
       return state;
     };
+    // The chain carries the level meters: it is read often while they are on screen and at the pace of the rest otherwise.
+    let chainBusy = false;
+    let chainRead = 0;
+    const loadChain = () => {
+      const pace = metersShown.current && !document.hidden ? meterInterval() : refreshInterval();
+      if (chainBusy || Date.now() - chainRead < pace) return;
+      chainBusy = true;
+      chainRead = Date.now();
+      void fetchChain(fetch, readWith, true)
+        .then(
+          (status) => {
+            if (!active) return;
+            setChain(status);
+            setChainState("ready");
+          },
+          (failure) => active && setChainState(failed(failure)),
+        )
+        .finally(() => {
+          chainBusy = false;
+        });
+    };
     const load = () => {
       void fetchNodes(fetch, readWith).then(
         (list) => {
@@ -89,14 +111,6 @@ export function App() {
           setNodesState("ready");
         },
         (failure) => active && setNodesState(failed(failure)),
-      );
-      void fetchChain(fetch, readWith).then(
-        (status) => {
-          if (!active) return;
-          setChain(status);
-          setChainState("ready");
-        },
-        (failure) => active && setChainState(failed(failure)),
       );
       void fetchAlarms(fetch, readWith).then(
         (list) => {
@@ -124,10 +138,13 @@ export function App() {
       );
     };
     void load();
+    void loadChain();
     const timer = setInterval(() => void load(), refreshInterval());
+    const chainTimer = setInterval(loadChain, meterInterval());
     return () => {
       active = false;
       clearInterval(timer);
+      clearInterval(chainTimer);
     };
   }, [readWith]);
 
@@ -138,6 +155,8 @@ export function App() {
   const [chosenArea, setArea] = useState<Area>("status");
   const area = areas.includes(chosenArea) ? chosenArea : areas[0];
   const nav = NAV_TEXTS[language];
+  // Read by the timer of the chain without starting it again when the area changes.
+  metersShown.current = !gate && (area === "status" || area === "chain");
 
   return (
     <div className="nx-shell">
@@ -171,7 +190,7 @@ export function App() {
         {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
         {/* Every section stays mounted and only the chosen one is shown: what was typed or opened is not lost. */}
         <div key="status" className="nx-area" hidden={area !== "status"}>
-          {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
+          {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} chainState={chainState} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
           {gate ? null : <Overview nodes={nodes} state={nodesState} language={language} texts={texts} />}
         </div>
         <div key="history" className="nx-area" hidden={area !== "history"}>

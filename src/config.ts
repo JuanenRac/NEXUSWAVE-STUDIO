@@ -9,3 +9,9 @@ export function refreshInterval(file: { refreshMs?: unknown; minRefreshMs?: unkn
   const wanted = file.refreshMs;
   return typeof wanted === "number" && Number.isFinite(wanted) ? Math.max(minimum, Math.round(wanted)) : minimum;
 }
+
+/** How often the chain is read while its level meters are on screen; 250 ms at least, 500 when the file says nothing usable. */
+export function meterInterval(file: { meterRefreshMs?: unknown } = settings): number {
+  const wanted = file.meterRefreshMs;
+  return typeof wanted === "number" && Number.isFinite(wanted) ? Math.max(250, Math.round(wanted)) : 500;
+}

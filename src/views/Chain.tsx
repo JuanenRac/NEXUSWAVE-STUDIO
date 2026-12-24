@@ -7,6 +7,7 @@ import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
+import { NodeMeters } from "./Meters";
 import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } from "./chainFormat";
 
 export function Chain({ chain, state, language, texts }: { chain: ChainStatus; state: LoadState; language: Language; texts: Texts }) {
@@ -20,6 +21,7 @@ export function Chain({ chain, state, language, texts }: { chain: ChainStatus; s
         return (
           <article key={node.node_id} className="nx-chain-node">
             <h3>{node.node_id}</h3>
+            <NodeMeters node={node} simulated={node.simulated ?? chain.simulated} connected={state === "ready"} language={language} />
             <dl>
               <dt>{texts.level}</dt>
               <dd>{formatLevel(node)}</dd>

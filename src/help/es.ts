@@ -37,6 +37,7 @@ const help: HelpText = {
       "Por cada nodo de la cadena de audio: nivel en dBFS, deriva del reloj en ppm, paquetes RTP recibidos, perdidos y desordenados, limitador de picos y PI y PS de RDS.",
       "El limitador de picos está en «{t.limiterActive}» cuando está reduciendo picos, en «{t.limiterIdle}» cuando está encendido pero no hace falta, o en «{t.limiterOff}».",
       "Este apartado solo muestra. Aquí no se ajusta nada.",
+      "Los vúmetros muestran el pico y el RMS de la entrada, y la desviación, el piloto y el RDS de la señal compuesta, cuando el nodo los envía: zonas verde, ámbar y roja y el pico retenido. Un nodo sin lecturas lo dice, y los valores calculados van marcados como simulados.",
     ],
     redundancy: [
       "Muestra qué rama está elegida, principal o de reserva, si la elección es automática o a mano, el último cambio y el estado de cada rama con sus motivos.",
