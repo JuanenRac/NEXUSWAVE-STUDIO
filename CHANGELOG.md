@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.5] - History area with charts and CSV download
+
 - Level meters in the status and audio chain areas: peak and RMS of the input left and right in dBFS, and deviation, pilot and RDS of the composite, with green, amber and red zones, peak hold, silence and clipping marks. Only what the node reports is drawn: without readings the meter says there is no data, readings that stop coming are not shown as current, and computed values are marked as simulated. The chain is read twice a second while the meters are on screen (`meterRefreshMs` in `studio.config.json`). It needs a NEXUSWAVE-SERVER that knows the meters.
 - History area: charts of the readings the server keeps of each node (telemetry and audio chain), with the lowest, mean and highest value over 15 minutes to 7 days, simulated values marked, a CSV download and its help, in the eight languages. It needs a NEXUSWAVE-SERVER that keeps the history. Tried with made-up and simulated readings only.
 
