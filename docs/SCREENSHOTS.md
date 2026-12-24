@@ -1,6 +1,6 @@
 # Screenshots
 
-The pictures in `docs/screenshots/` are taken from the running software: the built console in a headless browser, served with a proxy to NEXUSWAVE-SERVER with `NEXUSWAVE_SIMULATE_CHAIN=1`, with a temporary data folder and `NEXUSWAVE_UPDATE_SIMULATE=1`. The two nodes of the list come from the heartbeats that NEXUSWAVE-TEST prints. All the values are simulated.
+The pictures in `docs/screenshots/` are taken from the running software: the built console in a headless browser, served with a proxy to NEXUSWAVE-SERVER with `NEXUSWAVE_SIMULATE_CHAIN=1` and `NEXUSWAVE_SIMULATE_AUTOMATION=1`, with a temporary data folder and `NEXUSWAVE_UPDATE_SIMULATE=1`. The two nodes of the list come from the heartbeats that NEXUSWAVE-TEST prints. All the values are simulated.
 
 | File | What it shows |
 |---|---|

@@ -31,7 +31,7 @@ const data = mkdtempSync(resolve(tmpdir(), "nexuswave-shots-"));
 const server = spawn(process.execPath, ["--import", "tsx", "src/server.ts"], {
   cwd: serverDir,
   stdio: "inherit",
-  env: { ...process.env, NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(serverPort), NEXUSWAVE_INGEST_TOKEN: token, NEXUSWAVE_SIMULATE_CHAIN: "1", NEXUSWAVE_MQTT_URL: "", NEXUSWAVE_DATA_DIR: data, NEXUSWAVE_ADMIN_TOKEN: adminToken, NEXUSWAVE_UPDATE_SIMULATE: "1" },
+  env: { ...process.env, NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(serverPort), NEXUSWAVE_INGEST_TOKEN: token, NEXUSWAVE_SIMULATE_CHAIN: "1", NEXUSWAVE_SIMULATE_AUTOMATION: "1", NEXUSWAVE_MQTT_URL: "", NEXUSWAVE_DATA_DIR: data, NEXUSWAVE_ADMIN_TOKEN: adminToken, NEXUSWAVE_UPDATE_SIMULATE: "1" },
 });
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));

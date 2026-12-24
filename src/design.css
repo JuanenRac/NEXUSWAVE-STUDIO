@@ -9,7 +9,7 @@ body { font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 /* ---- side menu ---- */
 .nx-sidebar { grid-column: 1; grid-row: 1 / -1; background: var(--nx-panel); border-right: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); }
 .nx-brand { padding: 0.9rem 1rem 0.8rem; border-bottom: 2px solid var(--nx-accent); }
-.nx-brand h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.08em; color: var(--nx-text); }
+.nx-brand h1 { margin: 0; font-size: 1.02rem; letter-spacing: 0.05em; white-space: nowrap; color: var(--nx-text); }
 .nx-brand h1 span { color: var(--nx-accent); }
 .nx-sidebar nav { position: sticky; top: 0; display: flex; flex-direction: column; gap: 0.9rem; max-height: 100vh; overflow-y: auto; padding: 0.8rem 0.6rem 1.2rem; box-sizing: border-box; }
 .nx-nav-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
