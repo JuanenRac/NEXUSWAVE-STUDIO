@@ -34,7 +34,7 @@ const overflow = (page: Page) => page.evaluate((width) => {
   return `${document.documentElement.scrollWidth - width}px: ${out.slice(0, 3).map((element) => element.outerHTML.slice(0, 120)).join(" | ")}`;
 }, page.viewportSize()!.width);
 
-const AREAS = ["status", "history", "alarms", "chain", "automation", "rds", "accounts", "updates", "system", "help", "orders"] as const;
+const AREAS = ["status", "history", "alarms", "chain", "automation", "transmitter", "rds", "accounts", "updates", "system", "help", "orders"] as const;
 
 async function signInAndOpenAll(page: Page) {
   await page.goto(stack.url);

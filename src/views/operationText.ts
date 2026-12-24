@@ -60,6 +60,7 @@ const english = {
   denied: "Your account may not do this.",
   notDone: "It could not be done.",
   rdsApply: "RDS settings",
+  powerSet: "Power setpoint",
   neverStarts: "Starting a transmitter is not offered here.",
 };
 
@@ -122,6 +123,7 @@ const spanish: OperationTexts = {
   denied: "Su cuenta no puede hacer esto.",
   notDone: "No se ha podido hacer.",
   rdsApply: "Ajustes RDS",
+  powerSet: "Orden de potencia",
   neverStarts: "Aquí no se ofrece arrancar un transmisor.",
 };
 
@@ -182,6 +184,7 @@ const german: OperationTexts = {
   denied: "Ihr Konto darf das nicht.",
   notDone: "Es ging nicht.",
   rdsApply: "RDS-Einstellungen",
+  powerSet: "Leistungsvorgabe",
   neverStarts: "Das Starten eines Senders wird hier nicht angeboten.",
 };
 
@@ -242,6 +245,7 @@ const french: OperationTexts = {
   denied: "Votre compte ne peut pas faire cela.",
   notDone: "Cela n'a pas pu être fait.",
   rdsApply: "Réglages RDS",
+  powerSet: "Consigne de puissance",
   neverStarts: "Le démarrage d'un émetteur n'est pas proposé ici.",
 };
 
@@ -302,6 +306,7 @@ const italian: OperationTexts = {
   denied: "Il tuo account non può farlo.",
   notDone: "Non è stato possibile.",
   rdsApply: "Impostazioni RDS",
+  powerSet: "Ordine di potenza",
   neverStarts: "L'avvio di un trasmettitore non è offerto qui.",
 };
 
@@ -362,6 +367,7 @@ const japanese: OperationTexts = {
   denied: "このアカウントではできません。",
   notDone: "実行できませんでした。",
   rdsApply: "RDS設定",
+  powerSet: "出力指定",
   neverStarts: "送信機の起動はここでは提供しません。",
 };
 
@@ -422,6 +428,7 @@ const chinese: OperationTexts = {
   denied: "你的账户无权这样做。",
   notDone: "未能完成。",
   rdsApply: "RDS 设置",
+  powerSet: "功率指令",
   neverStarts: "此处不提供启动发射机。",
 };
 
@@ -482,6 +489,7 @@ const portuguese: OperationTexts = {
   denied: "A sua conta não pode fazer isto.",
   notDone: "Não foi possível.",
   rdsApply: "Definições RDS",
+  powerSet: "Ordem de potência",
   neverStarts: "Arrancar um transmissor não é oferecido aqui.",
 };
 

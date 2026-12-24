@@ -32,7 +32,7 @@ test("a power timetable is off until turned on, keeps under the maximum and asks
   await form.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByText("Signed in as boss")).toBeVisible();
 
-  await openArea(page, "emission");
+  await openArea(page, "transmitter");
   const power = page.getByRole("region", { name: "Power timetable", exact: true });
   await power.getByLabel("Transmitter node").selectOption("tx-e2e");
   const on = power.getByRole("checkbox", { name: "Timetable on" });
@@ -52,4 +52,47 @@ test("a power timetable is off until turned on, keeps under the maximum and asks
   await power.getByRole("radio", { name: "Complete" }).check();
   await expect(power.getByLabel("Ramp (seconds per change)")).toBeVisible();
   await page.screenshot({ path: "test-results/power.png", fullPage: true });
+});
+
+test("what the node reports is shown as simulated, holds the power and answers an order by hand; its silences are logged", async ({ page, request }) => {
+  const post = async (msg_type: string, payload: Record<string, unknown>) => {
+    const message = { schema_version: "0.0.1", msg_type, msg_id: `e2e-${msg_type}-${Date.now()}`, timestamp_ms: Date.now(), source: "tx-e2e", payload };
+    expect((await request.post(`${stack.url}/api/v1/messages`, { headers: { authorization: `Bearer ${INGEST}` }, data: message })).status()).toBe(202);
+  };
+  const metrics = { forward_power_w: 0, power_setpoint_w: 30, power_max_w: 300, frequency_mhz: 98, swr: 1.2, interlock_open: 1, muted: 0, fault_active: 0 };
+  await post("transmitter.status", { node_id: "tx-e2e", metrics, simulated: true });
+  await post("node.alarm.event", { node_id: "tx-e2e", code: "sim_silence", severity: "warning", message: "Simulated: silence", active: true });
+
+  await page.goto(stack.url);
+  await openArea(page, "accounts");
+  const form = page.locator("form", { has: page.locator('input[name="name"]') });
+  await form.getByLabel("Name").fill("boss");
+  await form.getByLabel("Password").fill(PASSWORD);
+  await form.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText("Signed in as boss")).toBeVisible();
+
+  await openArea(page, "transmitter");
+  const node = page.getByRole("region", { name: "Transmitter node", exact: true });
+  await node.getByLabel("Transmitter node").selectOption("tx-e2e");
+  const readings = node.getByTestId("transmitter-readings");
+  await expect(readings).toContainText("300 W", slow);
+  await expect(readings).toContainText("98 MHz", slow);
+  await expect(node.getByText("SIMULATED: these values", { exact: false })).toBeVisible();
+  await expect(node.getByText("the interlock is open", { exact: false })).toBeVisible();
+  // This server has no MQTT broker: nothing is sent and the screen says so.
+  await node.getByLabel("Power (W)").fill("0");
+  await node.getByLabel("I confirm this order").check();
+  await node.getByRole("button", { name: "Send power" }).click();
+  await expect(node.getByText("not connected to an MQTT broker", { exact: false })).toBeVisible(slow);
+  await page.screenshot({ path: "test-results/transmitter.png", fullPage: true });
+
+  await openArea(page, "emission");
+  const silences = page.getByRole("region", { name: "Silence log", exact: true }).first();
+  await expect(silences).toContainText("tx-e2e", slow);
+  const record = silences.getByRole("checkbox", { name: "Record the silences the nodes report" });
+  await expect(record).toBeChecked();
+  // The box changes when the server has taken it.
+  await record.click();
+  await expect(silences.getByText("Recording is off", { exact: false })).toBeVisible(slow);
+  await page.screenshot({ path: "test-results/silences.png", fullPage: true });
 });

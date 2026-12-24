@@ -223,3 +223,14 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-power { border-top: 0; margin-top: 0; padding-top: 0; }
 .nx-power-form { border: 0; margin: 0; padding: 0; min-width: 0; }
 .nx-power-slot { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* The transmitter node: what is simulated or held stands out, and the serial commands are easy to read. */
+.nx-sim-banner { padding: 0.55rem 0.8rem; border: 1px dashed var(--nx-warn); border-radius: 10px; color: var(--nx-warn); font-weight: 700; }
+.nx-hold { padding: 0.55rem 0.8rem; border: 2px solid var(--nx-warn); border-left-width: 8px; border-radius: 10px; }
+.nx-node-choice { display: inline-flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.5rem; }
+.nx-setup-box { margin: 0.75rem 0; }
+.nx-setup-box summary { cursor: pointer; font-weight: 600; }
+.nx-setup { list-style: none; padding: 0; }
+.nx-panel .nx-setup li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; border: 0; padding: 0.15rem 0; }
+.nx-setup code { padding: 0.1rem 0.5rem; border: 1px solid color-mix(in srgb, var(--nx-line) 70%, transparent); border-radius: 6px; background: var(--nx-bg); }
+.nx-record { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }

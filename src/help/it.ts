@@ -68,13 +68,22 @@ const help: HelpText = {
       "Una riga per ogni periodo con la stessa sorgente, profilo e motivo: inizio, fine, durata e, per una scelta a mano, chi l'ha fatta. Scegli l'intervallo; «{air.csv}» salva le righe mostrate.",
       "«{air.interrupted}» significa che il server si è fermato durante il periodo: la fine è l'ultima scrittura. I periodi simulati lo dicono; non documentano una trasmissione reale.",
     ],
+    silences: [
+      "Una riga per ogni silenzio segnalato da un nodo: nodo, inizio, fine e durata, i più recenti per primi. «{air.csv}» li salva.",
+      "«{quiet.record}» è attivo di fabbrica; un tecnico o amministratore può spegnerlo. I silenzi di un nodo simulato sono marcati «{air.simulated}», e «{air.interrupted}» significa che la fine è solo l’ultimo istante noto.",
+    ],
     retention: [
       "Per quanto tempo il server conserva le letture mostrate in «{history.title}». Di fabbrica 24 ore. Un tecnico o amministratore può cambiarlo, fino a quanto entra nello spazio libero su disco e nella memoria del server.",
       "Un tempo più breve cancella le letture più vecchie, dopo conferma. 0 disattiva lo storico.",
     ],
+    transmitter: [
+      "Scegliere il nodo di un trasmettitore per vedere cosa comunica: potenza in uscita, valore richiesto, il suo massimo, frequenza, interblocco, silenziamento e guasto. I valori marcati come simulati li inventa il nodo: nulla è misurato.",
+      "Per provarlo, sulla porta seriale del nodo: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. Il massimo del nodo prevale (300 è solo un esempio).",
+      "Un tecnico o amministratore invia una potenza con «{tx.send}» e vede sotto la risposta del nodo. Un guasto, l’interblocco aperto o il silenziamento trattengono la potenza a 0 W. Qui nulla accende la RF; provato solo con un nodo simulato.",
+    ],
     power: [
       "La potenza che un trasmettitore deve avere durante la settimana, per nodo. È spento finché non si seleziona «{power.on}» e si salva, e nessuna potenza supera «{power.max}». Il profilo sceglie solo cosa mostrare.",
-      "Simulazione: nessun nodo accetta ancora ordini di potenza, quindi non si invia nulla e da qui la RF non si accende mai. Solo un amministratore o un tecnico può salvare.",
+      "Con «{tx.sendOn}» spento (di fabbrica) nulla raggiunge il nodo, e «{tx.muteOn}» lo tiene a 0 W. Guasto, interblocco e silenziamento precedono l’orario e il motivo è mostrato. Solo un amministratore o un tecnico può salvare. La RF non si accende mai.",
     ],
     rds: [
       "Il profilo (Base, Intermedio, Avanzato, Completo) sceglie cosa mostrare ed è ricordato per ogni persona in questo browser. Da Avanzato, il server gestisce i testi dal vivo di un nodo: nomi e RadioText a turno, fonti dati, fasce orarie e messaggi a orario, ognuno con il proprio interruttore, tutto spento finché non lo attivi.",

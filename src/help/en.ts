@@ -69,13 +69,22 @@ const help: HelpText = {
       "One line for each period with the same source, profile and reason: start, end, duration and, for a choice by hand, who made it. Choose the time range; \"{air.csv}\" saves the lines shown.",
       "\"{air.interrupted}\" means the server stopped during the period: its end is the last time it was written. Simulated periods say so; they are no record of a real broadcast.",
     ],
+    silences: [
+      "One line for each silence a node reports: node, start, end and duration, newest first. \"{air.csv}\" saves them.",
+      "\"{quiet.record}\" is on from the factory; a technician or administrator can switch it off. Silences of a simulated node are marked \"{air.simulated}\", and \"{air.interrupted}\" means the end is only the last time it was known.",
+    ],
     retention: [
       "How long the server keeps the readings shown under \"{history.title}\". It starts at 24 hours. A technician or administrator can change it, up to what fits in the free disk space and the memory of the server.",
       "A shorter time deletes the older readings, after asking. 0 switches the history off.",
     ],
+    transmitter: [
+      "Choose the node of a transmitter to see what it reports: output power, setpoint, its maximum, frequency, interlock, mute and fault. Values marked as simulated are made up by the node: nothing is measured.",
+      "To try it, on the serial port of the node: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. The maximum of the node wins over anything asked (300 is only an example).",
+      "A technician or administrator sends a power with \"{tx.send}\" and sees the answer of the node below. A fault, an open interlock or mute hold the power at 0 W. Nothing here switches RF on; it has only been tried with a simulated node.",
+    ],
     power: [
       "The power a transmitter should have along the week, set by node. It is off until \"{power.on}\" is checked and saved, and no power goes over \"{power.max}\". The profile only chooses what is shown.",
-      "Simulation: no node takes a power order yet, so nothing is sent and RF is never switched on from here. Only an administrator or a technician can save.",
+      "With \"{tx.sendOn}\" off (factory) nothing reaches the node, and \"{tx.muteOn}\" holds it at 0 W. A fault, the interlock and mute come before the timetable and the reason is shown. Only an administrator or a technician can save. It never switches RF on.",
     ],
     rds: [
       "The profile (Basic, Intermediate, Advanced, Complete) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on.",
