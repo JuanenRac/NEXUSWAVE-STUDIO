@@ -15,6 +15,10 @@ const help: HelpText = {
       "Los nodos, la cadena de audio, las alarmas, las cadenas y la automatización se vuelven a pedir cada {refresh} segundos.",
       "Los valores marcados como simulados no se han medido en equipos reales. Este software no se ha validado en equipos reales.",
     ],
+    glance: [
+      "Las lecturas que importan, de todas las secciones, en un solo sitio: nodos, alarmas activas, el nivel, la deriva del reloj, los paquetes perdidos, el limitador de picos y el RDS de cada nodo de la cadena, la vía en uso y la fuente y el perfil de la automatización.",
+      "Un guion significa que nada ha informado de ese valor. Un valor marcado como simulado no se ha medido en un equipo real.",
+    ],
     nodes: [
       "Lista cada nodo que informa el servidor, con «{t.online}» u «{t.offline}».",
       "«{t.noNodes}» significa que el servidor responde pero ningún nodo le ha enviado nada. «{t.noServer}» significa que la consola no llega al servidor.",

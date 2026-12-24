@@ -5,7 +5,7 @@ A web page built with React and Vite. It has no server of its own and keeps no d
 | Folder | Content |
 |---|---|
 | `src/api/` | the calls to the server: reading, accounts, system, updates |
-| `src/views/` | the pages: overview, chain, accounts, system, updates, about |
+| `src/views/` | the menu of areas and their pages: readings at a glance, overview, chain, accounts, system, updates, about |
 | `src/theme/` | the theme selector and where its choice is kept |
 | `src/ui/` | copy of the shared components and themes of NEXUSWAVE-UI |
 | `src/rds/` | settings of RDS: text form, rules, character table and texts |

@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| 测试 | 127 (`node --test`, Playwright) |
+| 测试 | 128 (`node --test`, Playwright) |
 
 ## 概述
 
@@ -46,22 +46,40 @@ NEXUSWAVE 是用于生成、处理、分发、监测和控制模拟调频广播�
 ## 界面截图
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="深色外观的控制台：节点列表与音频链。数据为模拟：服务器的模拟链和 NEXUSWAVE-TEST 发出的心跳。" width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="带分区菜单和关键读数一览的控制台，深色外观（默认）。数据为模拟：服务器的模拟链和 NEXUSWAVE-TEST 发出的心跳。" width="80%">
 </p>
 
-<p align="center"><em>深色外观的控制台：节点列表与音频链。数据为模拟：服务器的模拟链和 NEXUSWAVE-TEST 发出的心跳。</em></p>
+<p align="center"><em>带分区菜单和关键读数一览的控制台，深色外观（默认）。数据为模拟：服务器的模拟链和 NEXUSWAVE-TEST 发出的心跳。</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="同一界面的浅色外观，数据为模拟。" width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="同一界面的浅色外观（在页眉中选择），数据为模拟。" width="80%">
 </p>
 
-<p align="center"><em>同一界面的浅色外观，数据为模拟。</em></p>
+<p align="center"><em>同一界面的浅色外观（在页眉中选择），数据为模拟。</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="手机宽度下的显示，数据为模拟。" width="40%">
 </p>
 
 <p align="center"><em>手机宽度下的显示，数据为模拟。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="音频链分区：各节点以及主备链路，数据为模拟。" width="70%">
+</p>
+
+<p align="center"><em>音频链分区：各节点以及主备链路，数据为模拟。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="自动化分区，电平为模拟值。它只选择音源和配置。" width="70%">
+</p>
+
+<p align="center"><em>自动化分区，电平为模拟值。它只选择音源和配置。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="节点指令位于菜单末尾的独立分组。不提供启动发射机的操作。" width="70%">
+</p>
+
+<p align="center"><em>节点指令位于菜单末尾的独立分组。不提供启动发射机的操作。</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="以为截图创建的管理员登录后的账户、备份和审计日志。日志时间已遮盖。" width="70%">

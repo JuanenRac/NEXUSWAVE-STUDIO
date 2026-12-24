@@ -15,6 +15,10 @@ const help: HelpText = {
       "Knoten, Audiokette, Alarme, Ketten und Automatik werden alle {refresh} Sekunden neu abgefragt.",
       "Als simuliert markierte Werte wurden nicht an echten Geräten gemessen. Diese Software wurde nicht an echten Geräten validiert.",
     ],
+    glance: [
+      "Die wichtigen Messwerte aller Bereiche an einer Stelle: Knoten, aktive Alarme, Pegel, Taktabweichung, verlorene Pakete, Spitzenbegrenzer und RDS jedes Knotens der Kette, der benutzte Zweig sowie Quelle und Profil der Automatik.",
+      "Ein Strich bedeutet, dass nichts diesen Wert gemeldet hat. Ein als simuliert markierter Wert wurde nicht an echtem Gerät gemessen.",
+    ],
     nodes: [
       "Listet jeden Knoten, den der Server meldet, mit „{t.online}“ oder „{t.offline}“.",
       "„{t.noNodes}“ heißt, der Server antwortet, aber noch kein Knoten hat ihm etwas gesendet. „{t.noServer}“ heißt, die Konsole erreicht den Server nicht.",

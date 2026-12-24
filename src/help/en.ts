@@ -16,6 +16,10 @@ const help: HelpText = {
       "Nodes, audio chain, alarms, chains and automation are asked for again every {refresh} seconds.",
       "Values marked as simulated were not measured on real equipment. This software has not been validated on real equipment.",
     ],
+    glance: [
+      "The readings that matter, from every section, in one place: nodes, active alarms, the level, clock drift, lost packets, peak limiter and RDS of each node of the chain, the leg in use and the automation source and profile.",
+      "A dash means that nothing has reported that value. A value marked as simulated was not measured on real equipment.",
+    ],
     nodes: [
       "Lists each node the server reports, with \"{t.online}\" or \"{t.offline}\".",
       "\"{t.noNodes}\" means the server answers but no node has sent anything to it. \"{t.noServer}\" means the console cannot reach the server.",

@@ -114,7 +114,7 @@ export function System({ language, session }: { language: Language; session: Ses
             <ul>
               {rows.map(([label, value]) => (
                 <li key={label}>
-                  <span>{label}</span> <span>{value ?? "-"}</span>
+                  <span>{label}</span> <span>{value ?? "\u2014"}</span>
                 </li>
               ))}
             </ul>

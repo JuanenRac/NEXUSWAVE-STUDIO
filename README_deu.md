@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 127 (`node --test`, Playwright) |
+| Tests | 128 (`node --test`, Playwright) |
 
 ## Überblick
 
@@ -46,22 +46,40 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="Konsole in dunkler Darstellung: Knotenliste und Audiokette. Simulierte Daten: die simulierte Kette des Servers und Heartbeats von NEXUSWAVE-TEST." width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="Konsole mit Menü nach Bereichen und den Messwerten auf einen Blick, dunkle Darstellung (Voreinstellung). Simulierte Daten: die simulierte Kette des Servers und Heartbeats von NEXUSWAVE-TEST." width="80%">
 </p>
 
-<p align="center"><em>Konsole in dunkler Darstellung: Knotenliste und Audiokette. Simulierte Daten: die simulierte Kette des Servers und Heartbeats von NEXUSWAVE-TEST.</em></p>
+<p align="center"><em>Konsole mit Menü nach Bereichen und den Messwerten auf einen Blick, dunkle Darstellung (Voreinstellung). Simulierte Daten: die simulierte Kette des Servers und Heartbeats von NEXUSWAVE-TEST.</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="Derselbe Bildschirm in heller Darstellung, mit simulierten Daten." width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="Derselbe Bildschirm in heller Darstellung, in der Kopfzeile gewählt, mit simulierten Daten." width="80%">
 </p>
 
-<p align="center"><em>Derselbe Bildschirm in heller Darstellung, mit simulierten Daten.</em></p>
+<p align="center"><em>Derselbe Bildschirm in heller Darstellung, in der Kopfzeile gewählt, mit simulierten Daten.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="In Telefonbreite, mit simulierten Daten." width="40%">
 </p>
 
 <p align="center"><em>In Telefonbreite, mit simulierten Daten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="Der Bereich Audiokette: jeder Knoten und die Haupt- und Ersatzkette, simuliert." width="70%">
+</p>
+
+<p align="center"><em>Der Bereich Audiokette: jeder Knoten und die Haupt- und Ersatzkette, simuliert.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="Der Bereich Automatik mit simulierten Pegeln. Er wählt nur eine Quelle und ein Profil." width="70%">
+</p>
+
+<p align="center"><em>Der Bereich Automatik mit simulierten Pegeln. Er wählt nur eine Quelle und ein Profil.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="Befehle an Knoten, in einer eigenen Gruppe am Ende des Menüs. Ein Sender lässt sich nicht einschalten." width="70%">
+</p>
+
+<p align="center"><em>Befehle an Knoten, in einer eigenen Gruppe am Ende des Menüs. Ein Sender lässt sich nicht einschalten.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt." width="70%">

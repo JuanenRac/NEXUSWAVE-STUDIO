@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 127 (`node --test`, Playwright) |
+| Tests | 128 (`node --test`, Playwright) |
 
 ## Vue d'ensemble
 
@@ -46,22 +46,40 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 ## Captures d'écran
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="Console en apparence sombre : liste des nœuds et chaîne audio. Données simulées : la chaîne simulée du serveur et les battements de NEXUSWAVE-TEST." width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="Console avec son menu par domaines et les mesures en un coup d'œil, apparence sombre (par défaut). Données simulées : la chaîne simulée du serveur et les battements de NEXUSWAVE-TEST." width="80%">
 </p>
 
-<p align="center"><em>Console en apparence sombre : liste des nœuds et chaîne audio. Données simulées : la chaîne simulée du serveur et les battements de NEXUSWAVE-TEST.</em></p>
+<p align="center"><em>Console avec son menu par domaines et les mesures en un coup d'œil, apparence sombre (par défaut). Données simulées : la chaîne simulée du serveur et les battements de NEXUSWAVE-TEST.</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="Le même écran en apparence claire, avec des données simulées." width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="Le même écran en apparence claire, choisie dans l'en-tête, avec des données simulées." width="80%">
 </p>
 
-<p align="center"><em>Le même écran en apparence claire, avec des données simulées.</em></p>
+<p align="center"><em>Le même écran en apparence claire, choisie dans l'en-tête, avec des données simulées.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="À la largeur d'un téléphone, avec des données simulées." width="40%">
 </p>
 
 <p align="center"><em>À la largeur d'un téléphone, avec des données simulées.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="Le domaine de la chaîne audio : chaque nœud et la chaîne principale et de secours, simulés." width="70%">
+</p>
+
+<p align="center"><em>Le domaine de la chaîne audio : chaque nœud et la chaîne principale et de secours, simulés.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="Le domaine de l'automatisation, avec des niveaux simulés. Il ne fait que choisir une source et un profil." width="70%">
+</p>
+
+<p align="center"><em>Le domaine de l'automatisation, avec des niveaux simulés. Il ne fait que choisir une source et un profil.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="Les ordres aux nœuds, dans un groupe à part à la fin du menu. Le démarrage d'un émetteur n'est pas proposé." width="70%">
+</p>
+
+<p align="center"><em>Les ordres aux nœuds, dans un groupe à part à la fin du menu. Le démarrage d'un émetteur n'est pas proposé.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Comptes, sauvegarde et journal, avec un administrateur créé pour la capture. Les heures du journal sont masquées." width="70%">

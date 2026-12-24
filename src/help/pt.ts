@@ -15,6 +15,10 @@ const help: HelpText = {
       "Os nós, a cadeia de áudio, os alarmes, as cadeias e a automatização são pedidos de novo a cada {refresh} segundos.",
       "Os valores marcados como simulados não foram medidos em equipamento real. Este software não foi validado em equipamento real.",
     ],
+    glance: [
+      "As leituras que importam, de todas as secções, num só lugar: nós, alarmes ativos, o nível, o desvio do relógio, os pacotes perdidos, o limitador de picos e o RDS de cada nó da cadeia, a via em uso e a fonte e o perfil da automação.",
+      "Um travessão significa que nada comunicou esse valor. Um valor marcado como simulado não foi medido num equipamento real.",
+    ],
     nodes: [
       "Lista cada nó que o servidor comunica, com «{t.online}» ou «{t.offline}».",
       "«{t.noNodes}» significa que o servidor responde, mas nenhum nó lhe enviou nada. «{t.noServer}» significa que a consola não chega ao servidor.",

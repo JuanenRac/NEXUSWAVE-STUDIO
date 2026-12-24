@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
+import { openArea } from "../areas";
 import { startStack, type Stack } from "../stack";
 
 const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
@@ -56,12 +57,14 @@ test.afterAll(async () => {
 
 test("an alarm of the monitoring service is shown, acknowledged, cleared and kept in the history", async ({ page }) => {
   await page.goto(stack.url);
+  await openArea(page, "accounts");
   const form = page.locator("form", { has: page.locator('input[name="name"]') });
   await form.getByLabel("Name").fill("boss");
   await form.getByLabel("Password").fill(PASSWORD);
   await form.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByText("Signed in as boss")).toBeVisible();
 
+  await openArea(page, "alarms");
   const panel = page.getByRole("region", { name: "Alarms" });
   const alarm = panel.getByRole("listitem").filter({ hasText: "Silence on the audio" }).first();
   await expect(alarm).toContainText("Reading: level_dbfs -70", slow);

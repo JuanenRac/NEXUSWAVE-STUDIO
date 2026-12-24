@@ -1,0 +1,79 @@
+// NEXUSWAVE-STUDIO - the menu of the areas, by group, each with its icon. The orders to equipment are kept in a group apart.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+
+import { LANGUAGES, type Language } from "../locales/index";
+import { ACCOUNT_TEXTS } from "./accountText";
+import { AUTOMATION_TEXTS } from "./automationText";
+import { NAV_TEXTS, type NavTexts } from "./navText";
+import { OPERATION_TEXTS } from "./operationText";
+import { RDS_TEXTS } from "../rds/text";
+import { SYSTEM_TEXTS } from "./systemText";
+
+export const AREAS = ["status", "alarms", "chain", "automation", "rds", "accounts", "updates", "system", "help", "orders"] as const;
+export type Area = (typeof AREAS)[number];
+/** What is offered while the server asks who is reading. */
+export const GATE_AREAS: readonly Area[] = ["accounts", "rds", "help"];
+
+const GROUPS: readonly { title: keyof NavTexts; areas: readonly Area[] }[] = [
+  { title: "monitoring", areas: ["status", "alarms"] },
+  { title: "signal", areas: ["chain", "automation", "rds"] },
+  { title: "system", areas: ["accounts", "updates", "system", "help"] },
+  { title: "control", areas: ["orders"] },
+];
+
+/** One drawing per area, on a 24 by 24 grid, drawn with strokes in the colour of the text. */
+const ICONS: Record<Area, string> = {
+  status: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  alarms: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
+  chain: "M2 12h3l2-6 4 12 3-9 2 3h6",
+  automation: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+  rds: "M4 5h16v14H4zM8 10h8M8 14h5",
+  accounts: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  updates: "M12 4v11M7 11l5 5 5-5M5 20h14",
+  system: "M4 4h16v7H4zM4 13h16v7H4zM7 7.5h.01M7 16.5h.01",
+  help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 16.5h.01",
+  orders: "M12 3v9M7.5 6.5a8 8 0 1 0 9 0",
+};
+
+export function areaName(area: Area, language: Language): string {
+  const names: Record<Area, string> = {
+    status: LANGUAGES[language].overview,
+    alarms: LANGUAGES[language].alarms,
+    chain: LANGUAGES[language].chain,
+    automation: AUTOMATION_TEXTS[language].title,
+    rds: RDS_TEXTS[language].title,
+    accounts: ACCOUNT_TEXTS[language].accounts,
+    updates: LANGUAGES[language].updates,
+    system: SYSTEM_TEXTS[language].system,
+    help: SYSTEM_TEXTS[language].help,
+    orders: OPERATION_TEXTS[language].orders,
+  };
+  return names[area];
+}
+
+export function Sidebar({ language, areas, area, onChoose }: { language: Language; areas: readonly Area[]; area: Area; onChoose: (area: Area) => void }) {
+  const t = NAV_TEXTS[language];
+  return (
+    <aside className="nx-sidebar">
+      <div className="nx-brand">
+        <h1>NEXUS<span>WAVE</span> Studio</h1>
+      </div>
+      <nav aria-label={t.menu}>
+        {GROUPS.map((group) => {
+          const shown = group.areas.filter((id) => areas.includes(id));
+          return shown.length === 0 ? null : (
+            <div key={group.title} className="nx-nav-group" data-group={group.title}>
+              <p>{t[group.title]}</p>
+              {shown.map((id) => (
+                <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => onChoose(id)}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d={ICONS[id]} /></svg>
+                  {areaName(id, language)}
+                </button>
+              ))}
+            </div>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+}

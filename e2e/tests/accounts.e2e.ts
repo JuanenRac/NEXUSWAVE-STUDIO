@@ -3,6 +3,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { openArea } from "../areas";
 import { startStack, totp, type Stack } from "../stack";
 
 test.describe.configure({ mode: "serial" });
@@ -40,6 +41,7 @@ const row = (name: string) => panel().locator("li").filter({ has: page.locator("
 const newAccount = () => panel().locator("form", { has: page.getByRole("heading", { name: "New account" }) });
 
 async function signIn(name: string, password: string) {
+  await openArea(page, "accounts");
   await signInForm().getByLabel("Name").fill(name);
   await signInForm().getByLabel("Password").fill(password);
   await signInForm().getByRole("button", { name: "Sign in" }).click();
@@ -80,9 +82,11 @@ test("a wrong password says so and the right one shows the chain", async () => {
   await expect(panel().getByRole("alert")).toBeVisible();
   await signIn("boss", PASSWORD);
   await expect(panel().getByText("Signed in as boss")).toBeVisible();
+  await openArea(page, "chain");
   await expect(page.getByRole("heading", { name: "Audio chain" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Audio chain" }).getByText("Simulated values: not measured on real equipment.")).toBeVisible();
   await expect(page.locator(".nx-chain-node").first()).toBeVisible();
+  await openArea(page, "accounts");
 });
 
 test("the administrator adds accounts and each role sees only its own", async () => {

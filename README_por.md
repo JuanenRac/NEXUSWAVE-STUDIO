@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Testes | 127 (`node --test`, Playwright) |
+| Testes | 128 (`node --test`, Playwright) |
 
 ## Resumo
 
@@ -46,22 +46,40 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 ## Capturas de ecrã
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="Consola com o aspeto escuro: lista de nós e cadeia de áudio. Dados simulados: a cadeia simulada do servidor e sinais de vida do NEXUSWAVE-TEST." width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="Consola com o menu por áreas e as leituras num relance, aspeto escuro (o predefinido). Dados simulados: a cadeia simulada do servidor e sinais de vida do NEXUSWAVE-TEST." width="80%">
 </p>
 
-<p align="center"><em>Consola com o aspeto escuro: lista de nós e cadeia de áudio. Dados simulados: a cadeia simulada do servidor e sinais de vida do NEXUSWAVE-TEST.</em></p>
+<p align="center"><em>Consola com o menu por áreas e as leituras num relance, aspeto escuro (o predefinido). Dados simulados: a cadeia simulada do servidor e sinais de vida do NEXUSWAVE-TEST.</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="O mesmo ecrã com o aspeto claro, com dados simulados." width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="O mesmo ecrã com o aspeto claro, escolhido no cabeçalho, com dados simulados." width="80%">
 </p>
 
-<p align="center"><em>O mesmo ecrã com o aspeto claro, com dados simulados.</em></p>
+<p align="center"><em>O mesmo ecrã com o aspeto claro, escolhido no cabeçalho, com dados simulados.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="À largura de um telemóvel, com dados simulados." width="40%">
 </p>
 
 <p align="center"><em>À largura de um telemóvel, com dados simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="A área da cadeia de áudio: cada nó e a cadeia principal e de reserva, simuladas." width="70%">
+</p>
+
+<p align="center"><em>A área da cadeia de áudio: cada nó e a cadeia principal e de reserva, simuladas.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="A área de automação, com níveis simulados. Só escolhe uma fonte e um perfil." width="70%">
+</p>
+
+<p align="center"><em>A área de automação, com níveis simulados. Só escolhe uma fonte e um perfil.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="As ordens aos nós, num grupo à parte no fim do menu. Não se oferece ligar um transmissor." width="70%">
+</p>
+
+<p align="center"><em>As ordens aos nós, num grupo à parte no fim do menu. Não se oferece ligar um transmissor.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Contas, cópia de segurança e registo de auditoria, com um administrador criado para a captura. As horas do registo estão tapadas." width="70%">

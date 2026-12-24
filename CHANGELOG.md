@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Changed
+
+- New layout of the console: a side menu with icons by area (monitoring, signal, system and, apart at the end, control), a top bar with the state of the server, the nodes online, the active alarms and a mark of simulated data, and one area at a time. Cards, tables, forms and empty states look the same everywhere. No function, permission or order changes.
+- The console is dark until a theme is chosen (a system that asks for more contrast is still followed); the light theme and following the system remain in the selector.
+- Orders to nodes are in a group of their own, and the form of a restart or a stop is framed as a warning.
+- A value that nothing reports is shown as a dash.
+- README (eight languages): pictures of the new layout and the number of automated tests.
+
+### Added
+
+- "At a glance", in the overview: nodes online, active alarms, the leg in use, the automation source and profile, and the level, clock drift, lost packets, peak limiter and RDS of each node of the chain, with the simulated values marked. With its own help, in the eight languages.
+
 ## [0.0.4] - Built-in help, alarms with their reading and RDS editor
 
 - README (eight languages): the number of automated tests counts the browser tests that the CI runs today.

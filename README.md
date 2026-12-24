@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 127 (`node --test`, Playwright) |
+| Tests | 128 (`node --test`, Playwright) |
 
 ## Overview
 
@@ -46,22 +46,40 @@ The browser console to manage one or several nodes through the server. Nodes kee
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="Console in the dark look: node list and audio chain. Simulated data: the server's simulated chain and heartbeats from NEXUSWAVE-TEST." width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="Console with its menu by areas and the readings at a glance, dark look (the default). Simulated data: the server's simulated chain and heartbeats from NEXUSWAVE-TEST." width="80%">
 </p>
 
-<p align="center"><em>Console in the dark look: node list and audio chain. Simulated data: the server's simulated chain and heartbeats from NEXUSWAVE-TEST.</em></p>
+<p align="center"><em>Console with its menu by areas and the readings at a glance, dark look (the default). Simulated data: the server's simulated chain and heartbeats from NEXUSWAVE-TEST.</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="The same screen in the light look, with simulated data." width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="The same screen in the light look, chosen in the header, with simulated data." width="80%">
 </p>
 
-<p align="center"><em>The same screen in the light look, with simulated data.</em></p>
+<p align="center"><em>The same screen in the light look, chosen in the header, with simulated data.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="At the width of a phone, with simulated data." width="40%">
 </p>
 
 <p align="center"><em>At the width of a phone, with simulated data.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="The audio chain area: each node and the main and backup chain, simulated." width="70%">
+</p>
+
+<p align="center"><em>The audio chain area: each node and the main and backup chain, simulated.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="The automation area, with simulated levels. It only selects a source and a profile." width="70%">
+</p>
+
+<p align="center"><em>The automation area, with simulated levels. It only selects a source and a profile.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="Orders to nodes, in a group of their own at the end of the menu. Starting a transmitter is not offered." width="70%">
+</p>
+
+<p align="center"><em>Orders to nodes, in a group of their own at the end of the menu. Starting a transmitter is not offered.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Accounts, backup and audit log, signed in as an administrator made for the capture. The times of the log are covered." width="70%">

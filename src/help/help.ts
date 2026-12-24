@@ -7,6 +7,7 @@ import { LANGUAGES, type Language } from "../locales/index";
 import { THEME_TEXTS } from "../ui/theme/texts";
 import { ACCOUNT_TEXTS } from "../views/accountText";
 import { AUTOMATION_TEXTS } from "../views/automationText";
+import { NAV_TEXTS } from "../views/navText";
 import { OPERATION_TEXTS } from "../views/operationText";
 import { SYSTEM_TEXTS } from "../views/systemText";
 import de from "./de";
@@ -38,6 +39,7 @@ function fill(language: Language, text: string): string {
     acc: ACCOUNT_TEXTS[language],
     sys: SYSTEM_TEXTS[language],
     theme: THEME_TEXTS[language],
+    nav: NAV_TEXTS[language],
     ui: { panel: HELP_TEXTS[language].panel },
   };
   return text.replace(/\{(\w+)(?:\.(\w+))?\}/g, (found, group: string, key?: string) => {
@@ -47,6 +49,7 @@ function fill(language: Language, text: string): string {
 }
 
 const TITLES: Record<Exclude<Topic, "start">, string> = {
+  glance: "{nav.glance}",
   nodes: "{t.nodes}",
   alarms: "{t.alarms}",
   chain: "{t.chain}",

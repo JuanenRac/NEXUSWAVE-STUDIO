@@ -2,6 +2,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { expect, test } from "@playwright/test";
 import { randomBytes } from "node:crypto";
+import { openArea } from "../areas";
 import { startStack, type Stack } from "../stack";
 
 let stack: Stack;
@@ -18,11 +19,13 @@ test("checking, installing and going back, with the confirmations", async ({ pag
   expect((await page.request.post(`${stack.url}/api/v1/users`, { headers, data: { name: "boss", password: PASSWORD, role: "admin" } })).status()).toBe(201);
   page.on("dialog", (dialog) => void dialog.accept());
   await page.goto(stack.url);
+  await openArea(page, "accounts");
   const signIn = page.locator("form", { has: page.locator('input[name="name"]') });
   await signIn.getByLabel("Name").fill("boss");
   await signIn.getByLabel("Password").fill(PASSWORD);
   await signIn.getByRole("button", { name: "Sign in" }).click();
 
+  await openArea(page, "updates");
   const updates = page.locator("section", { has: page.getByRole("heading", { name: "Updates", exact: true }) });
   await updates.getByRole("button", { name: "Show" }).click();
   await expect(updates.getByText("Simulated machine: nothing real is changed.")).toBeVisible();
