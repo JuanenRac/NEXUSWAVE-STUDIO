@@ -26,6 +26,13 @@ export const DEFAULTS = {
   af: "",
   clock: "0",
   clock_offset: "0",
+  ptyn: "",
+  ecc: "",
+  lic: "",
+  long_ps: "",
+  rtplus_title: "",
+  rtplus_artist: "",
+  sequence: "",
 };
 
 /** Keys of another network, without the "eon." prefix; "pi" starts it. */
@@ -46,6 +53,15 @@ export const MAX_FILE_BYTES = 8192;
 export const MAX_NETWORKS = 8;
 export const MAX_AF = 25;
 export const MAX_MAPPED = 4;
+export const MAX_LONG_PS_BYTES = 32;
+export const MAX_SEQUENCE = 32;
+// Written only when they hold something: a node with an older engine refuses a text that has them.
+const OPTIONAL: ReadonlySet<string> = new Set(["ptyn", "ecc", "lic", "long_ps", "rtplus_title", "rtplus_artist", "sequence"]);
+// Keys whose unreadable value is told with the code of the node instead of as a format error.
+const JUDGED: ReadonlySet<string> = new Set(["pi", "ecc", "lic", "sequence"]);
+const HEX_BYTE = /^[0-9A-F]{2}$/;
+const GROUP = /^\d{1,4}A$/;
+const GROUP_TYPES: ReadonlySet<number> = new Set([0, 1, 2, 3, 10, 11, 14, 15]);
 const HEADER = "nexuswave-rds=1";
 
 const PI = /^[0-9A-F]{4}$/;
@@ -58,6 +74,8 @@ const flag = (value: string): boolean => value === "0" || value === "1";
 const list = (value: string): string[] => (value === "" ? [] : value.split(","));
 const tenths = (frequency: string): number => Math.round(Number(frequency) * 10);
 
+const sequenceReadable = (value: string): boolean =>
+  list(value).length <= MAX_SEQUENCE + 1 && list(value).every((item) => GROUP.test(item) && Number(item.slice(0, -1)) <= 15);
 const frequencyList = (value: string): boolean => list(value).length <= MAX_AF + 1 && list(value).every((item) => FREQUENCY.test(item));
 const mappedList = (value: string): boolean =>
   list(value).length <= MAX_MAPPED + 1 &&
@@ -86,6 +104,13 @@ const READABLE: Record<Key, (value: string) => boolean> = {
   af: frequencyList,
   clock: flag,
   clock_offset: (v) => within(v, -999, 999),
+  ptyn: () => true,
+  ecc: (v) => v === "" || HEX_BYTE.test(v),
+  lic: (v) => v === "" || HEX_BYTE.test(v),
+  long_ps: () => true,
+  rtplus_title: () => true,
+  rtplus_artist: () => true,
+  sequence: sequenceReadable,
 };
 const NETWORK_READABLE: Record<NetworkKey, (value: string) => boolean> = {
   pi: (v) => PI.test(v),
@@ -99,7 +124,10 @@ const NETWORK_READABLE: Record<NetworkKey, (value: string) => boolean> = {
 
 export function serialize(form: Form): string {
   const lines = [HEADER];
-  for (const key of Object.keys(DEFAULTS) as Key[]) lines.push(`${key}=${form.fields[key].normalize("NFC")}`);
+  for (const key of Object.keys(DEFAULTS) as Key[]) {
+    // A PI that is not there is not written as an empty one, which could not be read back.
+    if (!(OPTIONAL.has(key) || key === "pi") || form.fields[key] !== "") lines.push(`${key}=${form.fields[key].normalize("NFC")}`);
+  }
   for (const network of form.networks) {
     for (const key of Object.keys(NETWORK_DEFAULTS) as NetworkKey[]) lines.push(`eon.${key}=${network[key].normalize("NFC")}`);
   }
@@ -168,6 +196,23 @@ const afValid = (value: string): boolean => {
   return items.length <= MAX_AF && items.every(inBand) && new Set(items.map(tenths)).size === items.length;
 };
 
+// UTF-8 of at most 32 bytes without control characters.
+const longNameValid = (text: string): boolean => {
+  const name = text.normalize("NFC");
+  return new TextEncoder().encode(name).length <= MAX_LONG_PS_BYTES && ![...name].some((c) => c < " " || c === "\u007f");
+};
+const coded = (text: string): string | null => {
+  const codes = rdsCodes(text.normalize("NFC"));
+  return codes === null ? null : String.fromCharCode(...codes);
+};
+/** A RadioText Plus tag names a part of the RadioText. */
+const tagValid = (tag: string, radiotext: string): boolean => {
+  if (tag === "") return true;
+  const part = coded(tag);
+  const whole = coded(radiotext);
+  return part !== null && whole !== null && part.length <= 64 && whole.includes(part);
+};
+
 /** Everything that stops the settings from being sent; empty means they can be. */
 export function validate(form: Form): Problem[] {
   const problems: Problem[] = [];
@@ -176,7 +221,7 @@ export function validate(form: Form): Problem[] {
   };
   const f = form.fields;
   // A missing PI is told as an invalid one, not as a format error.
-  for (const key of Object.keys(DEFAULTS) as Key[]) if (key !== "pi" && !READABLE[key](f[key])) add("format", key);
+  for (const key of Object.keys(DEFAULTS) as Key[]) if (!JUDGED.has(key) && !READABLE[key](f[key])) add("format", key);
   for (const network of form.networks) {
     for (const key of Object.keys(NETWORK_DEFAULTS) as NetworkKey[]) {
       if (key !== "pi" && !NETWORK_READABLE[key](network[key])) add("format", `eon.${key}`);
@@ -194,6 +239,21 @@ export function validate(form: Form): Problem[] {
   if (!afValid(f.af)) add("af_invalid");
   if (!within(f.clock_offset, -24, 28)) add("clock_offset_invalid");
   if (form.networks.length > MAX_NETWORKS) add("eon_too_many");
+  if (!fits(f.ptyn, 8)) add("ptyn_invalid");
+  if (!READABLE.ecc(f.ecc)) add("ecc_invalid");
+  if (!READABLE.lic(f.lic) || (f.lic !== "" && parseInt(f.lic, 16) > 127)) add("lic_invalid");
+  if (!longNameValid(f.long_ps)) add("long_ps_invalid");
+  if (!tagValid(f.rtplus_title, f.radiotext)) add("rtplus_title_invalid");
+  if (!tagValid(f.rtplus_artist, f.radiotext)) add("rtplus_artist_invalid");
+  // Two tags travel together: the artist has to fit in the shorter place.
+  if (f.rtplus_title !== "" && (coded(f.rtplus_artist)?.length ?? 0) > 32) add("rtplus_artist_invalid");
+  if (f.sequence !== "") {
+    const items = list(f.sequence);
+    const known = sequenceReadable(f.sequence) && items.length <= MAX_SEQUENCE && items.every((item) => GROUP_TYPES.has(Number(item.slice(0, -1))));
+    if (!known) add("sequence_invalid");
+    // The name, the traffic flags and the frequencies travel in 0A: it keeps at least two groups in five.
+    if (sequenceReadable(f.sequence) && items.filter((item) => Number(item.slice(0, -1)) === 0).length * 5 < items.length * 2) add("sequence_needs_0a");
+  }
   const seen = new Set<string>();
   for (const other of form.networks) {
     if (!piValid(other.pi) || other.pi === f.pi || seen.has(other.pi)) add("eon_pi_invalid");
@@ -220,4 +280,54 @@ export function psFrames(form: Form): string[] {
   for (let at = 0; at < last; at += step) frames.push(text.slice(at, at + 8).join(""));
   frames.push(text.slice(last, last + 8).join(""));
   return frames;
+}
+
+/** The group types that carry what the settings hold, besides 0A; clock time (4A) goes apart from the sequence. */
+export function contentGroups(form: Form): string[] {
+  const f = form.fields;
+  const plus = f.rtplus_title !== "" || f.rtplus_artist !== "";
+  const wanted: [string, boolean][] = [
+    ["1A", f.ecc !== "" || f.lic !== ""],
+    ["2A", f.radiotext !== ""],
+    ["3A", plus],
+    ["10A", f.ptyn !== ""],
+    ["11A", plus],
+    ["14A", form.networks.length > 0],
+    ["15A", f.long_ps !== ""],
+  ];
+  return wanted.filter(([, used]) => used).map(([group]) => group);
+}
+
+/** With a sequence of its own, what it leaves out is not sent. */
+export function missingFromSequence(form: Form): string[] {
+  if (form.fields.sequence === "") return [];
+  const sent = new Set(list(form.fields.sequence).map((item) => `${Number(item.slice(0, -1))}A`));
+  return contentGroups(form).filter((group) => !sent.has(group));
+}
+
+export interface TextPart {
+  text: string;
+  tag: "title" | "artist" | null;
+}
+
+/** The RadioText cut into what RadioText Plus names as title and as artist, and the rest. */
+export function radiotextParts(form: Form): TextPart[] {
+  const whole = form.fields.radiotext.normalize("NFC");
+  const marks = (["title", "artist"] as const)
+    .map((tag) => {
+      const part = form.fields[`rtplus_${tag}`].normalize("NFC");
+      return { tag, at: part === "" ? -1 : whole.indexOf(part), length: part.length };
+    })
+    .filter((mark) => mark.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  const parts: TextPart[] = [];
+  let done = 0;
+  for (const mark of marks) {
+    if (mark.at < done) continue;
+    if (mark.at > done) parts.push({ text: whole.slice(done, mark.at), tag: null });
+    done = mark.at + mark.length;
+    parts.push({ text: whole.slice(mark.at, done), tag: mark.tag });
+  }
+  if (done < whole.length) parts.push({ text: whole.slice(done), tag: null });
+  return parts;
 }

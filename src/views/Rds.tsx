@@ -8,13 +8,14 @@ import { sendRds } from "../api/commands";
 import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import {
-  emptyForm, MAX_FILE_BYTES, MAX_NETWORKS, NETWORK_DEFAULTS, parse, psFrames, serialize, validate,
+  contentGroups, emptyForm, MAX_FILE_BYTES, MAX_NETWORKS, missingFromSequence, NETWORK_DEFAULTS, parse, psFrames, serialize, validate,
   type Form, type Key, type NetworkKey,
 } from "../rds/config";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { PTY_NAMES, RDS_TEXTS, type RdsTexts } from "../rds/text";
 import { orderFailure } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
+import { RdsPreview } from "./RdsPreview";
 
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
 /** Half hours from -12:00 to +14:00. */
@@ -48,16 +49,21 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
   const setNetwork = (index: number, key: NetworkKey, value: string) =>
     setForm((old) => ({ ...old, networks: old.networks.map((network, i) => (i === index ? { ...network, [key]: value } : network)) }));
 
-  const text = (key: Key, maxLength?: number) => (
-    <label>
-      {t[key as keyof RdsTexts]}
-      <input
-        value={fields[key]}
-        maxLength={maxLength}
-        spellCheck={false}
-        onChange={(event) => set(key, key === "pi" ? event.target.value.toUpperCase() : event.target.value)}
-      />
-    </label>
+  const capitals: readonly Key[] = ["pi", "ecc", "lic", "sequence"];
+  const text = (key: Key, maxLength?: number, hint?: string) => (
+    <div className="nx-rds-field">
+      <label>
+        {t[key as keyof RdsTexts]}
+        <input
+          value={fields[key]}
+          maxLength={maxLength}
+          spellCheck={false}
+          aria-describedby={hint === undefined ? undefined : `rds-hint-${key}`}
+          onChange={(event) => set(key, capitals.includes(key) ? event.target.value.toUpperCase() : event.target.value)}
+        />
+      </label>
+      {hint === undefined ? null : <small id={`rds-hint-${key}`}>{hint}</small>}
+    </div>
   );
   const types = (value: string, onChange: (value: string) => void) => (
     <label>
@@ -103,46 +109,76 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
             <input type="file" accept=".rds,text/plain" onChange={(event) => void load(event)} />
           </label>
           {refusedLine !== null ? <p role="alert">{t.refused} {refusedLine}</p> : null}
-          {text("pi", 4)}
-          <label>
-            {t.ps_mode}
-            <select value={fields.ps_mode} onChange={(event) => set("ps_mode", event.target.value)}>
-              <option value="static">{t.static}</option>
-              <option value="scroll">{t.scroll}</option>
-            </select>
-          </label>
-          {fields.ps_mode === "scroll" ? (
-            <>
-              <p role="note">{t.scrollNote}</p>
-              {text("scroll_text", 64)}
-              {text("scroll_step", 1)}
-              {text("scroll_repeat", 2)}
-            </>
-          ) : (
-            text("ps", 8)
-          )}
-          {text("radiotext", 64)}
-          {types(fields.pty, (value) => set("pty", value))}
-          {fields.pty === "31" ? <p role="note">{t.alarmWarning}</p> : null}
+          <div className="nx-rds-layout">
+          <div className="nx-rds-form">
           <fieldset>
+            <legend>{t.cardStation}</legend>
+            {text("pi", 4)}
+            <label>
+              {t.ps_mode}
+              <select value={fields.ps_mode} onChange={(event) => set("ps_mode", event.target.value)}>
+                <option value="static">{t.static}</option>
+                <option value="scroll">{t.scroll}</option>
+              </select>
+            </label>
+            {fields.ps_mode === "scroll" ? (
+              <>
+                <p role="note">{t.scrollNote}</p>
+                {text("scroll_text", 64)}
+                {text("scroll_step", 1)}
+                {text("scroll_repeat", 2)}
+              </>
+            ) : (
+              text("ps", 8)
+            )}
+            {types(fields.pty, (value) => set("pty", value))}
+            {text("ptyn", 8)}
+            {fields.pty === "31" ? <p role="note">{t.alarmWarning}</p> : null}
+          </fieldset>
+          <fieldset>
+            <legend>{t.cardText}</legend>
+            {text("radiotext", 64)}
+          </fieldset>
+          <fieldset>
+            <legend>{t.cardPlus}</legend>
+            <p className="nx-rds-hint">{t.plusHint}</p>
+            {text("rtplus_title", 64)}
+            {text("rtplus_artist", 64)}
+          </fieldset>
+          <p className="nx-rds-hint">{t.optionalNote}</p>
+          <fieldset>
+            <legend>{t.cardCodes}</legend>
+            {text("long_ps", 32, t.longPsHint)}
+            {text("ecc", 2, t.eccHint)}
+            {text("lic", 2, t.licHint)}
+          </fieldset>
+          <fieldset>
+            <legend>{t.cardOptions}</legend>
             {FLAGS.map((key) => (
               <label key={key} className="nx-check">
                 <input type="checkbox" checked={fields[key] === "1"} onChange={(event) => set(key, event.target.checked ? "1" : "0")} />
                 {t[key]}
               </label>
             ))}
+            {fields.clock === "1" ? (
+              <label>
+                {t.clock_offset}
+                <select value={fields.clock_offset} onChange={(event) => set("clock_offset", event.target.value)}>
+                  {OFFSETS.map((half) => (
+                    <option key={half} value={String(half)}>{half > 0 ? "+" : ""}{half / 2}</option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
           </fieldset>
-          {fields.clock === "1" ? (
-            <label>
-              {t.clock_offset}
-              <select value={fields.clock_offset} onChange={(event) => set("clock_offset", event.target.value)}>
-                {OFFSETS.map((half) => (
-                  <option key={half} value={String(half)}>{half > 0 ? "+" : ""}{half / 2}</option>
-                ))}
-              </select>
-            </label>
-          ) : null}
-          {text("af")}
+          <fieldset>
+            <legend>{t.cardFrequencies}</legend>
+            {text("af")}
+          </fieldset>
+          <fieldset>
+            <legend>{t.cardSequence}</legend>
+            {text("sequence", undefined, t.sequenceHint)}
+          </fieldset>
 
           <h3>{t.networks}</h3>
           {form.networks.map((network, index) => (
@@ -178,6 +214,10 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
           >
             {t.addNetwork}
           </button>
+
+          </div>
+          <RdsPreview form={form} texts={t} typeName={PTY_NAMES[language][Number(fields.pty)] ?? ""} used={contentGroups(form)} missing={missingFromSequence(form)} />
+          </div>
 
           {problems.length === 0 ? (
             <>

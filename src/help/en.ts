@@ -62,6 +62,7 @@ const help: HelpText = {
     rds: [
       "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",
       "It holds the PI code (four hexadecimal digits), the programme name (up to 8 characters, fixed or scrolling), RadioText (up to 64), programme type, traffic and other marks, alternative frequencies, clock time and up to 8 other networks (EON).",
+      "Programme type name, extended country and language codes, long programme name, RadioText Plus (title and artist) and a sequence of groups are optional. The preview draws what was typed; it is not a reading of a receiver.",
       "Problems are listed below the fields, and saving and sending stay disabled until they are solved. When the settings are right, the editor lists the names a receiver is sent.",
       "To send them to a node, sign in as an operator, technician or administrator, choose the RDS node (the list has every node, not only RDS ones), tick the confirmation and press \"{rds.sendRds}\". The answer of the node appears under \"{ops.orders}\". Sending to a real node has not been tried.",
       "Programme type 31 is the emergency alarm: receivers act on it.",

@@ -63,6 +63,11 @@ test("the RDS editor checks what is typed", async ({ page }) => {
   await rds.getByLabel(/^Programme identification/).fill("c201");
   await expect(rds.getByLabel(/^Programme identification/)).toHaveValue("C201");
   await expect(invalid).toHaveCount(0);
+  await rds.getByLabel(/^RadioText \(up to/).fill("Now Blue Sky by The Waves");
+  await rds.getByLabel(/^Title of what plays/).fill("Blue Sky");
+  await expect(rds.getByTestId("rds-preview-text").locator("mark")).toHaveText("Blue Sky");
+  await rds.getByLabel(/^Artist of what plays/).fill("Nobody");
+  await expect(rds.getByText("The artist must be a part of the RadioText, at most 32 characters when there is a title.")).toBeVisible();
 });
 
 test("the system panel shows the server and its log, and help says the version", async ({ page }) => {

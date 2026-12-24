@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LANGUAGES } from "../src/locales/index";
 import { rdsCodes } from "../src/rds/charset";
-import { emptyForm, NETWORK_DEFAULTS, parse, psFrames, serialize, validate, type Form } from "../src/rds/config";
+import { contentGroups, emptyForm, missingFromSequence, NETWORK_DEFAULTS, parse, psFrames, radiotextParts, serialize, validate, type Form } from "../src/rds/config";
 import { PTY_NAMES, RDS_TEXTS } from "../src/rds/text";
 
 // The same file as tests/vectors/station.rds of NEXUSWAVE-NODE-RDS.
@@ -93,4 +93,52 @@ test("the editor has every text and the 32 programme types in the eight language
     assert.equal(PTY_NAMES[language].length, 32, language);
     assert.equal(new Set(PTY_NAMES[language]).size, 32, language);
   }
+});
+
+const extra = {
+  radiotext: "Now: Blue Sky by The Waves", ptyn: "ROCK FM", ecc: "E2", lic: "0A", long_ps: "Nexus Wave Radio \u00f1",
+  rtplus_title: "Blue Sky", rtplus_artist: "The Waves", sequence: "0A,2A,0A,11A,3A",
+};
+
+test("the newer keys are written only when they are used, and read back", () => {
+  const plain = serialize(small());
+  for (const key of Object.keys(extra).filter((key) => key !== "radiotext")) assert.ok(!plain.includes(`\n${key}=`), key);
+  const text = serialize(small(extra));
+  for (const [key, value] of Object.entries(extra)) assert.ok(text.includes(`\n${key}=${value}\n`), key);
+  const read = parse(text);
+  assert.ok(read.ok);
+  assert.equal(serialize(read.form), text);
+  assert.deepEqual(validate(read.form), []);
+  for (const line of ["ecc=e2", "lic=A", "sequence=2B", "sequence=16A", "sequence=0A,", "rtplus=x"]) {
+    assert.deepEqual(parse(`nexuswave-rds=1\n${line}\n`), { ok: false, line: 2 }, line);
+  }
+});
+
+test("the newer keys follow the rules of the node", () => {
+  assert.deepEqual(codes(small({ ptyn: "NINECHARS" })), ["ptyn_invalid"]);
+  assert.deepEqual(codes(small({ ecc: "G1" })), ["ecc_invalid"]);
+  assert.deepEqual(codes(small({ ecc: "FF", lic: "7F" })), []);
+  assert.deepEqual(codes(small({ lic: "80" })), ["lic_invalid"]);
+  assert.deepEqual(codes(small({ long_ps: "\u00f1".repeat(16) })), []);
+  assert.deepEqual(codes(small({ long_ps: "\u00f1".repeat(17) })), ["long_ps_invalid"]);
+  assert.deepEqual(codes(small({ long_ps: "a\tb" })), ["long_ps_invalid"]);
+  assert.deepEqual(codes(small({ radiotext: "abc", rtplus_title: "abd" })), ["rtplus_title_invalid"]);
+  assert.deepEqual(codes(small({ rtplus_artist: "abc" })), ["rtplus_artist_invalid"]);
+  const long = "x".repeat(33);
+  assert.deepEqual(codes(small({ radiotext: long, rtplus_artist: long })), []);
+  assert.deepEqual(codes(small({ radiotext: `T ${long}`, rtplus_title: "T", rtplus_artist: long })), ["rtplus_artist_invalid"]);
+  assert.deepEqual(codes(small({ sequence: "0A,4A,0A" })), ["sequence_invalid"]);
+  assert.deepEqual(codes(small({ sequence: "nonsense" })), ["sequence_invalid"]);
+  assert.deepEqual(codes(small({ sequence: Array.from({ length: 33 }, () => "0A").join(",") })), ["sequence_invalid"]);
+  assert.deepEqual(codes(small({ sequence: "0A,2A,2A,0A,2A" })), []);
+  assert.deepEqual(codes(small({ sequence: "0A,2A,2A" })), ["sequence_needs_0a"]);
+});
+
+test("the preview marks the title and the artist, and says what a sequence leaves out", () => {
+  assert.deepEqual(radiotextParts(small(extra)).map((part) => [part.tag, part.text]),
+    [[null, "Now: "], ["title", "Blue Sky"], [null, " by "], ["artist", "The Waves"]]);
+  assert.deepEqual(radiotextParts(small()), []);
+  assert.deepEqual(contentGroups(small(extra)), ["1A", "2A", "3A", "10A", "11A", "15A"]);
+  assert.deepEqual(missingFromSequence(small(extra)), ["1A", "10A", "15A"]);
+  assert.deepEqual(missingFromSequence(small({ radiotext: "x" })), []);
 });

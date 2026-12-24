@@ -129,6 +129,7 @@ export function History({ active, token, language, texts }: { active: boolean; t
             </label>
             <button type="button" disabled={shown === null} onClick={() => shown !== null && download(shown)}>{t.csv}</button>
           </div>
+          <p className="nx-history-kept">{t.retention.replace("{hours}", String(index.retention_hours)).replace("{step}", String(index.step_s))}</p>
           {shown === null ? <p className="nx-empty">{texts.loading}</p> : shown.series.every((series) => series.points.length === 0) ? <p className="nx-empty">{t.emptyRange}</p> : (
             <div className="nx-charts">
               {shown.series.filter((series) => series.points.length > 0).map((series) => (

@@ -61,6 +61,7 @@ const help: HelpText = {
     rds: [
       "O editor trabalha neste navegador e não exige sessão para editar. «{rds.open}» lê um ficheiro .rds e «{rds.save}» descarrega as definições como station-PI.rds.",
       "Contém o código PI (quatro algarismos hexadecimais), o nome do programa (até 8 caracteres, fixo ou deslizante), RadioText (até 64), o tipo de programa, as marcas de trânsito e outras, as frequências alternativas, a hora e até 8 outras redes (EON).",
+      "O nome do tipo de programa, os códigos alargados de país e língua, o nome longo, o RadioText Plus (título e artista) e a sequência de grupos são opcionais. A pré-visualização desenha o que foi escrito; não é a leitura de um recetor.",
       "Os problemas são listados por baixo dos campos; guardar e enviar ficam desativados até serem resolvidos. Quando as definições estão certas, o editor lista os nomes enviados a um recetor.",
       "Para as enviar a um nó, inicie sessão como operador, técnico ou administrador, escolha o nó RDS (a lista tem todos os nós, não apenas os de RDS), assinale a confirmação e prima «{rds.sendRds}». A resposta do nó aparece em «{ops.orders}». O envio para um nó real não foi experimentado.",
       "O tipo de programa 31 é o alarme de emergência: os recetores reagem a ele.",
