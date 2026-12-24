@@ -17,6 +17,10 @@ Who serves the page decides how `/api` reaches the server: the development serve
 
 The themes, the selectors of theme and language, the panels, the list of alarms and the online badge are those of NEXUSWAVE-UI. `src/ui/` is a copy, so the console builds on its own: change them in NEXUSWAVE-UI and run `python tools/sync_ui.py` with both folders side by side. A test refuses a copy edited here (`src/ui/ui.lock.json`); `python tools/sync_ui.py --check` says whether the copy is behind.
 
+## History
+
+`views/History.tsx` reads `GET /api/v1/history` and `/api/v1/history/{node_id}` only while its area is shown, and draws one chart per reading (`views/historyChart.ts`); nothing is kept in the console.
+
 ## RDS editor
 
 `views/Rds.tsx` edits the RDS settings of a station and saves them as a file of the form described in `docs/RDS.md` of NEXUSWAVE-NODE-RDS. It applies the rules of the node; both read `tests/vectors/station.rds` in their tests. A signed in operator, technician or administrator can also send that text to an RDS node (`POST /api/v1/nodes/{node_id}/rds` of NEXUSWAVE-SERVER), after choosing the node and confirming; the answer of the node is listed with the other orders. Not tried with a real node.

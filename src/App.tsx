@@ -18,6 +18,7 @@ import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { Glance } from "./views/Glance";
+import { History } from "./views/History";
 import { NAV_TEXTS } from "./views/navText";
 import { AREAS, GATE_AREAS, Sidebar, type Area } from "./views/Sidebar";
 import { NodeOrders } from "./views/NodeOrders";
@@ -172,6 +173,9 @@ export function App() {
         <div key="status" className="nx-area" hidden={area !== "status"}>
           {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
           {gate ? null : <Overview nodes={nodes} state={nodesState} language={language} texts={texts} />}
+        </div>
+        <div key="history" className="nx-area" hidden={area !== "history"}>
+          {gate ? null : <History active={area === "history"} token={readWith} language={language} texts={texts} />}
         </div>
         <div key="alarms" className="nx-area" hidden={area !== "alarms"}>
           {gate ? null : <Alarms alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
