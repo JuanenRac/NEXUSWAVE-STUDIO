@@ -12,6 +12,9 @@ export interface Alarm {
   code: string;
   severity: Severity;
   acknowledged: boolean;
+  acknowledged_by?: string;
+  /** What raised it, as the sender wrote it. */
+  message?: string;
   since_ms: number;
 }
 
@@ -21,6 +24,8 @@ export interface HistoryEntry {
   severity: Severity;
   kind: (typeof KINDS)[number];
   at_ms: number;
+  /** Who acknowledged it. */
+  actor?: string;
 }
 
 export interface Alarms {
@@ -31,6 +36,7 @@ export interface Alarms {
 export const NO_ALARMS: Alarms = { active: [], history: [] };
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+const isText = (value: unknown): boolean => value === undefined || typeof value === "string";
 const isAlarmLike = (item: unknown): item is Record<string, unknown> =>
   isObject(item) && typeof item.node_id === "string" && typeof item.code === "string" && (SEVERITIES as readonly unknown[]).includes(item.severity);
 
@@ -40,9 +46,9 @@ export function parseAlarms(body: unknown): Alarms {
   const history = isObject(body) && Array.isArray(body.history) ? body.history : [];
   return {
     active: active.filter((item): item is Alarm & Record<string, unknown> =>
-      isAlarmLike(item) && typeof item.acknowledged === "boolean" && Number.isFinite(item.since_ms)),
+      isAlarmLike(item) && typeof item.acknowledged === "boolean" && Number.isFinite(item.since_ms) && isText(item.message) && isText(item.acknowledged_by)),
     history: history.filter((item): item is HistoryEntry & Record<string, unknown> =>
-      isAlarmLike(item) && (KINDS as readonly unknown[]).includes(item.kind) && Number.isFinite(item.at_ms)),
+      isAlarmLike(item) && (KINDS as readonly unknown[]).includes(item.kind) && Number.isFinite(item.at_ms) && isText(item.actor)),
   };
 }
 

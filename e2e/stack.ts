@@ -16,6 +16,8 @@ const server = resolve(process.env.NEXUSWAVE_SERVER_DIR || join(studio, "..", "N
 
 export interface Stack {
   url: string;
+  /** The API of the server itself, where the services of the installation connect. */
+  apiUrl: string;
   /** The administrator token of the server, to make the first account. */
   adminToken: string;
   stop: () => Promise<void>;
@@ -92,7 +94,7 @@ export async function startStack(extra: Record<string, string> = {}): Promise<St
     }
     await new Promise((done) => setTimeout(done, 100));
   }
-  return { url: `https://127.0.0.1:${webPort}`, adminToken, stop };
+  return { url: `https://127.0.0.1:${webPort}`, apiUrl: `http://127.0.0.1:${apiPort}`, adminToken, stop };
 }
 
 /** True when something accepts connections on the port. */
