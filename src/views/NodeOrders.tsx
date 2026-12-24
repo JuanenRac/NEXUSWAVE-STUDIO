@@ -62,7 +62,7 @@ export function NodeOrders({ nodes, session, language }: { nodes: NodeState[]; s
     return (
       <>
         {nodes.length === 0 ? <p>{t.noNodes}</p> : (
-          <fieldset>
+          <fieldset data-danger={needsConfirmation ? "true" : undefined}>
             <label>
               {t.node}
               <select value={nodeId} onChange={(event) => { setChosen(event.target.value); setConfirmed(false); }}>

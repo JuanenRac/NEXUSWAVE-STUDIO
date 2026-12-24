@@ -2,6 +2,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { randomBytes } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
+import { openArea } from "../areas";
 import { startStack, type Stack } from "../stack";
 
 const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
@@ -27,6 +28,7 @@ test.afterAll(async () => {
 
 async function signIn(page: Page) {
   await page.goto(stack.url);
+  await openArea(page, "accounts");
   const form = page.locator("form", { has: page.locator('input[name="name"]') });
   await form.getByLabel("Name").fill("boss");
   await form.getByLabel("Password").fill(PASSWORD);
@@ -36,6 +38,7 @@ async function signIn(page: Page) {
 
 test("a leg of the simulated chain is chosen by hand and returned to automatic", async ({ page }) => {
   await signIn(page);
+  await openArea(page, "chain");
   const chain = page.getByRole("region", { name: "Main and backup chain" });
   await expect(chain.getByRole("heading", { name: "program-sim" })).toBeVisible(slow);
   await chain.getByRole("button", { name: "Use the backup leg" }).click();
@@ -47,6 +50,7 @@ test("a leg of the simulated chain is chosen by hand and returned to automatic",
 
 test("an order without a broker says that nothing was sent, and no transmitter can be started", async ({ page }) => {
   await signIn(page);
+  await openArea(page, "orders");
   const orders = page.getByRole("region", { name: "Node orders" });
   await expect(orders.getByLabel("Node")).toHaveValue("mpx-e2e", slow);
   await expect(orders.getByRole("option", { name: "Start the transmitter" })).toHaveCount(0);

@@ -3,6 +3,7 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { openArea } from "../areas";
 import { startStack, type Stack } from "../stack";
 
 const themes = JSON.parse(readFileSync(new URL("../../src/ui/theme/themes.json", import.meta.url), "utf8")) as { id: string; colors: { bg: string } }[];
@@ -33,22 +34,32 @@ const overflow = (page: Page) => page.evaluate((width) => {
   return `${document.documentElement.scrollWidth - width}px: ${out.slice(0, 3).map((element) => element.outerHTML.slice(0, 120)).join(" | ")}`;
 }, page.viewportSize()!.width);
 
+const AREAS = ["status", "alarms", "chain", "automation", "rds", "accounts", "updates", "system", "help", "orders"] as const;
+
 async function signInAndOpenAll(page: Page) {
   await page.goto(stack.url);
+  await openArea(page, "accounts");
   await page.locator('input[name="name"]').fill("boss");
   await page.locator('form:has(input[name="name"]) input[name="password"]').fill(PASSWORD);
   await page.locator('form:has(input[name="name"]) button[type="submit"]').click();
   await expect(page.locator("tbody tr").first()).toBeVisible();
+  await openArea(page, "chain");
   await expect(page.locator(".nx-chain-node").first()).toBeVisible();
-  const closed = page.locator("section > button[aria-expanded=false]");
-  // Checked after each one: a panel that widens a phone page is named here, instead of the next button being out of reach.
-  while ((await closed.count()) > 0) {
-    const panel = await closed.first().getAttribute("aria-describedby");
-    await closed.first().click();
-    expect(await overflow(page), `after opening ${panel}`).toBe("");
+  for (const area of AREAS) {
+    await openArea(page, area);
+    const closed = page.locator(".nx-area:not([hidden]) section > button[aria-expanded=false]");
+    // Checked after each one: a panel that widens a phone page is named here, instead of the next button being out of reach.
+    while ((await closed.count()) > 0) {
+      const panel = await closed.first().getAttribute("aria-describedby");
+      await closed.first().click();
+      expect(await overflow(page), `after opening ${panel}`).toBe("");
+    }
+    expect(await overflow(page), `area ${area}`).toBe("");
   }
+  await openArea(page, "updates");
   await expect(page.locator('select[name="component"]')).toBeVisible();
   // The editor of the schedule is the widest form of the page.
+  await openArea(page, "automation");
   await page.locator("section[aria-labelledby=automation-title] > button").click();
   await expect(page.locator('section[aria-labelledby=automation-title] input[type="time"], section[aria-labelledby=automation-title] fieldset').first()).toBeVisible();
 }
@@ -80,6 +91,19 @@ test("each of the eight languages is shown, said to the browser and kept", async
   await expect(picker).toHaveValue("pt");
 });
 
+test("a first visit is dark, whatever the system, and the menu shows one area at a time", async ({ browser }) => {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, locale: "en-US", colorScheme: "light" });
+  const page = await context.newPage();
+  await page.goto(stack.url);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "nexuswave");
+  await openArea(page, "help");
+  await expect(page.locator(".nx-area:not([hidden])")).toHaveCount(1);
+  await expect(page.locator('nav button[aria-current="page"]')).toHaveAttribute("data-area", "help");
+  // Orders to equipment are not offered before signing in.
+  await expect(page.locator('nav button[data-area="orders"]')).toHaveCount(0);
+  await context.close();
+});
+
 test("the language of the browser is the one of a first visit", async ({ browser }) => {
   const context = await browser.newContext({ ignoreHTTPSErrors: true, locale: "ja-JP" });
   const page = await context.newPage();
@@ -106,7 +130,10 @@ for (const [label, options] of [
     await signInAndOpenAll(page);
     for (const language of LANGUAGES) {
       await page.locator("header select").first().selectOption(language);
-      expect(await overflow(page), `signed in, ${language}`).toBe("");
+      for (const area of AREAS) {
+        await openArea(page, area);
+        expect(await overflow(page), `signed in, ${area}, ${language}`).toBe("");
+      }
     }
     await context.close();
   });

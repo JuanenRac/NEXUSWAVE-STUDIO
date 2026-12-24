@@ -75,7 +75,6 @@ li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bo
 input, select, code { max-width: 100%; overflow-wrap: anywhere; }
 .nx-panel fieldset { min-width: 0; }
 
-/* The help of a section, and the topics of the help panel. In the header it takes a line of its own. */
+/* The help of a section, and the topics of the help panel. */
 .nx-help { margin: 0.5rem 0; min-width: 0; overflow-wrap: anywhere; }
 .nx-help summary { cursor: pointer; }
-header .nx-help { flex: 1 0 100%; }

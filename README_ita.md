@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Test | 127 (`node --test`, Playwright) |
+| Test | 128 (`node --test`, Playwright) |
 
 ## Panoramica
 
@@ -46,22 +46,40 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 ## Schermate
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="Console in tema scuro: elenco dei nodi e catena audio. Dati simulati: la catena simulata del server e gli heartbeat di NEXUSWAVE-TEST." width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="Console con il menu per aree e le letture a colpo d'occhio, tema scuro (predefinito). Dati simulati: la catena simulata del server e gli heartbeat di NEXUSWAVE-TEST." width="80%">
 </p>
 
-<p align="center"><em>Console in tema scuro: elenco dei nodi e catena audio. Dati simulati: la catena simulata del server e gli heartbeat di NEXUSWAVE-TEST.</em></p>
+<p align="center"><em>Console con il menu per aree e le letture a colpo d'occhio, tema scuro (predefinito). Dati simulati: la catena simulata del server e gli heartbeat di NEXUSWAVE-TEST.</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="La stessa schermata in tema chiaro, con dati simulati." width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="La stessa schermata in tema chiaro, scelto nell'intestazione, con dati simulati." width="80%">
 </p>
 
-<p align="center"><em>La stessa schermata in tema chiaro, con dati simulati.</em></p>
+<p align="center"><em>La stessa schermata in tema chiaro, scelto nell'intestazione, con dati simulati.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="Alla larghezza di un telefono, con dati simulati." width="40%">
 </p>
 
 <p align="center"><em>Alla larghezza di un telefono, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="L'area della catena audio: ogni nodo e la catena principale e di riserva, simulate." width="70%">
+</p>
+
+<p align="center"><em>L'area della catena audio: ogni nodo e la catena principale e di riserva, simulate.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="L'area dell'automazione, con livelli simulati. Sceglie solo una sorgente e un profilo." width="70%">
+</p>
+
+<p align="center"><em>L'area dell'automazione, con livelli simulati. Sceglie solo una sorgente e un profilo.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="Gli ordini ai nodi, in un gruppo a parte in fondo al menu. L'avvio di un trasmettitore non è offerto." width="70%">
+</p>
+
+<p align="center"><em>Gli ordini ai nodi, in un gruppo a parte in fondo al menu. L'avvio di un trasmettitore non è offerto.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti." width="70%">

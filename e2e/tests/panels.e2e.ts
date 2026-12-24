@@ -2,6 +2,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { expect, test, type Page } from "@playwright/test";
 import { randomBytes } from "node:crypto";
+import { openArea } from "../areas";
 import { startStack, type Stack } from "../stack";
 
 const PASSWORD = `Run-${randomBytes(12).toString("hex")}-phrase`;
@@ -22,6 +23,7 @@ test.afterAll(async () => {
 
 async function signIn(page: Page) {
   await page.goto(stack.url);
+  await openArea(page, "accounts");
   const form = page.locator("form", { has: page.locator('input[name="name"]') });
   await form.getByLabel("Name").fill("boss");
   await form.getByLabel("Password").fill(PASSWORD);
@@ -31,8 +33,10 @@ async function signIn(page: Page) {
 
 test("alarms are read and a source is chosen by hand, released and the schedule saved", async ({ page }) => {
   await signIn(page);
+  await openArea(page, "alarms");
   await expect(page.getByRole("region", { name: "Alarms" })).toHaveAttribute("aria-busy", "false", slow);
 
+  await openArea(page, "automation");
   const automation = page.getByRole("region", { name: "Automation", exact: true });
   await expect(automation.getByText("It only selects a source and a profile. It never switches RF on.")).toBeVisible(slow);
   const why = automation.getByRole("definition").filter({ hasText: /^Chosen by hand$/ });
@@ -51,6 +55,7 @@ test("alarms are read and a source is chosen by hand, released and the schedule 
 
 test("the RDS editor checks what is typed", async ({ page }) => {
   await signIn(page);
+  await openArea(page, "rds");
   const rds = page.getByRole("region", { name: "RDS editor" });
   await rds.getByRole("button", { name: "Show" }).click();
   const invalid = rds.getByText("PI must be four hexadecimal digits and not begin with 0.");
@@ -62,6 +67,7 @@ test("the RDS editor checks what is typed", async ({ page }) => {
 
 test("the system panel shows the server and its log, and help says the version", async ({ page }) => {
   await signIn(page);
+  await openArea(page, "system");
   const system = page.getByRole("region", { name: "System", exact: true });
   await system.getByRole("button", { name: "Show", exact: true }).click();
   // A signed in administrator is not asked for the token.
@@ -70,6 +76,7 @@ test("the system panel shows the server and its log, and help says the version",
   await system.getByRole("button", { name: "Show the log" }).click();
   await expect(system.getByRole("heading", { name: "Server log" })).toBeVisible();
 
+  await openArea(page, "help");
   const help = page.getByRole("region", { name: "Help and about" });
   await help.getByRole("button", { name: "Show" }).click();
   await expect(help.getByText(/^Studio version: \d/)).toBeVisible();
@@ -82,6 +89,7 @@ test("the system panel shows the server and its log, and help says the version",
   await expect(help.getByRole("status")).toHaveText("No help topic has all those words.");
 
   // Each section has its own help, written only while it is open.
+  await openArea(page, "system");
   await system.getByText("Help for this section").click();
   await expect(system.getByText(/^For a signed in administrator or technician/)).toBeVisible();
 });

@@ -81,20 +81,21 @@ test("following the system paints the brand theme, or high contrast when it is a
 
 test("the choice is remembered, and only the name of a theme is ever stored", () => {
   const store = mem();
-  assert.equal(loadChoice(store), SYSTEM);
+  assert.equal(loadChoice(store), "nexuswave");
+  assert.equal(loadChoice(store, true), SYSTEM);
   saveChoice("ocean-light", store);
   assert.equal(loadChoice(store), "ocean-light");
   saveChoice("not-a-theme", store);
   assert.deepEqual(store.data, { [THEME_KEY]: "ocean-light" });
-  assert.equal(loadChoice(mem({ [THEME_KEY]: "not-a-theme" })), SYSTEM);
+  assert.equal(loadChoice(mem({ [THEME_KEY]: "not-a-theme" })), "nexuswave");
   assert.ok(!isChoice(null));
 });
 
 test("a browser without storage still works", () => {
   const broken: Store = { getItem: () => { throw new Error("denied"); }, setItem: () => { throw new Error("full"); } };
-  assert.equal(loadChoice(broken), SYSTEM);
+  assert.equal(loadChoice(broken), "nexuswave");
   assert.doesNotThrow(() => saveChoice("amber", broken));
-  assert.equal(loadChoice(null), SYSTEM);
+  assert.equal(loadChoice(null), "nexuswave");
 });
 
 test("the picker has every text in the eight languages and no two themes share a name", () => {

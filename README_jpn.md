@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| テスト | 127 (`node --test`, Playwright) |
+| テスト | 128 (`node --test`, Playwright) |
 
 ## 概要
 
@@ -46,22 +46,40 @@ NEXUSWAVEは、アナログFM放送を生成、処理、配信、監視、制御
 ## スクリーンショット
 
 <p align="center">
-  <img src="docs/screenshots/studio-dark.png" alt="ダークテーマのコンソール。ノード一覧とオーディオチェーン。データは模擬です（サーバーの模擬チェーンと NEXUSWAVE-TEST のハートビート）。" width="80%">
+  <img src="docs/screenshots/studio-dark.png" alt="分野別メニューと主要な値の一覧を備えたコンソール。ダークテーマ（既定）。データは模擬です（サーバーの模擬チェーンと NEXUSWAVE-TEST のハートビート）。" width="80%">
 </p>
 
-<p align="center"><em>ダークテーマのコンソール。ノード一覧とオーディオチェーン。データは模擬です（サーバーの模擬チェーンと NEXUSWAVE-TEST のハートビート）。</em></p>
+<p align="center"><em>分野別メニューと主要な値の一覧を備えたコンソール。ダークテーマ（既定）。データは模擬です（サーバーの模擬チェーンと NEXUSWAVE-TEST のハートビート）。</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/studio-light.png" alt="同じ画面のライトテーマ（模擬データ）。" width="80%">
+  <img src="docs/screenshots/studio-light.png" alt="ヘッダーで選んだライトテーマの同じ画面（模擬データ）。" width="80%">
 </p>
 
-<p align="center"><em>同じ画面のライトテーマ（模擬データ）。</em></p>
+<p align="center"><em>ヘッダーで選んだライトテーマの同じ画面（模擬データ）。</em></p>
 
 <p align="center">
   <img src="docs/screenshots/studio-phone.png" alt="スマートフォンの幅での表示（模擬データ）。" width="40%">
 </p>
 
 <p align="center"><em>スマートフォンの幅での表示（模擬データ）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-chain.png" alt="オーディオチェーンの画面。各ノードと主系・予備系（模擬）。" width="70%">
+</p>
+
+<p align="center"><em>オーディオチェーンの画面。各ノードと主系・予備系（模擬）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-automation.png" alt="自動化の画面（レベルは模擬）。音源とプロファイルを選ぶだけです。" width="70%">
+</p>
+
+<p align="center"><em>自動化の画面（レベルは模擬）。音源とプロファイルを選ぶだけです。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-orders.png" alt="ノードへの指示はメニュー末尾の独立したグループにあります。送信機の起動は提供しません。" width="70%">
+</p>
+
+<p align="center"><em>ノードへの指示はメニュー末尾の独立したグループにあります。送信機の起動は提供しません。</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="撮影用に作成した管理者でサインインした、アカウント、バックアップ、監査ログ。ログの時刻は隠しています。" width="70%">

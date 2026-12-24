@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./ui/components.css";
 import "./tokens.css";
+import "./design.css";
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>

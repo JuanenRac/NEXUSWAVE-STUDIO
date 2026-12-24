@@ -15,6 +15,10 @@ const help: HelpText = {
       "Nodi, catena audio, allarmi, catene e automazione vengono richiesti di nuovo ogni {refresh} secondi.",
       "I valori indicati come simulati non sono stati misurati su apparecchi reali. Questo software non è stato validato su apparecchi reali.",
     ],
+    glance: [
+      "Le letture che contano, di tutte le sezioni, in un solo posto: nodi, allarmi attivi, livello, deriva dell'orologio, pacchetti persi, limitatore di picco e RDS di ogni nodo della catena, il ramo in uso e la sorgente e il profilo dell'automazione.",
+      "Un trattino significa che nulla ha segnalato quel valore. Un valore indicato come simulato non è stato misurato su apparecchi reali.",
+    ],
     nodes: [
       "Elenca ogni nodo segnalato dal server, con «{t.online}» o «{t.offline}».",
       "«{t.noNodes}» significa che il server risponde ma nessun nodo gli ha inviato nulla. «{t.noServer}» significa che la console non raggiunge il server.",

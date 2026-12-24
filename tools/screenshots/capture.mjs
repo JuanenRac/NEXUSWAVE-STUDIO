@@ -86,6 +86,13 @@ async function pages() {
     await page.screenshot({ path: resolve(output, `theme-${id}.png`) });
   }
   await theme.selectOption("nexuswave");
+  const open = (area) => page.locator(`nav button[data-area="${area}"]`).click();
+  for (const area of ["chain", "automation", "orders"]) {
+    await open(area);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: resolve(output, `area-${area}.png`), fullPage: true });
+  }
+  await open("accounts");
 
   const accounts = page.locator("section", { has: page.getByRole("heading", { name: "Accounts", exact: true }) });
   const updates = page.locator("section", { has: page.getByRole("heading", { name: "Updates", exact: true }) });
@@ -118,6 +125,7 @@ async function pages() {
   await codes.waitFor();
   await picture("two-factor-recovery-codes", codes, codes.locator("li code"));
 
+  await open("updates");
   await updates.getByRole("button", { name: "Show" }).click();
   await updates.getByRole("button", { name: "Check" }).first().click();
   await updates.locator('input[name="confirm"]').waitFor();
@@ -145,6 +153,8 @@ try {
     const context = await browser.newContext({ viewport: { width: shot.width, height: 700 }, colorScheme: shot.scheme, locale: "en-GB", deviceScaleFactor: shot.width < 500 ? 2 : 1 });
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/");
+    // The console is dark until a theme is chosen.
+    if (shot.scheme === "light") await page.locator("header select").nth(1).selectOption("nexuswave-light");
     await page.getByRole("heading", { name: "ip-mpx-sim" }).waitFor();
     await page.locator("li", { hasText: "Online" }).nth(1).waitFor();
     await page.screenshot({ path: resolve(output, shot.file), fullPage: true });

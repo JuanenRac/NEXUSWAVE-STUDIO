@@ -4,9 +4,10 @@ The pictures in `docs/screenshots/` are taken from the running software: the bui
 
 | File | What it shows |
 |---|---|
-| `studio-dark.png` | Node list and audio chain, dark look |
+| `studio-dark.png` | Menu and readings at a glance, dark look (the default) |
 | `studio-light.png` | The same, light look |
 | `studio-phone.png` | The same at the width of a phone |
+| `area-chain.png`, `area-automation.png`, `area-orders.png` | The areas of the audio chain, the automation and the node orders |
 | `accounts.png` | Accounts, backup and audit log of an administrator; the times of the log covered |
 | `two-factor-setup.png` | Turning on the second factor; the QR code and the secret covered |
 | `two-factor-recovery-codes.png` | The recovery codes, covered |

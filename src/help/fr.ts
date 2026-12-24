@@ -15,6 +15,10 @@ const help: HelpText = {
       "Les nœuds, la chaîne audio, les alarmes, les chaînes et l'automatisation sont redemandés toutes les {refresh} secondes.",
       "Les valeurs marquées comme simulées n'ont pas été mesurées sur du matériel réel. Ce logiciel n'a pas été validé sur du matériel réel.",
     ],
+    glance: [
+      "Les mesures qui comptent, de toutes les sections, au même endroit : nœuds, alarmes actives, niveau, dérive d'horloge, paquets perdus, limiteur de crêtes et RDS de chaque nœud de la chaîne, la voie utilisée ainsi que la source et le profil de l'automatisation.",
+      "Un tiret signifie que rien n'a signalé cette valeur. Une valeur marquée comme simulée n'a pas été mesurée sur un équipement réel.",
+    ],
     nodes: [
       "Liste chaque nœud signalé par le serveur, avec « {t.online} » ou « {t.offline} ».",
       "« {t.noNodes} » signifie que le serveur répond mais qu'aucun nœud ne lui a rien envoyé. « {t.noServer} » signifie que la console n'atteint pas le serveur.",

@@ -9,7 +9,7 @@ import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/
 import { fetchRedundancy, NO_REDUNDANCY } from "./api/redundancy";
 import { refreshInterval } from "./config";
 import { PanelHelp } from "./help/PanelHelp";
-import { failureState, type LoadState } from "./loadState";
+import { failureState, STATE_TEXT, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { loadLanguage, saveLanguage } from "./theme/store";
 import { About } from "./views/About";
@@ -17,6 +17,9 @@ import { Alarms } from "./views/Alarms";
 import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
+import { Glance } from "./views/Glance";
+import { NAV_TEXTS } from "./views/navText";
+import { AREAS, GATE_AREAS, Sidebar, type Area } from "./views/Sidebar";
 import { NodeOrders } from "./views/NodeOrders";
 import { ThemePicker } from "./theme/ThemePicker";
 import { LanguagePicker } from "./ui/components/LanguagePicker";
@@ -127,39 +130,88 @@ export function App() {
     };
   }, [readWith]);
 
+  const online = nodes.filter((node) => node.online).length;
+  const simulated = chain.simulated || redundancy.simulated || automation.state?.simulated === true;
+  // Signing in comes first: until then only what needs no server is offered.
+  const areas: readonly Area[] = gate ? GATE_AREAS : AREAS;
+  const [chosenArea, setArea] = useState<Area>("status");
+  const area = areas.includes(chosenArea) ? chosenArea : areas[0];
+  const nav = NAV_TEXTS[language];
+
   return (
-    <main>
+    <div className="nx-shell">
+      <Sidebar language={language} areas={areas} area={area} onChoose={setArea} />
       <header>
-        <h1 className="nx-title">NEXUSWAVE Studio</h1>
-        <LanguagePicker label={texts.language} language={language} onChange={(next) => {
-            saveLanguage(next);
-            setLanguage(next);
-          }} />
-        <ThemePicker language={language} />
-        <PanelHelp topic="start" language={language} />
+        <div className="nx-status">
+          {gate ? null : (
+            <>
+              <span className="nx-chip" role="status" data-testid="connection" data-state={nodesState === "ready" ? "ok" : "warn"}>
+                {nodesState === "ready" ? nav.connected : texts[STATE_TEXT[nodesState]]}
+              </span>
+              <span className="nx-chip" data-testid="nodes-online">{nav.nodesOnline}: {nodesState === "ready" ? `${online} / ${nodes.length}` : "\u2014"}</span>
+              <button type="button" className="nx-chip" data-testid="alarm-count" data-state={alarms.active.length > 0 ? "warn" : undefined} onClick={() => setArea("alarms")}>
+                {nav.alarmsCount}: {alarmsState === "ready" ? alarms.active.length : "\u2014"}
+              </button>
+              {simulated ? <span className="nx-chip" data-state="sim">{nav.simulated}</span> : null}
+              {session === null ? null : <span className="nx-chip" data-testid="user">{session.name}</span>}
+            </>
+          )}
+        </div>
+        <div className="nx-tools">
+          <LanguagePicker label={texts.language} language={language} onChange={(next) => {
+              saveLanguage(next);
+              setLanguage(next);
+            }} />
+          <ThemePicker language={language} />
+        </div>
       </header>
-      {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
-      {token !== null ? <ReadToken key="token" inUse onChange={useReadToken} texts={texts} /> : null}
-      {gate ? null : <Overview key="overview" nodes={nodes} state={nodesState} language={language} texts={texts} />}
-      {gate ? null : <Alarms key="alarms" alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
-      {gate ? null : <Chain key="chain" chain={chain} state={chainState} language={language} texts={texts} />}
-      {gate ? null : <Redundancy key="redundancy" data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
-      {gate ? null : <NodeOrders key="orders" nodes={nodes} session={session} language={language} />}
-      {gate ? null : <Automation key="automation" data={automation} state={automationState} session={session} language={language} texts={texts} />}
-      {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
-      <Rds key="rds" language={language} nodes={nodes} session={session} />
-      {/* Keyed: it keeps what was typed and its messages when the rest of the page appears around it. */}
-      <Accounts key="accounts" language={language} session={session} onSession={setSession} required={gate} />
-      {gate ? (
-        <details key="read-token" open={tried}>
-          <summary>{texts.haveReadToken}</summary>
-          {tried ? <p role="alert">{texts.unauthorized}</p> : null}
-          <ReadToken inUse={false} onChange={useReadToken} texts={texts} />
-        </details>
-      ) : null}
-      {gate ? null : <Updates key="updates" language={language} texts={texts} session={session} />}
-      {gate ? null : <System key="system" language={language} session={session} />}
-      <About key="about" language={language} />
-    </main>
+      <main>
+        <PanelHelp topic="start" language={language} />
+        {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
+        {/* Every section stays mounted and only the chosen one is shown: what was typed or opened is not lost. */}
+        <div key="status" className="nx-area" hidden={area !== "status"}>
+          {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
+          {gate ? null : <Overview nodes={nodes} state={nodesState} language={language} texts={texts} />}
+        </div>
+        <div key="alarms" className="nx-area" hidden={area !== "alarms"}>
+          {gate ? null : <Alarms alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
+        </div>
+        <div key="chain" className="nx-area" hidden={area !== "chain"}>
+          {gate ? null : <Chain chain={chain} state={chainState} language={language} texts={texts} />}
+          {gate ? null : <Redundancy data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
+        </div>
+        <div key="automation" className="nx-area" hidden={area !== "automation"}>
+          {gate ? null : <Automation data={automation} state={automationState} session={session} language={language} texts={texts} />}
+        </div>
+        {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
+        <div key="rds" className="nx-area" hidden={area !== "rds"}>
+          <Rds language={language} nodes={nodes} session={session} />
+        </div>
+        <div key="accounts" className="nx-area" hidden={area !== "accounts"}>
+          {token !== null ? <ReadToken key="token" inUse onChange={useReadToken} texts={texts} /> : null}
+          <Accounts key="accounts" language={language} session={session} onSession={setSession} required={gate} />
+          {gate ? (
+            <details key="read-token" open={tried}>
+              <summary>{texts.haveReadToken}</summary>
+              {tried ? <p role="alert">{texts.unauthorized}</p> : null}
+              <ReadToken inUse={false} onChange={useReadToken} texts={texts} />
+            </details>
+          ) : null}
+        </div>
+        <div key="updates" className="nx-area" hidden={area !== "updates"}>
+          {gate ? null : <Updates language={language} texts={texts} session={session} />}
+        </div>
+        <div key="system" className="nx-area" hidden={area !== "system"}>
+          {gate ? null : <System language={language} session={session} />}
+        </div>
+        <div key="help" className="nx-area" hidden={area !== "help"}>
+          <About language={language} />
+        </div>
+        {/* Orders to equipment are kept apart from the rest, at the end of the menu. */}
+        <div key="orders" className="nx-area" hidden={area !== "orders"}>
+          {gate ? null : <NodeOrders nodes={nodes} session={session} language={language} />}
+        </div>
+      </main>
+    </div>
   );
 }
