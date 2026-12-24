@@ -37,6 +37,7 @@ const help: HelpText = {
       "Por cada nó da cadeia de áudio: nível em dBFS, desvio do relógio em ppm, pacotes RTP recebidos, perdidos e reordenados, limitador de picos e PI e PS do RDS.",
       "O limitador de picos está em «{t.limiterActive}» quando está a reduzir picos, em «{t.limiterIdle}» quando está ligado mas não é preciso, ou em «{t.limiterOff}».",
       "Esta secção apenas mostra. Aqui nada se ajusta.",
+      "Os medidores de nível mostram o pico e o RMS da entrada, e o desvio, o piloto e o RDS do sinal composto, quando o nó os envia: zonas verde, âmbar e vermelha e pico retido. Um nó sem leituras diz isso, e os valores calculados são marcados como simulados.",
     ],
     redundancy: [
       "Mostra qual o ramo escolhido, principal ou de reserva, se a escolha é automática ou manual, a última comutação e o estado de cada ramo com os motivos.",

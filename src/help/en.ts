@@ -38,6 +38,7 @@ const help: HelpText = {
       "For each node of the audio chain: level in dBFS, clock drift in ppm, RTP packets received, lost and reordered, peak limiter and RDS PI and PS.",
       "The peak limiter is \"{t.limiterActive}\" when it is reducing peaks, \"{t.limiterIdle}\" when it is on but not needed, or \"{t.limiterOff}\".",
       "This section only shows. Nothing is set here.",
+      "The level meters show peak and RMS of the input, and deviation, pilot and RDS of the composite, when the node reports them: green, amber and red zones and a held peak. A node without readings says so, and computed values are marked as simulated.",
     ],
     redundancy: [
       "Shows which leg is selected, main or backup, whether the choice is automatic or by hand, the last switch and the health of each leg with its reasons.",

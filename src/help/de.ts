@@ -37,6 +37,7 @@ const help: HelpText = {
       "Je Knoten der Audiokette: Pegel in dBFS, Taktabweichung in ppm, empfangene, verlorene und vertauschte RTP-Pakete, Spitzenbegrenzer sowie RDS PI und PS.",
       "Der Spitzenbegrenzer steht auf „{t.limiterActive}“, wenn er Spitzen verringert, auf „{t.limiterIdle}“, wenn er eingeschaltet ist, aber nicht gebraucht wird, oder auf „{t.limiterOff}“.",
       "Dieser Abschnitt zeigt nur an. Hier wird nichts eingestellt.",
+      "Die Pegelanzeigen zeigen Spitze und Effektivwert des Eingangs sowie Hub, Pilotton und RDS des Multiplexsignals, wenn der Knoten sie meldet: grüne, gelbe und rote Bereiche und gehaltene Spitze. Ein Knoten ohne Messwerte sagt das, und berechnete Werte sind als simuliert gekennzeichnet.",
     ],
     redundancy: [
       "Zeigt, welcher Zweig gewählt ist, Haupt oder Reserve, ob die Wahl automatisch oder von Hand ist, die letzte Umschaltung und den Zustand jedes Zweigs mit Gründen.",

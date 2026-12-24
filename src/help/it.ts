@@ -37,6 +37,7 @@ const help: HelpText = {
       "Per ogni nodo della catena audio: livello in dBFS, deriva dell'orologio in ppm, pacchetti RTP ricevuti, persi e riordinati, limitatore di picco e PI e PS dell'RDS.",
       "Il limitatore di picco è su «{t.limiterActive}» quando sta riducendo i picchi, su «{t.limiterIdle}» quando è inserito ma non serve, oppure su «{t.limiterOff}».",
       "Questa sezione mostra soltanto. Qui non si regola nulla.",
+      "Gli indicatori di livello mostrano picco e RMS dell'ingresso, e deviazione, pilota e RDS del segnale composito, quando il nodo li invia: zone verde, ambra e rossa e picco mantenuto. Un nodo senza letture lo dice, e i valori calcolati sono segnati come simulati.",
     ],
     redundancy: [
       "Mostra quale ramo è scelto, principale o di riserva, se la scelta è automatica o manuale, l'ultima commutazione e lo stato di ogni ramo con i motivi.",
