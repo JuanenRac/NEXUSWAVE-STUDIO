@@ -55,8 +55,22 @@ const help: HelpText = {
       "Mostra a fonte e o perfil escolhidos agora, o motivo (predefinido, programação, reserva por silêncio ou escolha manual) e a hora usada pela programação. Apenas escolhe uma fonte e um perfil; nunca liga a RF. Se o servidor tiver a automatização desligada, a secção diz «{auto.off}»",
       "Um operador, técnico ou administrador com sessão iniciada pode escolher à mão: fonte, perfil e «{auto.select}». Indique um número de minutos, ou deixe vazio para manter a escolha até «{auto.release}».",
       "«{auto.calendar}» mostra o que está programado em cada dia da semana e em datas únicas.",
-      "Um técnico ou administrador tem «{auto.edit}»: fuso horário, fontes, perfis, o que se ouve quando nada está programado, entradas semanais ou com data e a reserva por silêncio (nível em dBFS, tempos em milissegundos e fonte de reserva). «{auto.save}» envia-a ao servidor, que a verifica. Se outra pessoa tiver alterado a programação entretanto, cancele e edite de novo.",
+      "Um técnico ou administrador tem «{auto.edit}»: fuso horário, fontes, perfis, o que se ouve quando nada está programado, entradas semanais ou com data. «{auto.save}» envia-a ao servidor, que a verifica. Se outra pessoa tiver alterado a programação entretanto, cancele e edite de novo.",
       "«{auto.history}» lista as últimas 20 alterações.",
+      "A comutação por silêncio está na página «{air.title}».",
+    ],
+    silence: [
+      "Mostra o que está no ar (fonte, perfil e motivo) e se a comutação por silêncio está ligada. Está desligada até um técnico ou administrador a ligar. Apenas escolhe uma fonte; nunca liga a RF.",
+      "Com a comutação ligada, quando a fonte programada fica abaixo do nível durante o tempo indicado, é escolhida a fonte de reserva, e volta após o mesmo tempo de som. Uma fonte escolhida à mão é respeitada. «{auto.save}» envia as definições ao servidor.",
+      "Precisa da automatização do servidor. Hoje os seus níveis vêm apenas da simulação e aparecem marcados como simulados.",
+    ],
+    emission: [
+      "Uma linha por cada período com a mesma fonte, perfil e motivo: início, fim, duração e, se foi escolhido à mão, quem o fez. Escolha o intervalo; «{air.csv}» guarda as linhas mostradas.",
+      "«{air.interrupted}» significa que o servidor parou durante o período: o seu fim é a última escrita. Os períodos simulados dizem-no; não são registo de uma emissão real.",
+    ],
+    retention: [
+      "Durante quanto tempo o servidor guarda as leituras mostradas em «{history.title}». De fábrica, 24 horas. Um técnico ou administrador pode alterá-lo, até ao que couber no espaço livre em disco e na memória do servidor.",
+      "Um tempo menor apaga as leituras mais antigas, após confirmação. 0 desativa o histórico.",
     ],
     rds: [
       "O editor trabalha neste navegador e não exige sessão para editar. «{rds.open}» lê um ficheiro .rds e «{rds.save}» descarrega as definições como station-PI.rds.",

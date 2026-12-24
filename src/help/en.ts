@@ -56,8 +56,22 @@ const help: HelpText = {
       "Shows the source and the profile selected now, why (default, schedule, silence fallback or chosen by hand) and the time the schedule uses. It only selects a source and a profile; it never switches RF on. If the server has automation off, the section says \"{auto.off}\"",
       "A signed in operator, technician or administrator can choose by hand: source, profile and \"{auto.select}\". Give a number of minutes, or leave it empty to keep the choice until \"{auto.release}\".",
       "\"{auto.calendar}\" shows what is scheduled on each day of the week and on single dates.",
-      "A technician or administrator has \"{auto.edit}\": time zone, sources, profiles, what plays when nothing is scheduled, weekly or dated entries, and the silence fallback (level in dBFS, times in milliseconds and reserve source). \"{auto.save}\" sends it to the server, which checks it. If somebody else changed the schedule meanwhile, cancel and edit again.",
+      "A technician or administrator has \"{auto.edit}\": time zone, sources, profiles, what plays when nothing is scheduled, weekly or dated entries. \"{auto.save}\" sends it to the server, which checks it. If somebody else changed the schedule meanwhile, cancel and edit again.",
       "\"{auto.history}\" lists the last 20 changes.",
+      "The silence switch is on the \"{air.title}\" page.",
+    ],
+    silence: [
+      "Shows what is on air (source, profile and why) and whether the silence switch is on. It is off until a technician or administrator switches it on. It only selects a source; it never switches RF on.",
+      "With the switch on, when the source of the schedule stays below the level for the time given, the reserve source is selected, and it goes back after that much sound again. A source chosen by hand is not overruled. \"{auto.save}\" sends the settings to the server.",
+      "It needs the automation of the server. Today its levels come from the simulation only, and are marked as simulated.",
+    ],
+    emission: [
+      "One line for each period with the same source, profile and reason: start, end, duration and, for a choice by hand, who made it. Choose the time range; \"{air.csv}\" saves the lines shown.",
+      "\"{air.interrupted}\" means the server stopped during the period: its end is the last time it was written. Simulated periods say so; they are no record of a real broadcast.",
+    ],
+    retention: [
+      "How long the server keeps the readings shown under \"{history.title}\". It starts at 24 hours. A technician or administrator can change it, up to what fits in the free disk space and the memory of the server.",
+      "A shorter time deletes the older readings, after asking. 0 switches the history off.",
     ],
     rds: [
       "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",

@@ -18,6 +18,7 @@ export const SPANS = [
   { id: "6h", label: "6 h", ms: 21_600_000 },
   { id: "24h", label: "24 h", ms: 86_400_000 },
   { id: "7d", label: "7 d", ms: 604_800_000 },
+  { id: "30d", label: "30 d", ms: 2_592_000_000 },
 ] as const;
 
 const DASH = "\u2014";

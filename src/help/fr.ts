@@ -55,8 +55,22 @@ const help: HelpText = {
       "Montre la source et le profil choisis maintenant, pourquoi (par défaut, programmation, secours sur silence ou choix manuel) et l'heure utilisée par la programmation. Elle choisit seulement une source et un profil ; elle n'active jamais la RF. Si le serveur a l'automatisation coupée, la section indique « {auto.off} »",
       "Un opérateur, technicien ou administrateur connecté peut choisir à la main : source, profil et « {auto.select} ». Indiquez un nombre de minutes, ou laissez vide pour garder le choix jusqu'à « {auto.release} ».",
       "« {auto.calendar} » montre ce qui est programmé chaque jour de la semaine et à des dates isolées.",
-      "Un technicien ou administrateur dispose de « {auto.edit} » : fuseau horaire, sources, profils, ce qui passe quand rien n'est programmé, entrées hebdomadaires ou datées, et le secours sur silence (niveau en dBFS, durées en millisecondes et source de secours). « {auto.save} » l'envoie au serveur, qui la vérifie. Si quelqu'un a changé la programmation entre-temps, annulez et recommencez.",
+      "Un technicien ou administrateur dispose de « {auto.edit} » : fuseau horaire, sources, profils, ce qui passe quand rien n'est programmé, entrées hebdomadaires ou datées. « {auto.save} » l'envoie au serveur, qui la vérifie. Si quelqu'un a changé la programmation entre-temps, annulez et recommencez.",
       "« {auto.history} » liste les 20 derniers changements.",
+      "La bascule sur silence se trouve à la page « {air.title} ».",
+    ],
+    silence: [
+      "Montre ce qui est à l'antenne (source, profil et motif) et si la bascule sur silence est activée. Elle est coupée tant qu'un technicien ou administrateur ne l'active pas. Elle choisit seulement une source ; elle n'active jamais la RF.",
+      "Activée, quand la source programmée reste sous le niveau pendant la durée indiquée, la source de secours est choisie, et l'on revient après autant de son. Une source choisie à la main est respectée. « {auto.save} » envoie les réglages au serveur.",
+      "Elle a besoin de l'automatisation du serveur. Aujourd'hui ses niveaux viennent seulement de la simulation, et sont signalés comme simulés.",
+    ],
+    emission: [
+      "Une ligne par période ayant la même source, le même profil et le même motif : début, fin, durée et, pour un choix manuel, qui l'a fait. Choisissez l'intervalle ; « {air.csv} » enregistre les lignes affichées.",
+      "« {air.interrupted} » signifie que le serveur s'est arrêté pendant la période : sa fin est la dernière écriture. Les périodes simulées le disent ; elles ne prouvent aucune diffusion réelle.",
+    ],
+    retention: [
+      "Combien de temps le serveur conserve les mesures affichées dans « {history.title} ». 24 heures au départ. Un technicien ou administrateur peut le changer, dans la limite de l'espace disque libre et de la mémoire du serveur.",
+      "Une durée plus courte supprime les mesures les plus anciennes, après confirmation. 0 désactive l'historique.",
     ],
     rds: [
       "L'éditeur travaille dans ce navigateur et n'exige pas de connexion pour modifier. « {rds.open} » lit un fichier .rds et « {rds.save} » télécharge les réglages sous station-PI.rds.",

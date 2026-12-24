@@ -7,6 +7,8 @@ import { LANGUAGES, type Language } from "../locales/index";
 import { THEME_TEXTS } from "../ui/theme/texts";
 import { ACCOUNT_TEXTS } from "../views/accountText";
 import { AUTOMATION_TEXTS } from "../views/automationText";
+import { EMISSION_TEXTS } from "../views/emissionText";
+import { RETENTION_TEXTS } from "../views/retentionText";
 import { HISTORY_TEXTS } from "../views/historyText";
 import { NAV_TEXTS } from "../views/navText";
 import { OPERATION_TEXTS } from "../views/operationText";
@@ -36,6 +38,8 @@ function fill(language: Language, text: string): string {
     t: LANGUAGES[language],
     ops: OPERATION_TEXTS[language],
     auto: AUTOMATION_TEXTS[language],
+    air: EMISSION_TEXTS[language],
+    keep: RETENTION_TEXTS[language],
     rds: RDS_TEXTS[language],
     acc: ACCOUNT_TEXTS[language],
     sys: SYSTEM_TEXTS[language],
@@ -59,6 +63,9 @@ const TITLES: Record<Exclude<Topic, "start">, string> = {
   redundancy: "{ops.title}",
   orders: "{ops.orders}",
   automation: "{auto.title}",
+  silence: "{air.silence}",
+  emission: "{air.log}",
+  retention: "{keep.title}",
   rds: "{rds.title}",
   accounts: "{acc.accounts}",
   updates: "{t.updates}",

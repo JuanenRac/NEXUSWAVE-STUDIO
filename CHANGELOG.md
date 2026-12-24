@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Emission page: what is on air, the switch to a reserve source on silence (off until it is switched on; moved here from the schedule editor) and the emission log with its duration, reason, simulated mark and CSV download, with its help, in the eight languages. It needs a NEXUSWAVE-SERVER with the emission log; today it fills only with the simulated automation. It never switches RF on.
+- System area: how long the server keeps the history of readings, the most that fits on its disk and memory, and changing it (technician or administrator), with a confirmation before older readings are deleted. It needs a NEXUSWAVE-SERVER with that setting.
+- History area: a range of 30 days.
 - RDS editor: programme type name, extended country and language codes, long programme name, RadioText Plus (title and artist) and a sequence of group types, with the same rules as the RDS node and in the eight languages. They are written to the file and sent only when used, so a node with an older engine still accepts settings without them.
 - RDS editor: a preview of what the typed settings say, with the title and artist marked in the RadioText, the groups that carry them and a warning for what a sequence leaves out. It is a drawing of the settings, not a reading of a receiver; no real node or receiver has been tried.
 - RDS editor laid out in cards, and a silver finish on the bars and cards of the console.

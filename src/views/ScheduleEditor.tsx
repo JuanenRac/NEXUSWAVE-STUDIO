@@ -56,14 +56,6 @@ export function ScheduleEditor({ draft, onChange, language, texts: t }: Props) {
       <button type="button" onClick={() => apply([...list, { id: freeId(list, prefix), name: "" }])}>{t.add}</button>
     </fieldset>
   );
-  const silence = draft.silence;
-  const number = (label: string, key: "threshold_dbfs" | "after_ms" | "recover_after_ms") => (
-    <label>
-      {label}
-      <input type="number" value={silence[key]} onChange={(event) => set({ silence: { ...silence, [key]: Number(event.target.value) } })} />
-    </label>
-  );
-
   return (
     <>
       <label>
@@ -121,18 +113,6 @@ export function ScheduleEditor({ draft, onChange, language, texts: t }: Props) {
           </fieldset>
         ))}
         <button type="button" onClick={() => set({ entries: [...draft.entries, newEntry(draft)] })}>{t.add}</button>
-      </fieldset>
-      <fieldset>
-        <legend>{t.silence}</legend>
-        <label>
-          <input type="checkbox" checked={silence.enabled} onChange={(event) => set({ silence: { ...silence, enabled: event.target.checked } })} />
-          {t.silenceOn}
-        </label>
-        {number(t.threshold, "threshold_dbfs")}
-        {number(t.after, "after_ms")}
-        {number(t.recover, "recover_after_ms")}
-        <Pick label={t.fallback} items={draft.sources} value={silence.fallback_source}
-          onChange={(fallback_source) => set({ silence: { ...silence, fallback_source } })} />
       </fieldset>
     </>
   );
