@@ -57,6 +57,25 @@ body { font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 .nx-reading { min-width: 0; padding: 0.6rem 0.75rem 0.75rem; border: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); border-top: 3px solid var(--nx-accent); border-radius: 12px; }
 .nx-reading h3 { margin: 0 0 0.5rem; }
 
+/* ---- history of readings ---- */
+.nx-history-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 1rem; margin-bottom: 0.75rem; }
+.nx-history-filters label { display: inline-flex; flex-direction: column; gap: 0.2rem; }
+.nx-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 0.75rem; }
+.nx-chart { min-width: 0; margin: 0; padding: 0.6rem 0.75rem; border: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); border-radius: 12px; }
+.nx-chart[data-simulated] { border: 1px dashed var(--nx-warn); }
+.nx-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; font-weight: 700; margin-bottom: 0.4rem; }
+.nx-chart figcaption .nx-chip { font-weight: 400; }
+.nx-chart-plot { display: flex; gap: 0.4rem; }
+.nx-chart-axis { display: flex; flex-direction: column; justify-content: space-between; min-width: 3rem; text-align: right; font-size: 0.72rem; color: var(--nx-muted); font-variant-numeric: tabular-nums; }
+.nx-chart svg { flex: 1; min-width: 0; height: 7.5rem; overflow: visible; touch-action: pan-y; }
+.nx-chart svg path { vector-effect: non-scaling-stroke; fill: none; }
+.nx-chart svg .nx-chart-grid { stroke: color-mix(in srgb, var(--nx-line) 35%, transparent); stroke-width: 1; }
+.nx-chart svg .nx-chart-band { fill: color-mix(in srgb, var(--nx-accent) 22%, transparent); }
+.nx-chart svg .nx-chart-line { stroke: var(--nx-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nx-chart svg .nx-chart-cursor { stroke: var(--nx-muted); stroke-width: 1; }
+.nx-chart-times { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.2rem 0 0 3.4rem; font-size: 0.72rem; color: var(--nx-muted); }
+.nx-chart-figures { margin: 0.35rem 0 0; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+
 /* ---- lists, cards of the chain and facts ---- */
 .nx-panel li { align-items: center; border-bottom-color: color-mix(in srgb, var(--nx-line) 45%, transparent); }
 .nx-alarms .nx-alarm { padding: 0.6rem 0.9rem; background: var(--nx-bg); border-radius: 0 10px 10px 0; }

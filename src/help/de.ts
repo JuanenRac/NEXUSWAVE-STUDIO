@@ -15,6 +15,11 @@ const help: HelpText = {
       "Knoten, Audiokette, Alarme, Ketten und Automatik werden alle {refresh} Sekunden neu abgefragt.",
       "Als simuliert markierte Werte wurden nicht an echten Geräten gemessen. Diese Software wurde nicht an echten Geräten validiert.",
     ],
+    history: [
+      "Die Messwerte, die der Server von jedem Knoten über die Zeit gespeichert hat, ein Diagramm je Messwert: Telemetrie (MPX, Quelle, Verarbeitung) und der Zustand seiner Audiokette. Knoten und Zeitraum wählen. Es wird nur angezeigt.",
+      "Die Linie ist der Mittelwert, das schattierte Band reicht vom niedrigsten bis zum höchsten Wert jedes Schritts. Eine Lücke bedeutet, dass nichts ankam. Auf ein Diagramm zeigen, um einen Zeitpunkt abzulesen.",
+      "Ein als simuliert markiertes Diagramm enthält Werte, die nicht an echten Geräten gemessen wurden. Wie lange Messwerte bleiben, legt der Server fest; ein Knoten sendet sie nur, wenn er dafür eingestellt ist. \"{history.csv}\" speichert die angezeigten Punkte.",
+    ],
     glance: [
       "Die wichtigen Messwerte aller Bereiche an einer Stelle: Knoten, aktive Alarme, Pegel, Taktabweichung, verlorene Pakete, Spitzenbegrenzer und RDS jedes Knotens der Kette, der benutzte Zweig sowie Quelle und Profil der Automatik.",
       "Ein Strich bedeutet, dass nichts diesen Wert gemeldet hat. Ein als simuliert markierter Wert wurde nicht an echtem Gerät gemessen.",

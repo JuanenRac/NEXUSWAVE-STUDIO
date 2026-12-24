@@ -15,6 +15,11 @@ const help: HelpText = {
       "Los nodos, la cadena de audio, las alarmas, las cadenas y la automatización se vuelven a pedir cada {refresh} segundos.",
       "Los valores marcados como simulados no se han medido en equipos reales. Este software no se ha validado en equipos reales.",
     ],
+    history: [
+      "Las lecturas que el servidor ha guardado de cada nodo a lo largo del tiempo, una gráfica por lectura: telemetría (MPX, fuente, procesado) y el estado de su cadena de audio. Elija el nodo y el intervalo. Solo muestra.",
+      "La línea es la media y la banda sombreada va de la lectura más baja a la más alta de cada tramo. Un hueco significa que no llegó nada. Señale una gráfica para leer un momento.",
+      "Una gráfica marcada como simulada contiene valores que no se midieron en equipos reales. El servidor decide cuánto tiempo guarda las lecturas; un nodo solo las envía si está configurado para ello. \"{history.csv}\" guarda los puntos mostrados.",
+    ],
     glance: [
       "Las lecturas que importan, de todas las secciones, en un solo sitio: nodos, alarmas activas, el nivel, la deriva del reloj, los paquetes perdidos, el limitador de picos y el RDS de cada nodo de la cadena, la vía en uso y la fuente y el perfil de la automatización.",
       "Un guion significa que nada ha informado de ese valor. Un valor marcado como simulado no se ha medido en un equipo real.",

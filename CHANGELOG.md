@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- History area: charts of the readings the server keeps of each node (telemetry and audio chain), with the lowest, mean and highest value over 15 minutes to 7 days, simulated values marked, a CSV download and its help, in the eight languages. It needs a NEXUSWAVE-SERVER that keeps the history. Tried with made-up and simulated readings only.
+
 ### Changed
 
 - New layout of the console: a side menu with icons by area (monitoring, signal, system and, apart at the end, control), a top bar with the state of the server, the nodes online, the active alarms and a mark of simulated data, and one area at a time. Cards, tables, forms and empty states look the same everywhere. No function, permission or order changes.

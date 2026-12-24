@@ -16,6 +16,11 @@ const help: HelpText = {
       "Nodes, audio chain, alarms, chains and automation are asked for again every {refresh} seconds.",
       "Values marked as simulated were not measured on real equipment. This software has not been validated on real equipment.",
     ],
+    history: [
+      "The readings the server has kept of each node over time, one chart per reading: telemetry (MPX, source, processing) and the status of its audio chain. Choose the node and the time range. It only shows.",
+      "The line is the mean and the shaded band goes from the lowest to the highest reading of each step. A hole means that nothing arrived. Point at a chart to read one moment.",
+      "A chart marked as simulated holds values that were not measured on real equipment. The server says how long it keeps readings; a node sends them only when it is set to. \"{history.csv}\" saves the points shown.",
+    ],
     glance: [
       "The readings that matter, from every section, in one place: nodes, active alarms, the level, clock drift, lost packets, peak limiter and RDS of each node of the chain, the leg in use and the automation source and profile.",
       "A dash means that nothing has reported that value. A value marked as simulated was not measured on real equipment.",

@@ -15,6 +15,11 @@ const help: HelpText = {
       "Nodi, catena audio, allarmi, catene e automazione vengono richiesti di nuovo ogni {refresh} secondi.",
       "I valori indicati come simulati non sono stati misurati su apparecchi reali. Questo software non è stato validato su apparecchi reali.",
     ],
+    history: [
+      "Le letture che il server ha conservato di ogni nodo nel tempo, un grafico per lettura: telemetria (MPX, sorgente, elaborazione) e stato della sua catena audio. Scegliere il nodo e l'intervallo. Mostra soltanto.",
+      "La linea è la media e la fascia ombreggiata va dalla lettura più bassa alla più alta di ogni passo. Un vuoto significa che non è arrivato nulla. Puntare un grafico per leggere un istante.",
+      "Un grafico segnato come simulato contiene valori non misurati su apparecchiature reali. Il server stabilisce per quanto tempo conserva le letture; un nodo le invia solo se è impostato per farlo. \"{history.csv}\" salva i punti mostrati.",
+    ],
     glance: [
       "Le letture che contano, di tutte le sezioni, in un solo posto: nodi, allarmi attivi, livello, deriva dell'orologio, pacchetti persi, limitatore di picco e RDS di ogni nodo della catena, il ramo in uso e la sorgente e il profilo dell'automazione.",
       "Un trattino significa che nulla ha segnalato quel valore. Un valore indicato come simulato non è stato misurato su apparecchi reali.",

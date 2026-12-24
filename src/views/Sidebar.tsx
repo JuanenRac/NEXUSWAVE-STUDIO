@@ -4,18 +4,19 @@
 import { LANGUAGES, type Language } from "../locales/index";
 import { ACCOUNT_TEXTS } from "./accountText";
 import { AUTOMATION_TEXTS } from "./automationText";
+import { HISTORY_TEXTS } from "./historyText";
 import { NAV_TEXTS, type NavTexts } from "./navText";
 import { OPERATION_TEXTS } from "./operationText";
 import { RDS_TEXTS } from "../rds/text";
 import { SYSTEM_TEXTS } from "./systemText";
 
-export const AREAS = ["status", "alarms", "chain", "automation", "rds", "accounts", "updates", "system", "help", "orders"] as const;
+export const AREAS = ["status", "history", "alarms", "chain", "automation", "rds", "accounts", "updates", "system", "help", "orders"] as const;
 export type Area = (typeof AREAS)[number];
 /** What is offered while the server asks who is reading. */
 export const GATE_AREAS: readonly Area[] = ["accounts", "rds", "help"];
 
 const GROUPS: readonly { title: keyof NavTexts; areas: readonly Area[] }[] = [
-  { title: "monitoring", areas: ["status", "alarms"] },
+  { title: "monitoring", areas: ["status", "history", "alarms"] },
   { title: "signal", areas: ["chain", "automation", "rds"] },
   { title: "system", areas: ["accounts", "updates", "system", "help"] },
   { title: "control", areas: ["orders"] },
@@ -24,6 +25,7 @@ const GROUPS: readonly { title: keyof NavTexts; areas: readonly Area[] }[] = [
 /** One drawing per area, on a 24 by 24 grid, drawn with strokes in the colour of the text. */
 const ICONS: Record<Area, string> = {
   status: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  history: "M4 4v16h16M7 15l4-5 3 3 5-7",
   alarms: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
   chain: "M2 12h3l2-6 4 12 3-9 2 3h6",
   automation: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
@@ -38,6 +40,7 @@ const ICONS: Record<Area, string> = {
 export function areaName(area: Area, language: Language): string {
   const names: Record<Area, string> = {
     status: LANGUAGES[language].overview,
+    history: HISTORY_TEXTS[language].title,
     alarms: LANGUAGES[language].alarms,
     chain: LANGUAGES[language].chain,
     automation: AUTOMATION_TEXTS[language].title,

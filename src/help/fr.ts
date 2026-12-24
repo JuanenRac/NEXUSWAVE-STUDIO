@@ -15,6 +15,11 @@ const help: HelpText = {
       "Les nœuds, la chaîne audio, les alarmes, les chaînes et l'automatisation sont redemandés toutes les {refresh} secondes.",
       "Les valeurs marquées comme simulées n'ont pas été mesurées sur du matériel réel. Ce logiciel n'a pas été validé sur du matériel réel.",
     ],
+    history: [
+      "Les mesures que le serveur a conservées de chaque nœud au fil du temps, un graphique par mesure : télémétrie (MPX, source, traitement) et état de sa chaîne audio. Choisissez le nœud et la période. Affichage seul.",
+      "La ligne est la moyenne et la bande ombrée va de la mesure la plus basse à la plus haute de chaque pas. Un trou signifie que rien n'est arrivé. Pointez un graphique pour lire un instant.",
+      "Un graphique marqué comme simulé contient des valeurs qui n'ont pas été mesurées sur un équipement réel. Le serveur fixe la durée de conservation ; un nœud n'envoie ses mesures que s'il est réglé pour cela. \"{history.csv}\" enregistre les points affichés.",
+    ],
     glance: [
       "Les mesures qui comptent, de toutes les sections, au même endroit : nœuds, alarmes actives, niveau, dérive d'horloge, paquets perdus, limiteur de crêtes et RDS de chaque nœud de la chaîne, la voie utilisée ainsi que la source et le profil de l'automatisation.",
       "Un tiret signifie que rien n'a signalé cette valeur. Une valeur marquée comme simulée n'a pas été mesurée sur un équipement réel.",

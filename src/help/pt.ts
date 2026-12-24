@@ -15,6 +15,11 @@ const help: HelpText = {
       "Os nós, a cadeia de áudio, os alarmes, as cadeias e a automatização são pedidos de novo a cada {refresh} segundos.",
       "Os valores marcados como simulados não foram medidos em equipamento real. Este software não foi validado em equipamento real.",
     ],
+    history: [
+      "As leituras que o servidor guardou de cada nó ao longo do tempo, um gráfico por leitura: telemetria (MPX, fonte, processamento) e o estado da sua cadeia de áudio. Escolha o nó e o intervalo. Apenas mostra.",
+      "A linha é a média e a faixa sombreada vai da leitura mais baixa à mais alta de cada passo. Uma falha significa que não chegou nada. Aponte para um gráfico para ler um momento.",
+      "Um gráfico marcado como simulado contém valores que não foram medidos em equipamento real. O servidor define durante quanto tempo guarda as leituras; um nó só as envia se estiver configurado para isso. \"{history.csv}\" guarda os pontos apresentados.",
+    ],
     glance: [
       "As leituras que importam, de todas as secções, num só lugar: nós, alarmes ativos, o nível, o desvio do relógio, os pacotes perdidos, o limitador de picos e o RDS de cada nó da cadeia, a via em uso e a fonte e o perfil da automação.",
       "Um travessão significa que nada comunicou esse valor. Um valor marcado como simulado não foi medido num equipamento real.",
