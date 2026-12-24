@@ -1,16 +1,19 @@
 // NEXUSWAVE-STUDIO - the power timetable of a transmitter: by profiles, with the level asked now and the week.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
-import { fetchPower, savePower, type PowerProgramme, type PowerSlot, type PowerStatus } from "../api/power";
+import { canOrder, savePower, type PowerProgramme, type PowerSlot } from "../api/power";
 import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { hiddenPower, newSlot, overMaximum, twoSlots } from "../rds/powerShape";
 import { atLeast, loadPowerProfile, PROFILES, savePowerProfile, type Profile } from "../rds/profile";
 import { Panel } from "../ui/components/Panel";
 import { powerText } from "./powerText";
+import { HOLD_TEXT, isHold, orderText } from "./transmitterFormat";
+import { transmitterText } from "./transmitterText";
+import type { Power } from "../usePower";
 import { RowList, type Field, type ListTexts, type Row } from "./RowList";
 
 const clock = (at: number, language: Language): string => new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(at);
@@ -18,35 +21,29 @@ const clock = (at: number, language: Language): string => new Intl.DateTimeForma
 const weekdays = (language: Language): string[] =>
   Array.from({ length: 7 }, (_, day) => new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : language, { weekday: "short", timeZone: "UTC" }).format(Date.UTC(2026, 0, 4 + day)));
 
-export function PowerSchedule({ language, nodes, session, token }: { language: Language; nodes: NodeState[]; session: Session | null; token: string | null }) {
+export function PowerSchedule({ language, nodes, session, power }: { language: Language; nodes: NodeState[]; session: Session | null; power: Power }) {
   const t = powerText(language);
+  const tx = transmitterText(language);
+  const { node, status } = power;
   const user = session?.name ?? "";
   const editor = session !== null && (session.role === "admin" || session.role === "technician") ? session.token : null;
-  const readWith = session?.token ?? token ?? "";
   const [profile, setProfile] = useState<Profile>(() => loadPowerProfile(user));
-  const [node, setNode] = useState("");
-  const [status, setStatus] = useState<PowerStatus | null>(null);
   const [draft, setDraft] = useState<PowerProgramme | null>(null);
-  const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
   const shows = (needed: Profile) => atLeast(profile, needed);
   const days = weekdays(language);
   const texts: ListTexts = { add: t("add"), remove: t("remove"), up: t("up"), keep: "", yes: "", no: "", weekdays: days };
 
-  const receive = (next: PowerStatus) => {
-    setStatus(next);
-    setDraft(next.programme);
-    setFailed(false);
-  };
-  const fail = () => setFailed(true);
-  const choose = (chosen: string) => {
-    setNode(chosen);
-    setStatus(null);
+  useEffect(() => {
     setDraft(null);
     setSaved(false);
-    setFailed(false);
-    if (chosen !== "") void fetchPower(chosen, readWith).then(receive, fail);
-  };
+  }, [node]);
+  // The first answer for a node fills the form; later ones only refresh what is shown, so nothing typed is lost.
+  useEffect(() => {
+    if (status !== null) setDraft((old) => old ?? status.programme);
+  }, [status]);
+  const reasonName = (reason: NonNullable<NonNullable<typeof status>["reason"]>): string =>
+    isHold(reason) ? tx(HOLD_TEXT[reason]) : t(reason === "slot" ? "byslot" : reason);
   const change = (more: Partial<PowerProgramme>) => {
     setDraft((old) => (old === null ? old : { ...old, ...more }));
     setSaved(false);
@@ -100,21 +97,22 @@ export function PowerSchedule({ language, nodes, session, token }: { language: L
           </label>
         ))}
       </fieldset>
-      <label>
+      <label className="nx-node-choice">
         {t("node")}
-        <select value={node} onChange={(event) => choose(event.target.value)}>
+        <select value={node} onChange={(event) => power.choose(event.target.value)}>
           <option value="">{t("choose")}</option>
           {nodes.map((entry) => <option key={entry.node_id} value={entry.node_id}>{entry.node_id}</option>)}
         </select>
       </label>
-      {failed ? <p role="alert">{t("failed")}</p> : null}
+      {power.failed ? <p role="alert">{t("failed")}</p> : null}
       {draft === null || status === null ? null : (
         <>
           <div className="nx-rds-status" role="group" aria-label={t("level")}>
-            <p><strong>{t("level")}:</strong> {status.level_w === null ? "-" : `${status.level_w} W`}{status.reason === null ? "" : ` (${t(status.reason === "slot" ? "byslot" : status.reason)})`}</p>
+            <p><strong>{t("level")}:</strong> {status.level_w === null ? "-" : `${status.level_w} W`}{status.reason === null ? "" : ` (${reasonName(status.reason)})`}</p>
             {status.next === null ? null : <p><strong>{t("next")}:</strong> {clock(status.next.at_ms, language)} - {status.next.power_w} W</p>}
             {status.clock_ok ? null : <p role="alert">{t("clockOff")}</p>}
-            <button type="button" onClick={() => void fetchPower(node, readWith).then(setStatus, fail)}>{t("refresh")}</button>
+            {!status.order ? null : <p><strong>{tx("lastOrder")}:</strong> {status.order.power_w} W - {orderText(status.order.status, status.order.reason, tx)}</p>}
+            <button type="button" onClick={power.reload}>{t("refresh")}</button>
           </div>
           {editor === null ? <p role="note">{t("readOnly")}</p> : null}
           {hiddenPower(draft, profile) > 0 ? <p role="note">{hiddenPower(draft, profile)} {t("hidden")}</p> : null}
@@ -123,6 +121,19 @@ export function PowerSchedule({ language, nodes, session, token }: { language: L
               <input type="checkbox" checked={draft.enabled} onChange={(event) => change({ enabled: event.target.checked })} />
               {t("on")}
             </label>
+            {canOrder(status) ? (
+              <>
+                <label className="nx-check">
+                  <input type="checkbox" checked={draft.send === true} onChange={(event) => change({ send: event.target.checked })} />
+                  {tx("sendOn")}
+                </label>
+                <label className="nx-check">
+                  <input type="checkbox" checked={draft.mute === true} onChange={(event) => change({ mute: event.target.checked })} />
+                  {tx("muteOn")}
+                </label>
+                <p className="nx-rds-hint">{tx("sendHint")}</p>
+              </>
+            ) : null}
             {watts(t("max"), draft.max_w, (max_w) => change({ max_w }))}
             {watts(t("usual"), draft.default_w, (default_w) => change({ default_w }))}
             {shows("intermediate") ? (
@@ -169,7 +180,7 @@ export function PowerSchedule({ language, nodes, session, token }: { language: L
             <button
               type="button"
               disabled={editor === null || overMaximum(draft)}
-              onClick={() => editor !== null && void savePower(node, draft, editor).then((next) => { receive(next); setSaved(true); }, fail)}
+              onClick={() => editor !== null && void savePower(node, draft, editor).then((next) => { power.receive(next); setDraft(next.programme); setSaved(true); }, power.fail)}
             >
               {t("save")}
             </button>
@@ -188,7 +199,7 @@ export function PowerSchedule({ language, nodes, session, token }: { language: L
           {status.changes.length === 0 ? null : (
             <details>
               <summary>{t("changes")}</summary>
-              <ul>{status.changes.slice(0, 10).map((entry) => <li key={entry.at_ms}>{clock(entry.at_ms, language)} - {entry.power_w} W</li>)}</ul>
+              <ul>{status.changes.slice(0, 10).map((entry) => <li key={entry.at_ms}>{clock(entry.at_ms, language)} - {entry.power_w} W{entry.reason === undefined ? "" : ` (${reasonName(entry.reason)})`}</li>)}</ul>
             </details>
           )}
         </>

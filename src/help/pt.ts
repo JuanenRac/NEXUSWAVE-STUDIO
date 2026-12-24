@@ -68,13 +68,22 @@ const help: HelpText = {
       "Uma linha por cada período com a mesma fonte, perfil e motivo: início, fim, duração e, se foi escolhido à mão, quem o fez. Escolha o intervalo; «{air.csv}» guarda as linhas mostradas.",
       "«{air.interrupted}» significa que o servidor parou durante o período: o seu fim é a última escrita. Os períodos simulados dizem-no; não são registo de uma emissão real.",
     ],
+    silences: [
+      "Uma linha por cada silêncio comunicado por um nó: nó, início, fim e duração, os mais recentes primeiro. «{air.csv}» guarda-os.",
+      "«{quiet.record}» vem ligado de fábrica; um técnico ou administrador pode desligá-lo. Os silêncios de um nó simulado têm a marca «{air.simulated}», e «{air.interrupted}» significa que o fim é apenas o último momento conhecido.",
+    ],
     retention: [
       "Durante quanto tempo o servidor guarda as leituras mostradas em «{history.title}». De fábrica, 24 horas. Um técnico ou administrador pode alterá-lo, até ao que couber no espaço livre em disco e na memória do servidor.",
       "Um tempo menor apaga as leituras mais antigas, após confirmação. 0 desativa o histórico.",
     ],
+    transmitter: [
+      "Escolha o nó de um transmissor para ver o que comunica: potência de saída, valor pedido, o seu máximo, frequência, encravamento, silêncio e avaria. Os valores marcados como simulados são inventados pelo nó: nada é medido.",
+      "Para experimentar, na porta série do nó: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. O máximo do nó prevalece (300 é só um exemplo).",
+      "Um técnico ou administrador envia uma potência com «{tx.send}» e vê por baixo a resposta do nó. Uma avaria, o encravamento aberto ou o silêncio retêm a potência em 0 W. Nada aqui liga a RF; só foi experimentado com um nó simulado.",
+    ],
     power: [
       "A potência que um transmissor deve ter ao longo da semana, por nó. Está desligado até se marcar «{power.on}» e guardar, e nenhuma potência passa de «{power.max}». O perfil só escolhe o que é mostrado.",
-      "Simulação: nenhum nó aceita ainda uma ordem de potência, pelo que nada é enviado e a RF nunca é ligada daqui. Só um administrador ou um técnico pode guardar.",
+      "Com «{tx.sendOn}» desligado (de fábrica) nada chega ao nó, e «{tx.muteOn}» mantém-no em 0 W. Avaria, encravamento e silêncio passam à frente do horário e o motivo é mostrado. Só um administrador ou um técnico pode guardar. Nunca liga a RF.",
     ],
     rds: [
       "O perfil (Básico, Intermédio, Avançado, Completo) escolhe o que é mostrado e é memorizado para cada pessoa neste navegador. A partir de Avançado, o servidor gere os textos em direto de um nó: nomes e RadioText à vez, fontes de dados, horário por faixas e mensagens por horário, cada um com o seu interruptor, tudo desligado até o ligar.",

@@ -3,7 +3,7 @@
 
 import { ApiError, REQUEST_TIMEOUT_MS } from "./client";
 
-export type HistoryKind = "mpx" | "source" | "processing" | "chain";
+export type HistoryKind = "mpx" | "source" | "processing" | "chain" | "transmitter";
 
 export interface HistoryIndex {
   retention_hours: number;
@@ -35,7 +35,7 @@ export interface HistoryData {
   series: HistorySeries[];
 }
 
-const KINDS: readonly string[] = ["mpx", "source", "processing", "chain"];
+const KINDS: readonly string[] = ["mpx", "source", "processing", "chain", "transmitter"];
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 

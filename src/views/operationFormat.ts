@@ -16,7 +16,7 @@ export const EVENT_TEXT: Record<Event["kind"], Key> = {
   locked: "kindLocked", unlocked: "kindUnlocked", no_usable_standby: "kindNoStandby",
 };
 export const NAME_TEXT: Record<CommandName, Key> = {
-  identify: "identify", restart: "restart", "transmitter.stop": "stop", "transmitter.start": "start", "rds.apply": "rdsApply",
+  identify: "identify", restart: "restart", "transmitter.stop": "stop", "transmitter.start": "start", "rds.apply": "rdsApply", "transmitter.power.set": "powerSet",
 };
 export const STATUS_TEXT: Record<CommandStatus, Key> = {
   sent: "sent", acknowledged: "acknowledged", done: "done", rejected: "rejected", failed: "failed", timed_out: "timedOut",

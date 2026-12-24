@@ -68,13 +68,22 @@ const help: HelpText = {
       "Une ligne par période ayant la même source, le même profil et le même motif : début, fin, durée et, pour un choix manuel, qui l'a fait. Choisissez l'intervalle ; « {air.csv} » enregistre les lignes affichées.",
       "« {air.interrupted} » signifie que le serveur s'est arrêté pendant la période : sa fin est la dernière écriture. Les périodes simulées le disent ; elles ne prouvent aucune diffusion réelle.",
     ],
+    silences: [
+      "Une ligne par silence signalé par un nœud : nœud, début, fin et durée, les plus récents d’abord. « {air.csv} » les enregistre.",
+      "« {quiet.record} » est activé d’usine ; un technicien ou un administrateur peut le couper. Les silences d’un nœud simulé portent « {air.simulated} », et « {air.interrupted} » signifie que la fin n’est que le dernier instant connu.",
+    ],
     retention: [
       "Combien de temps le serveur conserve les mesures affichées dans « {history.title} ». 24 heures au départ. Un technicien ou administrateur peut le changer, dans la limite de l'espace disque libre et de la mémoire du serveur.",
       "Une durée plus courte supprime les mesures les plus anciennes, après confirmation. 0 désactive l'historique.",
     ],
+    transmitter: [
+      "Choisissez le nœud d’un émetteur pour voir ce qu’il signale : puissance de sortie, consigne, son maximum, fréquence, verrouillage, sourdine et défaut. Les valeurs marquées simulées sont inventées par le nœud : rien n’est mesuré.",
+      "Pour l’essayer, sur le port série du nœud : set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. Le maximum du nœud l’emporte (300 n’est qu’un exemple).",
+      "Un technicien ou un administrateur envoie une puissance avec « {tx.send} » et voit la réponse du nœud dessous. Un défaut, un verrouillage ouvert ou la sourdine maintiennent la puissance à 0 W. Rien ici n’active la RF ; essayé uniquement avec un nœud simulé.",
+    ],
     power: [
       "La puissance qu'un émetteur doit avoir au long de la semaine, par nœud. L'horaire est arrêté tant que « {power.on} » n'est pas coché et enregistré, et aucune puissance ne dépasse « {power.max} ». Le profil choisit seulement ce qui est affiché.",
-      "Simulation : aucun nœud n'accepte encore d'ordre de puissance, rien n'est envoyé et la RF n'est jamais activée d'ici. Seul un administrateur ou un technicien peut enregistrer.",
+      "Avec « {tx.sendOn} » désactivé (d’usine), rien n’atteint le nœud, et « {tx.muteOn} » le maintient à 0 W. Défaut, verrouillage et sourdine passent avant l’horaire et le motif est affiché. Seul un administrateur ou un technicien peut enregistrer. La RF n’est jamais activée.",
     ],
     rds: [
       "Le profil (Basique, Intermédiaire, Avancé, Complet) choisit ce qui est affiché et est mémorisé pour chaque personne dans ce navigateur. À partir d'Avancé, le serveur tient les textes en direct d'un nœud : noms et RadioText à tour de rôle, sources de données, grille horaire et messages programmés, chacun avec son interrupteur, tout désactivé jusqu'à activation.",

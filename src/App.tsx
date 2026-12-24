@@ -19,6 +19,9 @@ import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { Emission } from "./views/Emission";
 import { PowerSchedule } from "./views/PowerSchedule";
+import { SilenceLog } from "./views/SilenceLog";
+import { Transmitter } from "./views/Transmitter";
+import { usePower } from "./usePower";
 import { Glance } from "./views/Glance";
 import { History } from "./views/History";
 import { NAV_TEXTS } from "./views/navText";
@@ -158,6 +161,8 @@ export function App() {
   const [chosenArea, setArea] = useState<Area>("status");
   const area = areas.includes(chosenArea) ? chosenArea : areas[0];
   const nav = NAV_TEXTS[language];
+  // One node chosen for the transmitter and its timetable.
+  const power = usePower(readWith ?? "", !gate && area === "transmitter");
   // Read by the timer of the chain without starting it again when the area changes.
   metersShown.current = !gate && (area === "status" || area === "chain");
 
@@ -211,7 +216,11 @@ export function App() {
         </div>
         <div key="emission" className="nx-area" hidden={area !== "emission"}>
           {gate ? null : <Emission automation={automation} state={automationState} active={area === "emission"} token={readWith} session={session} language={language} texts={texts} />}
-          {gate ? null : <PowerSchedule language={language} nodes={nodes} session={session} token={readWith} />}
+          {gate ? null : <SilenceLog active={area === "emission"} token={readWith} session={session} language={language} texts={texts} />}
+        </div>
+        <div key="transmitter" className="nx-area" hidden={area !== "transmitter"}>
+          {gate ? null : <Transmitter language={language} nodes={nodes} session={session} token={readWith} power={power} active={area === "transmitter"} />}
+          {gate ? null : <PowerSchedule language={language} nodes={nodes} session={session} power={power} />}
         </div>
         {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
         <div key="rds" className="nx-area" hidden={area !== "rds"}>

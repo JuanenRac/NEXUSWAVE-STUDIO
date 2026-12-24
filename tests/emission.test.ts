@@ -21,7 +21,7 @@ const retention = {
 test("only periods that follow the contract are taken, and a simulated one marks the log", () => {
   const found = parseLog({ available: true, simulated: false, entries: [entry, { ...entry, reason: "other" }, { ...entry, start_ms: "0" }, 3] });
   assert.deepEqual([found.available, found.simulated, found.entries.length], [true, true, 1]);
-  assert.deepEqual(parseLog(null), { available: false, simulated: false, entries: [] });
+  assert.deepEqual(parseLog(null), { available: false, simulated: false, entries: [], silences: null });
 });
 
 test("the calls ask for the range with the token, and a change sends only the hours", async () => {

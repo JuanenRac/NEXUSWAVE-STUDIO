@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Transmitter area: what the node of a transmitter reports (output power, setpoint, node maximum, frequency, interlock, mute, fault and the other readings), a power setpoint by hand with the answer of the node, what holds the power at 0 W and the settings the node needs (`power_control`, `max_power_w`, simulation). Simulated values are marked. Nothing switches RF on. It needs a NEXUSWAVE-SERVER with the orders to nodes; tried against a server with made-up node messages, not with a node.
+- Power timetable: moved to the Transmitter area, with its switches to send the level to the node and to mute (both off until switched on), the last order with its answer and the reason of each change.
+- Silence log in the Emission area: each silence a node reports with its start, end and duration, CSV download and the switch of its recording.
+- Orders list the power setpoint orders, and the history charts the readings of a transmitter.
 - Power timetable of a transmitter in the Emission area, with four profiles, the level asked now, the next change and the week, in the eight languages. Simulation: no node takes a power order yet.
 - RDS editor with four profiles (Basic, Intermediate, Advanced, Complete) chosen by each person: a lower one hides settings and keeps them. Names (PS) static, in turn, scrolling, word by word or in blocks, with an animated preview; presets saved by name; the parts the node cannot do yet shown disabled.
 - Live texts of an RDS node from the Advanced profile: names and RadioTexts in turn with the time, the day and the frequency, data sources with a test button, a weekly timetable with exceptions, messages by the clock and a preview of any moment; each part with its switch, off until turned on. It needs NEXUSWAVE-SERVER with these routes.

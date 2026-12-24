@@ -10,15 +10,16 @@ import { NAV_TEXTS, type NavTexts } from "./navText";
 import { OPERATION_TEXTS } from "./operationText";
 import { RDS_TEXTS } from "../rds/text";
 import { SYSTEM_TEXTS } from "./systemText";
+import { transmitterText } from "./transmitterText";
 
-export const AREAS = ["status", "history", "alarms", "chain", "automation", "emission", "rds", "accounts", "updates", "system", "help", "orders"] as const;
+export const AREAS = ["status", "history", "alarms", "chain", "automation", "emission", "transmitter", "rds", "accounts", "updates", "system", "help", "orders"] as const;
 export type Area = (typeof AREAS)[number];
 /** What is offered while the server asks who is reading. */
 export const GATE_AREAS: readonly Area[] = ["accounts", "rds", "help"];
 
 const GROUPS: readonly { title: keyof NavTexts; areas: readonly Area[] }[] = [
   { title: "monitoring", areas: ["status", "history", "alarms"] },
-  { title: "signal", areas: ["chain", "automation", "emission", "rds"] },
+  { title: "signal", areas: ["chain", "automation", "emission", "transmitter", "rds"] },
   { title: "system", areas: ["accounts", "updates", "system", "help"] },
   { title: "control", areas: ["orders"] },
 ];
@@ -31,6 +32,7 @@ const ICONS: Record<Area, string> = {
   chain: "M2 12h3l2-6 4 12 3-9 2 3h6",
   automation: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
   emission: "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8",
+  transmitter: "M12 9l-5 12M12 9l5 12M9 16h6M12 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM8 11a5 5 0 0 1 0-6M16 5a5 5 0 0 1 0 6",
   rds: "M4 5h16v14H4zM8 10h8M8 14h5",
   accounts: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
   updates: "M12 4v11M7 11l5 5 5-5M5 20h14",
@@ -47,6 +49,7 @@ export function areaName(area: Area, language: Language): string {
     chain: LANGUAGES[language].chain,
     automation: AUTOMATION_TEXTS[language].title,
     emission: EMISSION_TEXTS[language].title,
+    transmitter: transmitterText(language)("area"),
     rds: RDS_TEXTS[language].title,
     accounts: ACCOUNT_TEXTS[language].accounts,
     updates: LANGUAGES[language].updates,

@@ -68,13 +68,22 @@ const help: HelpText = {
       "Eine Zeile je Abschnitt mit derselben Quelle, demselben Profil und Grund: Beginn, Ende, Dauer und bei Wahl von Hand, wer gewählt hat. Zeitraum wählen; „{air.csv}“ speichert die gezeigten Zeilen.",
       "„{air.interrupted}“ heißt, der Server stand während des Abschnitts: Sein Ende ist der letzte Schreibzeitpunkt. Simulierte Abschnitte sind gekennzeichnet und kein Nachweis einer echten Sendung.",
     ],
+    silences: [
+      "Eine Zeile je von einem Knoten gemeldeter Stille: Knoten, Beginn, Ende und Dauer, neueste zuerst. „{air.csv}“ speichert sie.",
+      "„{quiet.record}“ ist ab Werk ein; Techniker oder Administrator können es ausschalten. Stille eines simulierten Knotens ist mit „{air.simulated}“ markiert, „{air.interrupted}“ heißt: das Ende ist nur der letzte bekannte Zeitpunkt.",
+    ],
     retention: [
       "Wie lange der Server die unter „{history.title}“ gezeigten Messwerte behält. Ab Werk 24 Stunden. Techniker und Administratoren können das ändern, bis zu dem, was in den freien Speicherplatz und den Arbeitsspeicher des Servers passt.",
       "Eine kürzere Zeit löscht nach Rückfrage die älteren Messwerte. 0 schaltet den Verlauf ab.",
     ],
+    transmitter: [
+      "Den Knoten eines Senders wählen, um seine Meldungen zu sehen: Ausgangsleistung, Sollwert, sein Maximum, Frequenz, Verriegelung, Stummschaltung und Störung. Als simuliert markierte Werte erfindet der Knoten: nichts wird gemessen.",
+      "Zum Ausprobieren an der seriellen Schnittstelle des Knotens: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. Das Maximum des Knotens hat Vorrang (300 ist nur ein Beispiel).",
+      "Techniker oder Administrator senden mit „{tx.send}“ eine Leistung und sehen darunter die Antwort des Knotens. Störung, offene Verriegelung oder Stummschaltung halten die Leistung bei 0 W. Hier wird keine HF eingeschaltet; nur mit simuliertem Knoten erprobt.",
+    ],
     power: [
       "Die Leistung, die ein Sender im Wochenverlauf haben soll, je Knoten. Er ist aus, bis „{power.on}“ angehakt und gespeichert ist, und keine Leistung geht über „{power.max}“. Das Profil legt nur fest, was angezeigt wird.",
-      "Simulation: noch kein Knoten nimmt Leistungsbefehle an, es wird nichts gesendet und HF wird von hier nie eingeschaltet. Speichern können nur Administrator oder Techniker.",
+      "Ist „{tx.sendOn}“ aus (ab Werk), erreicht nichts den Knoten; „{tx.muteOn}“ hält ihn bei 0 W. Störung, Verriegelung und Stummschaltung gehen dem Zeitplan vor, der Grund wird angezeigt. Nur Administrator oder Techniker können speichern. HF wird nie eingeschaltet.",
     ],
     rds: [
       "Das Profil (Einfach, Mittel, Fortgeschritten, Vollständig) legt fest, was angezeigt wird, und wird für jede Person in diesem Browser gemerkt. Ab Fortgeschritten führt der Server die Live-Texte eines Knotens: Namen und RadioTexte im Wechsel, Datenquellen, Zeitplan und zeitgesteuerte Meldungen, jeweils mit Schalter, alles aus, bis Sie es einschalten.",
