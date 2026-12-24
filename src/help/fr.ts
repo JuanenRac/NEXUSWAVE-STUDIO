@@ -1,0 +1,85 @@
+// NEXUSWAVE-STUDIO - help of each section of the console (fr).
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+import type { HelpText } from "./types";
+
+const help: HelpText = {
+  panel: "Aide de cette section",
+  search: "Chercher dans l'aide",
+  none: "Aucun sujet d'aide ne contient tous ces mots.",
+  start: "Utiliser la console",
+  topics: {
+    start: [
+      "Studio est la console web d'un serveur NEXUSWAVE : elle montre ce que le serveur sait et lui envoie vos ordres. Elle n'active jamais la RF : aucun ordre ne démarre un émetteur.",
+      "En haut, « {t.language} » et « {theme.theme} » changent la langue et les couleurs. Ce navigateur retient les deux.",
+      "Si le serveur demande qui lit, connectez-vous dans « {acc.accounts} », ou ouvrez « {t.haveReadToken} » et saisissez le jeton de lecture. La session ou le jeton ne durent que tant que cette page est ouverte : après un rechargement, redonnez-les. Sans HTTPS, ils circulent en clair.",
+      "Les nœuds, la chaîne audio, les alarmes, les chaînes et l'automatisation sont redemandés toutes les {refresh} secondes.",
+      "Les valeurs marquées comme simulées n'ont pas été mesurées sur du matériel réel. Ce logiciel n'a pas été validé sur du matériel réel.",
+    ],
+    nodes: [
+      "Liste chaque nœud signalé par le serveur, avec « {t.online} » ou « {t.offline} ».",
+      "« {t.noNodes} » signifie que le serveur répond mais qu'aucun nœud ne lui a rien envoyé. « {t.noServer} » signifie que la console n'atteint pas le serveur.",
+    ],
+    alarms: [
+      "Chaque alarme active montre son titre, que faire, sa gravité, le nœud et depuis quand. Si l'alarme porte une mesure ou est marquée comme simulée, c'est affiché aussi, ainsi que la personne qui l'a acquittée.",
+      "« {t.acknowledge} » est proposé à un opérateur, technicien ou administrateur connecté. Cela note que l'alarme a été vue ; elle n'est pas levée pour autant.",
+      "« {t.alarmHistory} » liste les 20 derniers évènements : déclenchée, acquittée et levée, par qui, et combien de temps l'alarme est restée active.",
+    ],
+    chain: [
+      "Pour chaque nœud de la chaîne audio : niveau en dBFS, dérive d'horloge en ppm, paquets RTP reçus, perdus et réordonnés, limiteur de crêtes et PI et PS du RDS.",
+      "Le limiteur de crêtes est sur « {t.limiterActive} » quand il réduit les crêtes, sur « {t.limiterIdle} » quand il est en service sans être nécessaire, ou sur « {t.limiterOff} ».",
+      "Cette section ne fait qu'afficher. Rien ne s'y règle.",
+    ],
+    redundancy: [
+      "Montre la branche choisie, principale ou de secours, si le choix est automatique ou manuel, la dernière bascule et l'état de chaque branche avec ses raisons.",
+      "Un opérateur, technicien ou administrateur connecté dispose de « {ops.useMain} » et « {ops.useBackup} ». « {ops.release} » apparaît tant qu'une branche est choisie à la main, et « {ops.unlock} » tant que la chaîne est verrouillée.",
+      "Verrous : « {ops.lockFlapping} » ; « {ops.lockSplit} ».",
+      "« {ops.history} » liste les 20 derniers évènements. Tout cela choisit seulement une branche ; la RF n'est jamais activée.",
+    ],
+    orders: [
+      "Connectez-vous comme opérateur, technicien ou administrateur pour voir les ordres et en donner.",
+      "Choisissez un nœud et un ordre. « {ops.identify} » ne demande pas de confirmation. « {ops.restart} » (technicien ou administrateur seulement) et « {ops.stop} » demandent de cocher la confirmation avant « {ops.send} ».",
+      "« {ops.latest} » liste les 20 derniers ordres, qui les a envoyés et comment ils ont fini : {ops.sent}, {ops.acknowledged}, {ops.done}, {ops.rejected}, {ops.failed} ou {ops.timedOut}. Un ordre envoyé n'est pas fait tant que le nœud n'a pas répondu.",
+      "Le démarrage d'un émetteur n'est pas proposé. Si le serveur n'a pas de broker MQTT, rien n'est envoyé.",
+    ],
+    automation: [
+      "Montre la source et le profil choisis maintenant, pourquoi (par défaut, programmation, secours sur silence ou choix manuel) et l'heure utilisée par la programmation. Elle choisit seulement une source et un profil ; elle n'active jamais la RF. Si le serveur a l'automatisation coupée, la section indique « {auto.off} »",
+      "Un opérateur, technicien ou administrateur connecté peut choisir à la main : source, profil et « {auto.select} ». Indiquez un nombre de minutes, ou laissez vide pour garder le choix jusqu'à « {auto.release} ».",
+      "« {auto.calendar} » montre ce qui est programmé chaque jour de la semaine et à des dates isolées.",
+      "Un technicien ou administrateur dispose de « {auto.edit} » : fuseau horaire, sources, profils, ce qui passe quand rien n'est programmé, entrées hebdomadaires ou datées, et le secours sur silence (niveau en dBFS, durées en millisecondes et source de secours). « {auto.save} » l'envoie au serveur, qui la vérifie. Si quelqu'un a changé la programmation entre-temps, annulez et recommencez.",
+      "« {auto.history} » liste les 20 derniers changements.",
+    ],
+    rds: [
+      "L'éditeur travaille dans ce navigateur et n'exige pas de connexion pour modifier. « {rds.open} » lit un fichier .rds et « {rds.save} » télécharge les réglages sous station-PI.rds.",
+      "Il contient le code PI (quatre chiffres hexadécimaux), le nom du programme (8 caractères au plus, fixe ou défilant), RadioText (64 au plus), le type de programme, les indicateurs trafic et autres, les fréquences alternatives, l'heure et jusqu'à 8 autres réseaux (EON).",
+      "Les problèmes sont listés sous les champs ; enregistrer et envoyer restent désactivés tant qu'ils subsistent. Quand les réglages sont justes, l'éditeur liste les noms envoyés à un récepteur.",
+      "Pour les envoyer à un nœud, connectez-vous comme opérateur, technicien ou administrateur, choisissez le nœud RDS (la liste contient tous les nœuds, pas seulement les nœuds RDS), cochez la confirmation et appuyez sur « {rds.sendRds} ». La réponse du nœud apparaît sous « {ops.orders} ». L'envoi à un nœud réel n'a pas été essayé.",
+      "Le type de programme 31 est l'alerte d'urgence : les récepteurs y réagissent.",
+    ],
+    accounts: [
+      "Connectez-vous avec votre nom et votre mot de passe, plus un code ou un code de récupération si le second facteur est activé. Le serveur a besoin d'un dossier de données pour avoir des comptes.",
+      "Le premier compte se crée avec le jeton d'administrateur du serveur, et doit être un administrateur.",
+      "Rôles : un observateur ne fait que lire ; un opérateur acquitte aussi les alarmes et donne des ordres, sauf redémarrer un nœud ; un technicien peut aussi redémarrer des nœuds et modifier la programmation ; un administrateur gère en plus les comptes.",
+      "Vous pouvez changer votre mot de passe (12 caractères ou plus) et activer le second facteur avec le code QR. Les codes de récupération ne sont montrés qu'une fois : enregistrez-les. De nouveaux codes remplacent les anciens.",
+      "Un administrateur ajoute et supprime des comptes, change les rôles et les mots de passe, réinitialise un second facteur, et télécharge ou restaure une sauvegarde protégée par une phrase secrète. La restauration demande de saisir restore et déconnecte tout le monde.",
+      "Le journal d'audit, pour un administrateur ou un technicien, montre les 100 dernières entrées. Sans dossier de données, il est perdu au redémarrage du serveur.",
+    ],
+    updates: [
+      "Pour un administrateur ou technicien connecté, ou avec le jeton d'administrateur. Le serveur refuse ce que votre rôle ne permet pas, et les mises à jour peuvent y être désactivées.",
+      "Pour le serveur et Studio, la version installée est affichée. Utilisez « {t.upCheck} », ou « {t.upFromFile} » avec le paquet (.tgz) et son fichier de signature (.sig.json).",
+      "Seuls les paquets signés sont acceptés. Depuis cette page, rien ne s'installe tant que vous n'avez pas saisi le nom du programme et appuyé sur « {t.upInstall} ». Si la nouvelle version ne va pas, la précédente repart ; « {t.upGoBack} » y revient à la main.",
+      "Attendez cinq minutes entre deux installations. Après une mise à jour de Studio, rechargez la page. Une machine simulée le dit : rien de réel n'y est modifié.",
+    ],
+    system: [
+      "Pour un administrateur ou technicien connecté, ou avec le jeton d'administrateur.",
+      "Montre la version du serveur, la durée de marche, la mémoire et le disque libres, la température, le dossier de données, MQTT et les mises à jour. Ces valeurs ne se rafraîchissent pas seules : utilisez « {sys.refresh} ».",
+      "« {sys.showLogs} » montre les 500 dernières lignes du journal du serveur, téléchargeables. « {sys.diagnostics} » enregistre un fichier sans jetons, mots de passe, noms de compte ni adresses réseau ; il nomme les nœuds.",
+      "« {sys.restart} » n'apparaît que si le serveur l'autorise, et demande confirmation. Les sessions sont fermées.",
+    ],
+    help: [
+      "Chaque section a son « {ui.panel} ». Ce panneau les réunit toutes.",
+      "Tapez un ou plusieurs mots pour chercher : les sujets qui les contiennent tous sont affichés. Majuscules et accents sont sans importance.",
+      "L'aide décrit cette version de Studio. L'effet d'une commande dépend aussi de la version et des réglages du serveur.",
+    ],
+  },
+};
+export default help;

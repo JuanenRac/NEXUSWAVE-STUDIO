@@ -6,11 +6,12 @@ import { ApiError, cleanToken } from "../api/client";
 import { COMPONENTS, signatureHeader, UpdateApi, type Component, type UpdateStatus } from "../api/update";
 import { refreshInterval } from "../config";
 import type { Session } from "../api/accounts";
-import type { Texts } from "../locales/index";
+import { PanelHelp } from "../help/PanelHelp";
+import type { Language, Texts } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { codeText, failureText } from "./updateText";
 
-export function Updates({ texts, session }: { texts: Texts; session: Session | null }) {
+export function Updates({ language, texts, session }: { language: Language; texts: Texts; session: Session | null }) {
   const [open, setOpen] = useState(false);
   // Memory only, like the read token: it is gone when the page is closed or reloaded.
   const [typed, setToken] = useState<string | null>(null);
@@ -114,6 +115,7 @@ export function Updates({ texts, session }: { texts: Texts; session: Session | n
     <DisclosurePanel id="updates" title={texts.updates} open={open} onToggle={() => setOpen(!open)} showText={texts.upShow} hideText={texts.upHide}>
       {!open ? null : (
         <>
+          <PanelHelp topic="updates" language={language} />
           {token === null ? (
             <form onSubmit={useToken} autoComplete="off">
               <label>

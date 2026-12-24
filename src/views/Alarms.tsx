@@ -5,6 +5,7 @@ import { useState } from "react";
 import { alarmText } from "../alarms/catalogue";
 import type { Session } from "../api/accounts";
 import { acknowledgeAlarm, type Alarm, type Alarms as AlarmsData } from "../api/alarms";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
 import { AlarmList } from "../ui/components/AlarmList";
@@ -60,6 +61,7 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
   });
   return (
     <Panel id="alarms" title={texts.alarms} busy={state === "loading"}>
+      <PanelHelp topic="alarms" language={language} />
       {state === "ready" ? null : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {failed ? <p role="alert">{texts.acknowledgeFailed}</p> : null}
       {state !== "ready" && shown.length === 0 ? null : (

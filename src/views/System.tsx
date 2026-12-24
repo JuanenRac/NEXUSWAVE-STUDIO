@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import type { Session } from "../api/accounts";
 import { ApiError, cleanToken } from "../api/client";
 import { SystemApi, type Summary } from "../api/system";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { duration, megabytes, SYSTEM_TEXTS, systemFailure, type SystemTexts } from "./systemText";
@@ -91,6 +92,7 @@ export function System({ language, session }: { language: Language; session: Ses
     <DisclosurePanel id="system" title={texts.system} open={open} onToggle={() => setOpen(!open)} showText={texts.show} hideText={texts.hide}>
       {!open ? null : (
         <>
+          <PanelHelp topic="system" language={language} />
           {token === null ? (
             <form onSubmit={useToken} autoComplete="off">
               <label>

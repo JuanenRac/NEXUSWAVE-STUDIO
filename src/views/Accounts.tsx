@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AccountApi, PASSWORD_MIN, ROLES, type Account, type AuditEntry, type Role, type Session } from "../api/accounts";
 import { ApiError, cleanToken } from "../api/client";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { ACCOUNT_TEXTS, accountFailure, type AccountText } from "./accountText";
@@ -142,6 +143,7 @@ export function Accounts({ language, session, onSession, required = false }: Pro
     <DisclosurePanel id="accounts" title={t.accounts} open={open} onToggle={() => setOpen(!open)} showText={t.show} hideText={t.hide}>
       {!open ? null : (
         <>
+          <PanelHelp topic="accounts" language={language} />
           {message !== null ? <p role="alert">{t[message]}</p> : null}
           {session === null ? (
             <>

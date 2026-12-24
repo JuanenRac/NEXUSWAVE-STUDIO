@@ -4,6 +4,7 @@
 import { useState } from "react";
 import type { Session } from "../api/accounts";
 import { LEGS, releaseChain, selectLeg, unlockChain, type Chain, type Redundancy as Data } from "../api/redundancy";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
@@ -92,6 +93,7 @@ export function Redundancy({ data, state, session, language, texts }: Props) {
 
   return (
     <Panel id="redundancy" title={t.title} busy={state === "loading"}>
+      <PanelHelp topic="redundancy" language={language} />
       {data.simulated ? <p role="note">{texts.simulatedData}</p> : null}
       <p role="note">{t.selectionOnly}</p>
       {state === "ready" ? (data.chains.length === 0 ? <p>{t.none}</p> : null) : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}

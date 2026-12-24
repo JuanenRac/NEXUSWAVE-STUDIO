@@ -1,0 +1,86 @@
+// NEXUSWAVE-STUDIO - help of each section of the console (en).
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+// A name between braces, such as {ops.useMain}, is replaced by the text the console shows on that control.
+import type { HelpText } from "./types";
+
+const help: HelpText = {
+  panel: "Help for this section",
+  search: "Search the help",
+  none: "No help topic has all those words.",
+  start: "Using the console",
+  topics: {
+    start: [
+      "Studio is the web console of a NEXUSWAVE server: it shows what the server knows and sends it what you order. It never switches RF on: it has no order to start a transmitter.",
+      "At the top, \"{t.language}\" and \"{theme.theme}\" change the language and the colours. Both are remembered in this browser.",
+      "If the server asks who is reading, sign in under \"{acc.accounts}\", or open \"{t.haveReadToken}\" and type the read token. A session or a token is kept only while this page is open: after a reload, give it again. Without HTTPS it travels unencrypted.",
+      "Nodes, audio chain, alarms, chains and automation are asked for again every {refresh} seconds.",
+      "Values marked as simulated were not measured on real equipment. This software has not been validated on real equipment.",
+    ],
+    nodes: [
+      "Lists each node the server reports, with \"{t.online}\" or \"{t.offline}\".",
+      "\"{t.noNodes}\" means the server answers but no node has sent anything to it. \"{t.noServer}\" means the console cannot reach the server.",
+    ],
+    alarms: [
+      "Each active alarm shows its title, what to do, how serious it is, the node and since when. If the alarm carries a reading or is marked as simulated, that is shown too, and who acknowledged it.",
+      "\"{t.acknowledge}\" is offered to a signed in operator, technician or administrator. It records that the alarm was seen; it does not clear it.",
+      "\"{t.alarmHistory}\" lists the last 20 events: raised, acknowledged and cleared, by whom, and for how long the alarm was active.",
+    ],
+    chain: [
+      "For each node of the audio chain: level in dBFS, clock drift in ppm, RTP packets received, lost and reordered, peak limiter and RDS PI and PS.",
+      "The peak limiter is \"{t.limiterActive}\" when it is reducing peaks, \"{t.limiterIdle}\" when it is on but not needed, or \"{t.limiterOff}\".",
+      "This section only shows. Nothing is set here.",
+    ],
+    redundancy: [
+      "Shows which leg is selected, main or backup, whether the choice is automatic or by hand, the last switch and the health of each leg with its reasons.",
+      "A signed in operator, technician or administrator has \"{ops.useMain}\" and \"{ops.useBackup}\". \"{ops.release}\" appears while a leg is chosen by hand, and \"{ops.unlock}\" while the chain is locked.",
+      "Locks: \"{ops.lockFlapping}\"; \"{ops.lockSplit}\".",
+      "\"{ops.history}\" lists the last 20 events. All this only selects a leg; it never switches RF on.",
+    ],
+    orders: [
+      "Sign in as an operator, technician or administrator to see the orders and give them.",
+      "Choose a node and an order. \"{ops.identify}\" needs no confirmation. \"{ops.restart}\" (technician or administrator only) and \"{ops.stop}\" need the confirmation box ticked before \"{ops.send}\".",
+      "\"{ops.latest}\" lists the last 20 orders with who sent them and how they ended: {ops.sent}, {ops.acknowledged}, {ops.done}, {ops.rejected}, {ops.failed} or {ops.timedOut}. An order that was sent is not yet done until the node answers.",
+      "Starting a transmitter is not offered. If the server has no MQTT broker, nothing is sent.",
+    ],
+    automation: [
+      "Shows the source and the profile selected now, why (default, schedule, silence fallback or chosen by hand) and the time the schedule uses. It only selects a source and a profile; it never switches RF on. If the server has automation off, the section says \"{auto.off}\"",
+      "A signed in operator, technician or administrator can choose by hand: source, profile and \"{auto.select}\". Give a number of minutes, or leave it empty to keep the choice until \"{auto.release}\".",
+      "\"{auto.calendar}\" shows what is scheduled on each day of the week and on single dates.",
+      "A technician or administrator has \"{auto.edit}\": time zone, sources, profiles, what plays when nothing is scheduled, weekly or dated entries, and the silence fallback (level in dBFS, times in milliseconds and reserve source). \"{auto.save}\" sends it to the server, which checks it. If somebody else changed the schedule meanwhile, cancel and edit again.",
+      "\"{auto.history}\" lists the last 20 changes.",
+    ],
+    rds: [
+      "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",
+      "It holds the PI code (four hexadecimal digits), the programme name (up to 8 characters, fixed or scrolling), RadioText (up to 64), programme type, traffic and other marks, alternative frequencies, clock time and up to 8 other networks (EON).",
+      "Problems are listed below the fields, and saving and sending stay disabled until they are solved. When the settings are right, the editor lists the names a receiver is sent.",
+      "To send them to a node, sign in as an operator, technician or administrator, choose the RDS node (the list has every node, not only RDS ones), tick the confirmation and press \"{rds.sendRds}\". The answer of the node appears under \"{ops.orders}\". Sending to a real node has not been tried.",
+      "Programme type 31 is the emergency alarm: receivers act on it.",
+    ],
+    accounts: [
+      "Sign in with your name and password, and with a code or a recovery code if you have the second factor on. The server needs a data folder to have accounts.",
+      "The first account is made with the administrator token of the server, and must be an administrator.",
+      "Roles: an observer only reads; an operator also acknowledges alarms and gives orders, except restarting a node; a technician can also restart nodes and edit the schedule; an administrator also manages the accounts.",
+      "You can change your password (12 characters or more) and turn the second factor on with the QR code. The recovery codes are shown only once: save them. You can make new ones, which replace the old ones.",
+      "An administrator adds and removes accounts, changes roles and passwords, resets a second factor, and downloads or restores a backup protected by a passphrase. Restoring asks you to type restore, and signs everybody out.",
+      "The audit log, for an administrator or technician, shows the last 100 entries. Without a data folder it is lost when the server restarts.",
+    ],
+    updates: [
+      "For a signed in administrator or technician, or with the administrator token. The server refuses what your role does not allow, and updating may be switched off on it.",
+      "For the server and Studio it shows the installed version. Use \"{t.upCheck}\", or \"{t.upFromFile}\" with the package (.tgz) and its signature file (.sig.json).",
+      "Only signed packages are accepted. From here nothing is installed until you type the program name and press \"{t.upInstall}\". If the new version is not well, the previous one runs again; \"{t.upGoBack}\" returns to it by hand.",
+      "Wait five minutes between installations. After updating Studio, reload the page. A simulated machine says so: nothing real is changed there.",
+    ],
+    system: [
+      "For a signed in administrator or technician, or with the administrator token.",
+      "Shows server version, running time, free memory and disk, temperature, data folder, MQTT and updates. These do not refresh by themselves: use \"{sys.refresh}\".",
+      "\"{sys.showLogs}\" shows the last 500 lines of the server log, which you can download. \"{sys.diagnostics}\" saves a file with no tokens, passwords, account names or network addresses; it does name the nodes.",
+      "\"{sys.restart}\" appears only if the server allows it, and asks first. Sessions are closed.",
+    ],
+    help: [
+      "Every section has its own \"{ui.panel}\". This panel gathers them all.",
+      "Type one or more words to search: the topics that have all of them are shown. Capitals and accents do not matter.",
+      "The help describes this version of Studio. What a control does also depends on the version and settings of the server.",
+    ],
+  },
+};
+export default help;

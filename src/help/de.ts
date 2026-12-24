@@ -1,0 +1,85 @@
+// NEXUSWAVE-STUDIO - help of each section of the console (de).
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+import type { HelpText } from "./types";
+
+const help: HelpText = {
+  panel: "Hilfe zu diesem Abschnitt",
+  search: "In der Hilfe suchen",
+  none: "Kein Hilfethema enthält alle diese Wörter.",
+  start: "Die Konsole benutzen",
+  topics: {
+    start: [
+      "Studio ist die Webkonsole eines NEXUSWAVE-Servers: Sie zeigt, was der Server weiß, und sendet ihm Ihre Befehle. HF wird nie eingeschaltet: Es gibt keinen Befehl, um einen Sender zu starten.",
+      "Oben ändern „{t.language}“ und „{theme.theme}“ die Sprache und die Farben. Beides merkt sich dieser Browser.",
+      "Fragt der Server, wer liest, melden Sie sich unter „{acc.accounts}“ an oder öffnen Sie „{t.haveReadToken}“ und geben Sie das Lese-Token ein. Sitzung und Token bleiben nur, solange diese Seite offen ist: nach dem Neuladen erneut eingeben. Ohne HTTPS werden sie unverschlüsselt übertragen.",
+      "Knoten, Audiokette, Alarme, Ketten und Automatik werden alle {refresh} Sekunden neu abgefragt.",
+      "Als simuliert markierte Werte wurden nicht an echten Geräten gemessen. Diese Software wurde nicht an echten Geräten validiert.",
+    ],
+    nodes: [
+      "Listet jeden Knoten, den der Server meldet, mit „{t.online}“ oder „{t.offline}“.",
+      "„{t.noNodes}“ heißt, der Server antwortet, aber noch kein Knoten hat ihm etwas gesendet. „{t.noServer}“ heißt, die Konsole erreicht den Server nicht.",
+    ],
+    alarms: [
+      "Jeder aktive Alarm zeigt Titel, was zu tun ist, Schweregrad, Knoten und seit wann. Trägt der Alarm einen Messwert oder ist er als simuliert markiert, wird auch das gezeigt, ebenso wer ihn bestätigt hat.",
+      "„{t.acknowledge}“ wird angemeldeten Bedienern, Technikern und Administratoren angeboten. Es hält fest, dass der Alarm gesehen wurde; er wird dadurch nicht aufgehoben.",
+      "„{t.alarmHistory}“ listet die letzten 20 Ereignisse: ausgelöst, bestätigt und aufgehoben, von wem, und wie lange der Alarm aktiv war.",
+    ],
+    chain: [
+      "Je Knoten der Audiokette: Pegel in dBFS, Taktabweichung in ppm, empfangene, verlorene und vertauschte RTP-Pakete, Spitzenbegrenzer sowie RDS PI und PS.",
+      "Der Spitzenbegrenzer steht auf „{t.limiterActive}“, wenn er Spitzen verringert, auf „{t.limiterIdle}“, wenn er eingeschaltet ist, aber nicht gebraucht wird, oder auf „{t.limiterOff}“.",
+      "Dieser Abschnitt zeigt nur an. Hier wird nichts eingestellt.",
+    ],
+    redundancy: [
+      "Zeigt, welcher Zweig gewählt ist, Haupt oder Reserve, ob die Wahl automatisch oder von Hand ist, die letzte Umschaltung und den Zustand jedes Zweigs mit Gründen.",
+      "Angemeldete Bediener, Techniker und Administratoren haben „{ops.useMain}“ und „{ops.useBackup}“. „{ops.release}“ erscheint, solange ein Zweig von Hand gewählt ist, „{ops.unlock}“, solange die Kette gesperrt ist.",
+      "Sperren: „{ops.lockFlapping}“; „{ops.lockSplit}“.",
+      "„{ops.history}“ listet die letzten 20 Ereignisse. All das wählt nur einen Zweig; HF wird nie eingeschaltet.",
+    ],
+    orders: [
+      "Als Bediener, Techniker oder Administrator anmelden, um Befehle zu sehen und zu geben.",
+      "Wählen Sie Knoten und Befehl. „{ops.identify}“ braucht keine Bestätigung. „{ops.restart}“ (nur Techniker oder Administrator) und „{ops.stop}“ brauchen das angekreuzte Bestätigungsfeld vor „{ops.send}“.",
+      "„{ops.latest}“ listet die letzten 20 Befehle, wer sie gesendet hat und wie sie endeten: {ops.sent}, {ops.acknowledged}, {ops.done}, {ops.rejected}, {ops.failed} oder {ops.timedOut}. Ein gesendeter Befehl ist erst erledigt, wenn der Knoten antwortet.",
+      "Das Starten eines Senders wird nicht angeboten. Hat der Server keinen MQTT-Broker, wird nichts gesendet.",
+    ],
+    automation: [
+      "Zeigt die jetzt gewählte Quelle und das Profil, den Grund (Standard, Zeitplan, Stille-Reserve oder von Hand) und die Uhrzeit, die der Zeitplan verwendet. Es wählt nur Quelle und Profil; HF wird nie eingeschaltet. Ist die Automatik auf dem Server aus, meldet der Abschnitt „{auto.off}“",
+      "Angemeldete Bediener, Techniker und Administratoren können von Hand wählen: Quelle, Profil und „{auto.select}“. Geben Sie Minuten an oder lassen Sie das Feld leer, damit die Wahl bis „{auto.release}“ bleibt.",
+      "„{auto.calendar}“ zeigt, was an jedem Wochentag und an einzelnen Daten geplant ist.",
+      "Techniker und Administratoren haben „{auto.edit}“: Zeitzone, Quellen, Profile, was läuft, wenn nichts geplant ist, wöchentliche oder datierte Einträge und die Stille-Reserve (Pegel in dBFS, Zeiten in Millisekunden und Reservequelle). „{auto.save}“ sendet ihn an den Server, der ihn prüft. Hat inzwischen jemand anderes den Zeitplan geändert, abbrechen und neu bearbeiten.",
+      "„{auto.history}“ listet die letzten 20 Änderungen.",
+    ],
+    rds: [
+      "Der Editor arbeitet in diesem Browser und braucht zum Bearbeiten keine Anmeldung. „{rds.open}“ liest eine .rds-Datei, „{rds.save}“ lädt die Einstellungen als station-PI.rds herunter.",
+      "Er enthält den PI-Code (vier Hexadezimalziffern), den Programmnamen (bis 8 Zeichen, fest oder laufend), RadioText (bis 64), Programmtyp, Verkehrs- und weitere Kennzeichen, alternative Frequenzen, Uhrzeit und bis zu 8 weitere Netze (EON).",
+      "Probleme stehen unter den Feldern; Speichern und Senden bleiben gesperrt, bis sie behoben sind. Sind die Einstellungen richtig, listet der Editor die Namen, die ein Empfänger erhält.",
+      "Zum Senden an einen Knoten als Bediener, Techniker oder Administrator anmelden, den RDS-Knoten wählen (die Liste enthält alle Knoten, nicht nur RDS-Knoten), die Bestätigung ankreuzen und „{rds.sendRds}“ drücken. Die Antwort des Knotens erscheint unter „{ops.orders}“. Das Senden an einen echten Knoten wurde nicht erprobt.",
+      "Programmtyp 31 ist der Notfallalarm: Empfänger reagieren darauf.",
+    ],
+    accounts: [
+      "Melden Sie sich mit Name und Passwort an, bei eingeschaltetem zweitem Faktor zusätzlich mit einem Code oder Wiederherstellungscode. Für Konten braucht der Server einen Datenordner.",
+      "Das erste Konto wird mit dem Administrator-Token des Servers angelegt und muss ein Administrator sein.",
+      "Rollen: Beobachter lesen nur; Bediener bestätigen außerdem Alarme und geben Befehle, außer dem Neustart eines Knotens; Techniker dürfen auch Knoten neu starten und den Zeitplan bearbeiten; Administratoren verwalten außerdem die Konten.",
+      "Sie können Ihr Passwort ändern (12 Zeichen oder mehr) und den zweiten Faktor mit dem QR-Code einschalten. Die Wiederherstellungscodes werden nur einmal gezeigt: speichern Sie sie. Neue Codes ersetzen die alten.",
+      "Administratoren legen Konten an und entfernen sie, ändern Rollen und Passwörter, setzen einen zweiten Faktor zurück und laden eine durch eine Passphrase geschützte Sicherung herunter oder spielen sie ein. Zum Wiederherstellen ist restore einzutippen; danach sind alle abgemeldet.",
+      "Das Prüfprotokoll, für Administratoren und Techniker, zeigt die letzten 100 Einträge. Ohne Datenordner geht es beim Neustart des Servers verloren.",
+    ],
+    updates: [
+      "Für angemeldete Administratoren und Techniker oder mit dem Administrator-Token. Der Server lehnt ab, was Ihre Rolle nicht erlaubt, und Aktualisierungen können dort abgeschaltet sein.",
+      "Für Server und Studio wird die installierte Version angezeigt. Verwenden Sie „{t.upCheck}“ oder „{t.upFromFile}“ mit dem Paket (.tgz) und seiner Signaturdatei (.sig.json).",
+      "Nur signierte Pakete werden angenommen. Von hier aus wird nichts installiert, bis Sie den Programmnamen eintippen und „{t.upInstall}“ drücken. Läuft die neue Version nicht richtig, läuft wieder die vorige; „{t.upGoBack}“ kehrt von Hand zu ihr zurück.",
+      "Zwischen zwei Installationen fünf Minuten warten. Nach einer Studio-Aktualisierung die Seite neu laden. Eine simulierte Maschine sagt das: dort wird nichts Echtes geändert.",
+    ],
+    system: [
+      "Für angemeldete Administratoren und Techniker oder mit dem Administrator-Token.",
+      "Zeigt Serverversion, Laufzeit, freien Speicher und Plattenplatz, Temperatur, Datenordner, MQTT und Aktualisierungen. Die Werte erneuern sich nicht selbst: „{sys.refresh}“ verwenden.",
+      "„{sys.showLogs}“ zeigt die letzten 500 Zeilen des Serverprotokolls, die Sie herunterladen können. „{sys.diagnostics}“ speichert eine Datei ohne Tokens, Passwörter, Kontonamen und Netzwerkadressen; die Knoten werden genannt.",
+      "„{sys.restart}“ erscheint nur, wenn der Server es erlaubt, und fragt vorher nach. Sitzungen werden beendet.",
+    ],
+    help: [
+      "Jeder Abschnitt hat seine „{ui.panel}“. Dieser Bereich sammelt alle.",
+      "Zum Suchen ein oder mehrere Wörter eingeben: angezeigt werden die Themen, die alle enthalten. Groß- und Kleinschreibung und Akzente spielen keine Rolle.",
+      "Die Hilfe beschreibt diese Studio-Version. Was ein Bedienelement tut, hängt auch von Version und Einstellungen des Servers ab.",
+    ],
+  },
+};
+export default help;

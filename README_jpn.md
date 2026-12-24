@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| テスト | 119 (`node --test`, Playwright) |
+| テスト | 123 (`node --test`, Playwright) |
 
 ## 概要
 
