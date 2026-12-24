@@ -93,6 +93,8 @@ const help: HelpText = {
       "Les problèmes sont listés sous les champs ; enregistrer et envoyer restent désactivés tant qu'ils subsistent. Quand les réglages sont justes, l'éditeur liste les noms envoyés à un récepteur.",
       "Pour les envoyer à un nœud, connectez-vous comme opérateur, technicien ou administrateur, choisissez le nœud RDS (la liste contient tous les nœuds, pas seulement les nœuds RDS), cochez la confirmation et appuyez sur « {rds.sendRds} ». La réponse du nœud apparaît sous « {ops.orders} ». L'envoi à un nœud réel n'a pas été essayé.",
       "Le type de programme 31 est l'alerte d'urgence : les récepteurs y réagissent.",
+      "Le profil complet ajoute l'entrée UECP, les groupes libres et les applications de données ouvertes ; l'avancé, la grille suivie par le nœud et l'entrée « titre en cours ». Tout est désactivé tant que vous ne l'activez pas.",
+      "Les entrées UECP et « titre en cours » n'ont pas de mot de passe : indiquez la seule adresse autorisée ou gardez leurs ports dans un réseau de confiance. Tant qu'une est active, un avertissement reste affiché, quel que soit le profil.",
     ],
     accounts: [
       "Connectez-vous avec votre nom et votre mot de passe, plus un code ou un code de récupération si le second facteur est activé. Le serveur a besoin d'un dossier de données pour avoir des comptes.",

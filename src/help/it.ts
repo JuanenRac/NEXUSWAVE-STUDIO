@@ -93,6 +93,8 @@ const help: HelpText = {
       "I problemi sono elencati sotto i campi; salvare e inviare restano disattivati finché non sono risolti. Quando le impostazioni sono corrette, l'editor elenca i nomi inviati a un ricevitore.",
       "Per inviarle a un nodo, accedi come operatore, tecnico o amministratore, scegli il nodo RDS (l'elenco ha tutti i nodi, non solo quelli RDS), spunta la conferma e premi «{rds.sendRds}». La risposta del nodo compare in «{ops.orders}». L'invio a un nodo reale non è stato provato.",
       "Il tipo di programma 31 è l'allarme di emergenza: i ricevitori vi reagiscono.",
+      "Il profilo completo aggiunge l'ingresso UECP, i gruppi liberi e le applicazioni dati aperte; l'avanzato l'orario seguito dal nodo e l'ingresso «in riproduzione». Tutto è spento finché non lo attivi.",
+      "Gli ingressi UECP e «in riproduzione» non hanno password: indica l'unico indirizzo ammesso o tieni le porte in una rete fidata. Finché uno è attivo resta visibile un avviso, con qualsiasi profilo.",
     ],
     accounts: [
       "Accedi con nome e password, e con un codice o un codice di recupero se hai attivo il secondo fattore. Il server ha bisogno di una cartella dati per avere account.",

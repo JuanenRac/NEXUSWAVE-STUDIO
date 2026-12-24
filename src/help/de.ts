@@ -93,6 +93,8 @@ const help: HelpText = {
       "Probleme stehen unter den Feldern; Speichern und Senden bleiben gesperrt, bis sie behoben sind. Sind die Einstellungen richtig, listet der Editor die Namen, die ein Empfänger erhält.",
       "Zum Senden an einen Knoten als Bediener, Techniker oder Administrator anmelden, den RDS-Knoten wählen (die Liste enthält alle Knoten, nicht nur RDS-Knoten), die Bestätigung ankreuzen und „{rds.sendRds}“ drücken. Die Antwort des Knotens erscheint unter „{ops.orders}“. Das Senden an einen echten Knoten wurde nicht erprobt.",
       "Programmtyp 31 ist der Notfallalarm: Empfänger reagieren darauf.",
+      "Das vollständige Profil ergänzt den UECP-Eingang, freie Gruppen und offene Datenanwendungen; das fortgeschrittene den Zeitplan des Knotens und den Eingang „Jetzt läuft“. Alles ist aus, bis Sie es einschalten.",
+      "Die Eingänge UECP und „Jetzt läuft“ haben kein Passwort: Geben Sie die eine erlaubte Adresse an oder lassen Sie die Ports in einem vertrauenswürdigen Netz. Solange einer aktiv ist, bleibt in jedem Profil eine Warnung sichtbar.",
     ],
     accounts: [
       "Melden Sie sich mit Name und Passwort an, bei eingeschaltetem zweitem Faktor zusätzlich mit einem Code oder Wiederherstellungscode. Für Konten braucht der Server einen Datenordner.",

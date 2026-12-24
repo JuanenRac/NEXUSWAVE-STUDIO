@@ -13,12 +13,15 @@ export const atLeast = (chosen: Profile, needed: Profile): boolean => PROFILES.i
 const BASIC: Key[] = ["pi", "ps", "ps_mode", "radiotext", "pty", "tp", "ta"];
 const INTERMEDIATE: Key[] = ["af", "clock", "clock_offset", "music", "scroll_text", "scroll_step", "scroll_repeat"];
 
-export const profileOf = (key: Key): Profile => (BASIC.includes(key) ? "basic" : INTERMEDIATE.includes(key) ? "intermediate" : "advanced");
+// The timetable and "now playing" are advanced; UECP, free groups and open data are of the complete profile.
+export const profileOf = (key: Key): Profile =>
+  BASIC.includes(key) ? "basic" : INTERMEDIATE.includes(key) ? "intermediate" : key.startsWith("uecp") ? "complete" : "advanced";
 
 /** How many settings that are in use are not shown with this profile. */
 export function hiddenInUse(form: Form, chosen: Profile): number {
   const keys = (Object.keys(DEFAULTS) as Key[]).filter((key) => !atLeast(chosen, profileOf(key)) && form.fields[key] !== DEFAULTS[key]);
-  return keys.length + (atLeast(chosen, "advanced") ? 0 : form.networks.length);
+  return keys.length + (atLeast(chosen, "advanced") ? 0 : form.networks.length + form.slots.length) +
+    (atLeast(chosen, "complete") ? 0 : form.freeGroups.length + form.oda.length);
 }
 
 const read = <T>(storage: Storage | undefined, key: string, fallback: T, valid: (value: unknown) => value is T): T => {

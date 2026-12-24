@@ -93,6 +93,8 @@ const help: HelpText = {
       "Los problemas se listan bajo los campos, y guardar y enviar quedan desactivados hasta resolverlos. Cuando los ajustes son correctos, el editor lista los nombres que se envían a un receptor.",
       "Para enviarlos a un nodo, inicia sesión como operador, técnico o administrador, elige el nodo RDS (la lista tiene todos los nodos, no solo los de RDS), marca la confirmación y pulsa «{rds.sendRds}». La respuesta del nodo aparece en «{ops.orders}». El envío a un nodo real no se ha probado.",
       "El tipo de programa 31 es la alarma de emergencia: los receptores reaccionan a él.",
+      "El perfil completo añade la entrada UECP, los grupos libres y las aplicaciones de datos abiertas; el avanzado, el horario que sigue el nodo y la entrada «sonando ahora». Todo está apagado hasta que lo actives.",
+      "Las entradas UECP y «sonando ahora» no tienen contraseña: pon la única dirección permitida o deja sus puertos en una red de confianza. Mientras una esté activada se ve un aviso, con cualquier perfil.",
     ],
     accounts: [
       "Inicia sesión con tu nombre y contraseña, y con un código o un código de recuperación si tienes activado el segundo factor. El servidor necesita una carpeta de datos para tener cuentas.",

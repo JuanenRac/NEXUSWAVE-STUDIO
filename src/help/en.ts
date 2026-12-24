@@ -94,6 +94,8 @@ const help: HelpText = {
       "Problems are listed below the fields, and saving and sending stay disabled until they are solved. When the settings are right, the editor lists the names a receiver is sent.",
       "To send them to a node, sign in as an operator, technician or administrator, choose the RDS node (the list has every node, not only RDS ones), tick the confirmation and press \"{rds.sendRds}\". The answer of the node appears under \"{ops.orders}\". Sending to a real node has not been tried.",
       "Programme type 31 is the emergency alarm: receivers act on it.",
+      "The complete profile adds the UECP input, free groups and open data applications; the advanced one adds the timetable the node follows and the \"now playing\" input. Everything is off until you switch it on.",
+      "The UECP and \"now playing\" inputs have no password: give the one allowed address or keep their ports inside a trusted network. A warning stays on screen while one of them is on, with any profile.",
     ],
     accounts: [
       "Sign in with your name and password, and with a code or a recovery code if you have the second factor on. The server needs a data folder to have accounts.",
