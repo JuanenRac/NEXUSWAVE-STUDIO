@@ -72,6 +72,10 @@ const help: HelpText = {
       "Cuánto tiempo guarda el servidor las lecturas que se ven en «{history.title}». De fábrica, 24 horas. Un técnico o administrador puede cambiarlo, hasta lo que quepa en el espacio libre del disco y en la memoria del servidor.",
       "Un tiempo menor borra las lecturas más antiguas, previa confirmación. 0 desactiva el histórico.",
     ],
+    power: [
+      "La potencia que debe tener un transmisor a lo largo de la semana, por nodo. Está apagado hasta que se marca «{power.on}» y se guarda, y ninguna potencia pasa de «{power.max}». El perfil solo elige lo que se muestra.",
+      "Simulación: ningún nodo admite aún una orden de potencia, así que no se envía nada y desde aquí nunca se enciende la RF. Solo un administrador o un técnico puede guardar.",
+    ],
     rds: [
       "El perfil (Básico, Intermedio, Avanzado, Completo) elige lo que se muestra y se recuerda para cada persona en este navegador. Desde Avanzado, los textos en vivo de un nodo los lleva el servidor: nombres y RadioText por turnos, fuentes de datos, horario por franjas y mensajes por horario, cada uno con su interruptor, todo apagado hasta que lo enciendas.",
       "El editor trabaja en este navegador y no exige sesión para editar. «{rds.open}» lee un fichero .rds y «{rds.save}» descarga los ajustes como station-PI.rds.",

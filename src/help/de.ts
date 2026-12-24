@@ -72,6 +72,10 @@ const help: HelpText = {
       "Wie lange der Server die unter „{history.title}“ gezeigten Messwerte behält. Ab Werk 24 Stunden. Techniker und Administratoren können das ändern, bis zu dem, was in den freien Speicherplatz und den Arbeitsspeicher des Servers passt.",
       "Eine kürzere Zeit löscht nach Rückfrage die älteren Messwerte. 0 schaltet den Verlauf ab.",
     ],
+    power: [
+      "Die Leistung, die ein Sender im Wochenverlauf haben soll, je Knoten. Er ist aus, bis „{power.on}“ angehakt und gespeichert ist, und keine Leistung geht über „{power.max}“. Das Profil legt nur fest, was angezeigt wird.",
+      "Simulation: noch kein Knoten nimmt Leistungsbefehle an, es wird nichts gesendet und HF wird von hier nie eingeschaltet. Speichern können nur Administrator oder Techniker.",
+    ],
     rds: [
       "Das Profil (Einfach, Mittel, Fortgeschritten, Vollständig) legt fest, was angezeigt wird, und wird für jede Person in diesem Browser gemerkt. Ab Fortgeschritten führt der Server die Live-Texte eines Knotens: Namen und RadioTexte im Wechsel, Datenquellen, Zeitplan und zeitgesteuerte Meldungen, jeweils mit Schalter, alles aus, bis Sie es einschalten.",
       "Der Editor arbeitet in diesem Browser und braucht zum Bearbeiten keine Anmeldung. „{rds.open}“ liest eine .rds-Datei, „{rds.save}“ lädt die Einstellungen als station-PI.rds herunter.",

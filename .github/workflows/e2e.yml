@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: JuanenRac/NEXUSWAVE-SERVER
-          ref: c591ae4f3c74869020d0de24265be4897f826086
+          ref: 40bab42ac31bf6ebe97ca1be02381cceec484319
           path: nexuswave-server
           persist-credentials: false
       - name: Check out NEXUSWAVE-MONITORING

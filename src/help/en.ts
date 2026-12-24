@@ -73,6 +73,10 @@ const help: HelpText = {
       "How long the server keeps the readings shown under \"{history.title}\". It starts at 24 hours. A technician or administrator can change it, up to what fits in the free disk space and the memory of the server.",
       "A shorter time deletes the older readings, after asking. 0 switches the history off.",
     ],
+    power: [
+      "The power a transmitter should have along the week, set by node. It is off until \"{power.on}\" is checked and saved, and no power goes over \"{power.max}\". The profile only chooses what is shown.",
+      "Simulation: no node takes a power order yet, so nothing is sent and RF is never switched on from here. Only an administrator or a technician can save.",
+    ],
     rds: [
       "The profile (Basic, Intermediate, Advanced, Complete) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on.",
       "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",

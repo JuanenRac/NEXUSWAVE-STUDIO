@@ -10,6 +10,7 @@ Browser tests (Playwright) of Studio against NEXUSWAVE-SERVER as it is installed
 | `tests/operation.e2e.ts` | Simulated main and backup chain chosen by hand and returned, an order refused without an MQTT broker, no start of a transmitter offered |
 | `tests/emission.e2e.ts` | Silence switch off until switched on, emission log with its CSV, hours of the history changed |
 | `tests/rds_live.e2e.ts` | Profiles of the RDS editor; live texts of a node turned on, saved and previewed |
+| `tests/power.e2e.ts` | Power timetable of a transmitter: off until on, under the maximum, the level asked and the profiles |
 | `tests/updates.e2e.ts` | Check, install and go back on the simulated machine, with the confirmations |
 | `tests/appearance.e2e.ts` | Themes, the eight languages, narrow and phone windows |
 
