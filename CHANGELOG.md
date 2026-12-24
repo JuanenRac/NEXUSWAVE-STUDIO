@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Power timetable of a transmitter in the Emission area, with four profiles, the level asked now, the next change and the week, in the eight languages. Simulation: no node takes a power order yet.
 - RDS editor with four profiles (Basic, Intermediate, Advanced, Complete) chosen by each person: a lower one hides settings and keeps them. Names (PS) static, in turn, scrolling, word by word or in blocks, with an animated preview; presets saved by name; the parts the node cannot do yet shown disabled.
 - Live texts of an RDS node from the Advanced profile: names and RadioTexts in turn with the time, the day and the frequency, data sources with a test button, a weekly timetable with exceptions, messages by the clock and a preview of any moment; each part with its switch, off until turned on. It needs NEXUSWAVE-SERVER with these routes.
 - Emission page: what is on air, the switch to a reserve source on silence (off until it is switched on; moved here from the schedule editor) and the emission log with its duration, reason, simulated mark and CSV download, with its help, in the eight languages. It needs a NEXUSWAVE-SERVER with the emission log; today it fills only with the simulated automation. It never switches RF on.

@@ -72,6 +72,10 @@ const help: HelpText = {
       "Combien de temps le serveur conserve les mesures affichées dans « {history.title} ». 24 heures au départ. Un technicien ou administrateur peut le changer, dans la limite de l'espace disque libre et de la mémoire du serveur.",
       "Une durée plus courte supprime les mesures les plus anciennes, après confirmation. 0 désactive l'historique.",
     ],
+    power: [
+      "La puissance qu'un émetteur doit avoir au long de la semaine, par nœud. L'horaire est arrêté tant que « {power.on} » n'est pas coché et enregistré, et aucune puissance ne dépasse « {power.max} ». Le profil choisit seulement ce qui est affiché.",
+      "Simulation : aucun nœud n'accepte encore d'ordre de puissance, rien n'est envoyé et la RF n'est jamais activée d'ici. Seul un administrateur ou un technicien peut enregistrer.",
+    ],
     rds: [
       "Le profil (Basique, Intermédiaire, Avancé, Complet) choisit ce qui est affiché et est mémorisé pour chaque personne dans ce navigateur. À partir d'Avancé, le serveur tient les textes en direct d'un nœud : noms et RadioText à tour de rôle, sources de données, grille horaire et messages programmés, chacun avec son interrupteur, tout désactivé jusqu'à activation.",
       "L'éditeur travaille dans ce navigateur et n'exige pas de connexion pour modifier. « {rds.open} » lit un fichier .rds et « {rds.save} » télécharge les réglages sous station-PI.rds.",

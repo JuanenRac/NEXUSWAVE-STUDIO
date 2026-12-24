@@ -74,3 +74,8 @@ export function removePreset(user: string, name: string, storage = browserStorag
   write(storage, presetKey(user), list);
   return list;
 }
+
+/** The profile of the power timetable, chosen apart from the RDS one. */
+const powerKey = (user: string): string => `nexuswave.power.profile.${user}`;
+export const loadPowerProfile = (user: string, storage = browserStorage()): Profile => read(storage, powerKey(user), "basic", isProfile);
+export const savePowerProfile = (user: string, profile: Profile, storage = browserStorage()): void => write(storage, powerKey(user), profile);

@@ -12,6 +12,7 @@ import { RETENTION_TEXTS } from "../views/retentionText";
 import { HISTORY_TEXTS } from "../views/historyText";
 import { NAV_TEXTS } from "../views/navText";
 import { OPERATION_TEXTS } from "../views/operationText";
+import { powerTexts } from "../views/powerText";
 import { SYSTEM_TEXTS } from "../views/systemText";
 import de from "./de";
 import en from "./en";
@@ -40,6 +41,7 @@ function fill(language: Language, text: string): string {
     auto: AUTOMATION_TEXTS[language],
     air: EMISSION_TEXTS[language],
     keep: RETENTION_TEXTS[language],
+    power: powerTexts(language),
     rds: RDS_TEXTS[language],
     acc: ACCOUNT_TEXTS[language],
     sys: SYSTEM_TEXTS[language],
@@ -66,6 +68,7 @@ const TITLES: Record<Exclude<Topic, "start">, string> = {
   silence: "{air.silence}",
   emission: "{air.log}",
   retention: "{keep.title}",
+  power: "{power.title}",
   rds: "{rds.title}",
   accounts: "{acc.accounts}",
   updates: "{t.updates}",

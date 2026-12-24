@@ -18,6 +18,7 @@ import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
 import { Emission } from "./views/Emission";
+import { PowerSchedule } from "./views/PowerSchedule";
 import { Glance } from "./views/Glance";
 import { History } from "./views/History";
 import { NAV_TEXTS } from "./views/navText";
@@ -210,6 +211,7 @@ export function App() {
         </div>
         <div key="emission" className="nx-area" hidden={area !== "emission"}>
           {gate ? null : <Emission automation={automation} state={automationState} active={area === "emission"} token={readWith} session={session} language={language} texts={texts} />}
+          {gate ? null : <PowerSchedule language={language} nodes={nodes} session={session} token={readWith} />}
         </div>
         {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
         <div key="rds" className="nx-area" hidden={area !== "rds"}>

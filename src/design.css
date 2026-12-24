@@ -218,3 +218,8 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-week div { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; }
 .nx-week span[data-on="true"] { font-weight: 700; text-decoration: underline; }
 .nx-shown code, .nx-rds-status code { margin-right: 0.4rem; white-space: pre; }
+
+/* The power timetable */
+.nx-power { border-top: 0; margin-top: 0; padding-top: 0; }
+.nx-power-form { border: 0; margin: 0; padding: 0; min-width: 0; }
+.nx-power-slot { display: flex; flex-wrap: wrap; gap: 0.75rem; }
