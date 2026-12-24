@@ -8,6 +8,7 @@ import { fetchAutomation, NO_AUTOMATION } from "./api/automation";
 import { fetchChain, fetchNodes, type ChainStatus, type NodeState } from "./api/client";
 import { fetchRedundancy, NO_REDUNDANCY } from "./api/redundancy";
 import { refreshInterval } from "./config";
+import { PanelHelp } from "./help/PanelHelp";
 import { failureState, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { loadLanguage, saveLanguage } from "./theme/store";
@@ -135,12 +136,13 @@ export function App() {
             setLanguage(next);
           }} />
         <ThemePicker language={language} />
+        <PanelHelp topic="start" language={language} />
       </header>
       {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
       {token !== null ? <ReadToken key="token" inUse onChange={useReadToken} texts={texts} /> : null}
-      {gate ? null : <Overview key="overview" nodes={nodes} state={nodesState} texts={texts} />}
+      {gate ? null : <Overview key="overview" nodes={nodes} state={nodesState} language={language} texts={texts} />}
       {gate ? null : <Alarms key="alarms" alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
-      {gate ? null : <Chain key="chain" chain={chain} state={chainState} texts={texts} />}
+      {gate ? null : <Chain key="chain" chain={chain} state={chainState} language={language} texts={texts} />}
       {gate ? null : <Redundancy key="redundancy" data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
       {gate ? null : <NodeOrders key="orders" nodes={nodes} session={session} language={language} />}
       {gate ? null : <Automation key="automation" data={automation} state={automationState} session={session} language={language} texts={texts} />}
@@ -155,7 +157,7 @@ export function App() {
           <ReadToken inUse={false} onChange={useReadToken} texts={texts} />
         </details>
       ) : null}
-      {gate ? null : <Updates key="updates" texts={texts} session={session} />}
+      {gate ? null : <Updates key="updates" language={language} texts={texts} session={session} />}
       {gate ? null : <System key="system" language={language} session={session} />}
       <About key="about" language={language} />
     </main>

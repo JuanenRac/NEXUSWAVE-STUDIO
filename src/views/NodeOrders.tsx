@@ -6,6 +6,7 @@ import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
 import { fetchCommands, ordersFor, sendOrder, type Command, type Order } from "../api/commands";
 import { refreshInterval } from "../config";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { NAME_TEXT, orderFailure, STATUS_TEXT } from "./operationFormat";
@@ -100,6 +101,7 @@ export function NodeOrders({ nodes, session, language }: { nodes: NodeState[]; s
 
   return (
     <Panel id="orders" title={t.orders}>
+      <PanelHelp topic="orders" language={language} />
       <p role="note">{t.neverStarts}</p>
       {problem === null ? null : <p role="alert">{orderFailure(problem, t)}</p>}
       {form()}

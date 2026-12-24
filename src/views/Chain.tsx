@@ -2,15 +2,17 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 import type { ChainStatus } from "../api/client";
-import type { Texts } from "../locales/index";
+import { PanelHelp } from "../help/PanelHelp";
+import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
 import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } from "./chainFormat";
 
-export function Chain({ chain, state, texts }: { chain: ChainStatus; state: LoadState; texts: Texts }) {
+export function Chain({ chain, state, language, texts }: { chain: ChainStatus; state: LoadState; language: Language; texts: Texts }) {
   return (
     <Panel id="chain" title={texts.chain} busy={state === "loading"}>
+      <PanelHelp topic="chain" language={language} />
       {chain.simulated ? <p role="note">{texts.simulatedData}</p> : null}
       {state === "ready" ? (chain.nodes.length === 0 ? <p>{texts.noChain}</p> : null) : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {chain.nodes.map((node) => {

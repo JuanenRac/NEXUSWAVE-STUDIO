@@ -8,6 +8,7 @@ import {
   releaseOverride, saveSchedule, selectByHand,
   type Automation as Data, type Entry, type Event, type Reason, type Schedule,
 } from "../api/automation";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
@@ -131,6 +132,7 @@ export function Automation({ data, state, session, language, texts }: Props) {
 
   return (
     <Panel id="automation" title={t.title} busy={state === "loading"}>
+      <PanelHelp topic="automation" language={language} />
       {state === "ready" ? null : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {problem === null ? null : <p role="alert">{failureText(problem, t)}</p>}
       {view()}

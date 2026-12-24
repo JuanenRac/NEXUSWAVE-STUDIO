@@ -1,0 +1,85 @@
+// NEXUSWAVE-STUDIO - help of each section of the console (pt).
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+import type { HelpText } from "./types";
+
+const help: HelpText = {
+  panel: "Ajuda desta secção",
+  search: "Procurar na ajuda",
+  none: "Nenhum tema de ajuda contém todas essas palavras.",
+  start: "Utilização da consola",
+  topics: {
+    start: [
+      "O Studio é a consola web de um servidor NEXUSWAVE: mostra o que o servidor sabe e envia-lhe as suas ordens. Nunca liga a RF: não tem qualquer ordem para arrancar um transmissor.",
+      "No topo, «{t.language}» e «{theme.theme}» mudam o idioma e as cores. Este navegador memoriza ambos.",
+      "Se o servidor perguntar quem está a ler, inicie sessão em «{acc.accounts}», ou abra «{t.haveReadToken}» e escreva o token de leitura. A sessão ou o token só se mantêm enquanto esta página estiver aberta: depois de recarregar, indique-os de novo. Sem HTTPS seguem sem cifra.",
+      "Os nós, a cadeia de áudio, os alarmes, as cadeias e a automatização são pedidos de novo a cada {refresh} segundos.",
+      "Os valores marcados como simulados não foram medidos em equipamento real. Este software não foi validado em equipamento real.",
+    ],
+    nodes: [
+      "Lista cada nó que o servidor comunica, com «{t.online}» ou «{t.offline}».",
+      "«{t.noNodes}» significa que o servidor responde, mas nenhum nó lhe enviou nada. «{t.noServer}» significa que a consola não chega ao servidor.",
+    ],
+    alarms: [
+      "Cada alarme ativo mostra o título, o que fazer, a gravidade, o nó e desde quando. Se o alarme trouxer uma leitura ou estiver marcado como simulado, isso também é mostrado, tal como quem o reconheceu.",
+      "«{t.acknowledge}» é proposto a um operador, técnico ou administrador com sessão iniciada. Regista que o alarme foi visto; não o resolve.",
+      "«{t.alarmHistory}» lista os últimos 20 acontecimentos: ativado, reconhecido e resolvido, por quem, e durante quanto tempo o alarme esteve ativo.",
+    ],
+    chain: [
+      "Por cada nó da cadeia de áudio: nível em dBFS, desvio do relógio em ppm, pacotes RTP recebidos, perdidos e reordenados, limitador de picos e PI e PS do RDS.",
+      "O limitador de picos está em «{t.limiterActive}» quando está a reduzir picos, em «{t.limiterIdle}» quando está ligado mas não é preciso, ou em «{t.limiterOff}».",
+      "Esta secção apenas mostra. Aqui nada se ajusta.",
+    ],
+    redundancy: [
+      "Mostra qual o ramo escolhido, principal ou de reserva, se a escolha é automática ou manual, a última comutação e o estado de cada ramo com os motivos.",
+      "Um operador, técnico ou administrador com sessão iniciada tem «{ops.useMain}» e «{ops.useBackup}». «{ops.release}» aparece enquanto houver um ramo escolhido à mão, e «{ops.unlock}» enquanto a cadeia estiver bloqueada.",
+      "Bloqueios: «{ops.lockFlapping}»; «{ops.lockSplit}».",
+      "«{ops.history}» lista os últimos 20 acontecimentos. Tudo isto apenas escolhe um ramo; nunca liga a RF.",
+    ],
+    orders: [
+      "Inicie sessão como operador, técnico ou administrador para ver e dar ordens.",
+      "Escolha um nó e uma ordem. «{ops.identify}» não precisa de confirmação. «{ops.restart}» (apenas técnico ou administrador) e «{ops.stop}» exigem assinalar a confirmação antes de «{ops.send}».",
+      "«{ops.latest}» lista as últimas 20 ordens, quem as enviou e como terminaram: {ops.sent}, {ops.acknowledged}, {ops.done}, {ops.rejected}, {ops.failed} ou {ops.timedOut}. Uma ordem enviada só está concluída quando o nó responde.",
+      "Arrancar um transmissor não é oferecido. Se o servidor não tiver broker MQTT, nada é enviado.",
+    ],
+    automation: [
+      "Mostra a fonte e o perfil escolhidos agora, o motivo (predefinido, programação, reserva por silêncio ou escolha manual) e a hora usada pela programação. Apenas escolhe uma fonte e um perfil; nunca liga a RF. Se o servidor tiver a automatização desligada, a secção diz «{auto.off}»",
+      "Um operador, técnico ou administrador com sessão iniciada pode escolher à mão: fonte, perfil e «{auto.select}». Indique um número de minutos, ou deixe vazio para manter a escolha até «{auto.release}».",
+      "«{auto.calendar}» mostra o que está programado em cada dia da semana e em datas únicas.",
+      "Um técnico ou administrador tem «{auto.edit}»: fuso horário, fontes, perfis, o que se ouve quando nada está programado, entradas semanais ou com data e a reserva por silêncio (nível em dBFS, tempos em milissegundos e fonte de reserva). «{auto.save}» envia-a ao servidor, que a verifica. Se outra pessoa tiver alterado a programação entretanto, cancele e edite de novo.",
+      "«{auto.history}» lista as últimas 20 alterações.",
+    ],
+    rds: [
+      "O editor trabalha neste navegador e não exige sessão para editar. «{rds.open}» lê um ficheiro .rds e «{rds.save}» descarrega as definições como station-PI.rds.",
+      "Contém o código PI (quatro algarismos hexadecimais), o nome do programa (até 8 caracteres, fixo ou deslizante), RadioText (até 64), o tipo de programa, as marcas de trânsito e outras, as frequências alternativas, a hora e até 8 outras redes (EON).",
+      "Os problemas são listados por baixo dos campos; guardar e enviar ficam desativados até serem resolvidos. Quando as definições estão certas, o editor lista os nomes enviados a um recetor.",
+      "Para as enviar a um nó, inicie sessão como operador, técnico ou administrador, escolha o nó RDS (a lista tem todos os nós, não apenas os de RDS), assinale a confirmação e prima «{rds.sendRds}». A resposta do nó aparece em «{ops.orders}». O envio para um nó real não foi experimentado.",
+      "O tipo de programa 31 é o alarme de emergência: os recetores reagem a ele.",
+    ],
+    accounts: [
+      "Inicie sessão com o nome e a palavra-passe, e com um código ou um código de recuperação se tiver o segundo fator ativo. O servidor precisa de uma pasta de dados para ter contas.",
+      "A primeira conta é criada com o token de administrador do servidor e tem de ser de administrador.",
+      "Funções: um observador apenas lê; um operador também reconhece alarmes e dá ordens, exceto reiniciar um nó; um técnico pode ainda reiniciar nós e editar a programação; um administrador gere também as contas.",
+      "Pode alterar a palavra-passe (12 caracteres ou mais) e ativar o segundo fator com o código QR. Os códigos de recuperação só são mostrados uma vez: guarde-os. Os novos substituem os anteriores.",
+      "Um administrador cria e remove contas, altera funções e palavras-passe, repõe um segundo fator e transfere ou restaura uma cópia protegida por uma frase de acesso. O restauro pede que escreva restore e termina todas as sessões.",
+      "O registo de auditoria, para um administrador ou técnico, mostra as últimas 100 entradas. Sem pasta de dados, perde-se quando o servidor reinicia.",
+    ],
+    updates: [
+      "Para um administrador ou técnico com sessão iniciada, ou com o token de administrador. O servidor recusa o que a sua função não permite, e pode ter as atualizações desligadas.",
+      "Do servidor e do Studio mostra a versão instalada. Use «{t.upCheck}», ou «{t.upFromFile}» com o pacote (.tgz) e o respetivo ficheiro de assinatura (.sig.json).",
+      "Só são aceites pacotes assinados. A partir daqui nada é instalado até escrever o nome do programa e premir «{t.upInstall}». Se a versão nova não estiver bem, volta a funcionar a anterior; «{t.upGoBack}» regressa a ela à mão.",
+      "Aguarde cinco minutos entre instalações. Depois de atualizar o Studio, recarregue a página. Uma máquina simulada indica-o: ali nada de real é alterado.",
+    ],
+    system: [
+      "Para um administrador ou técnico com sessão iniciada, ou com o token de administrador.",
+      "Mostra a versão do servidor, o tempo em funcionamento, a memória e o disco livres, a temperatura, a pasta de dados, o MQTT e as atualizações. Não se atualizam sozinhos: use «{sys.refresh}».",
+      "«{sys.showLogs}» mostra as últimas 500 linhas do registo do servidor, que pode descarregar. «{sys.diagnostics}» guarda um ficheiro sem tokens, palavras-passe, nomes de conta nem endereços de rede; indica os nós.",
+      "«{sys.restart}» só aparece se o servidor o permitir, e pergunta antes. As sessões terminam.",
+    ],
+    help: [
+      "Cada secção tem a sua «{ui.panel}». Este painel reúne-as todas.",
+      "Escreva uma ou várias palavras para procurar: são mostrados os temas que as contêm todas. Maiúsculas e acentos não contam.",
+      "A ajuda descreve esta versão do Studio. O que um comando faz depende também da versão e das definições do servidor.",
+    ],
+  },
+};
+export default help;

@@ -1,0 +1,85 @@
+// NEXUSWAVE-STUDIO - help of each section of the console (it).
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+import type { HelpText } from "./types";
+
+const help: HelpText = {
+  panel: "Aiuto di questa sezione",
+  search: "Cerca nell'aiuto",
+  none: "Nessun argomento contiene tutte queste parole.",
+  start: "Uso della console",
+  topics: {
+    start: [
+      "Studio è la console web di un server NEXUSWAVE: mostra ciò che il server sa e gli invia i tuoi ordini. Non attiva mai la RF: non ha alcun ordine per avviare un trasmettitore.",
+      "In alto, «{t.language}» e «{theme.theme}» cambiano la lingua e i colori. Il browser ricorda entrambi.",
+      "Se il server chiede chi legge, accedi in «{acc.accounts}», oppure apri «{t.haveReadToken}» e scrivi il token di lettura. La sessione o il token durano solo finché questa pagina è aperta: dopo un ricaricamento vanno ridati. Senza HTTPS viaggiano non cifrati.",
+      "Nodi, catena audio, allarmi, catene e automazione vengono richiesti di nuovo ogni {refresh} secondi.",
+      "I valori indicati come simulati non sono stati misurati su apparecchi reali. Questo software non è stato validato su apparecchi reali.",
+    ],
+    nodes: [
+      "Elenca ogni nodo segnalato dal server, con «{t.online}» o «{t.offline}».",
+      "«{t.noNodes}» significa che il server risponde ma nessun nodo gli ha inviato nulla. «{t.noServer}» significa che la console non raggiunge il server.",
+    ],
+    alarms: [
+      "Ogni allarme attivo mostra titolo, cosa fare, gravità, nodo e da quando. Se l'allarme porta una lettura o è indicato come simulato, compare anche questo, insieme a chi lo ha preso in carico.",
+      "«{t.acknowledge}» è offerto a un operatore, tecnico o amministratore che ha effettuato l'accesso. Registra che l'allarme è stato visto; non lo chiude.",
+      "«{t.alarmHistory}» elenca gli ultimi 20 eventi: scattato, preso in carico e rientrato, da chi, e per quanto tempo l'allarme è rimasto attivo.",
+    ],
+    chain: [
+      "Per ogni nodo della catena audio: livello in dBFS, deriva dell'orologio in ppm, pacchetti RTP ricevuti, persi e riordinati, limitatore di picco e PI e PS dell'RDS.",
+      "Il limitatore di picco è su «{t.limiterActive}» quando sta riducendo i picchi, su «{t.limiterIdle}» quando è inserito ma non serve, oppure su «{t.limiterOff}».",
+      "Questa sezione mostra soltanto. Qui non si regola nulla.",
+    ],
+    redundancy: [
+      "Mostra quale ramo è scelto, principale o di riserva, se la scelta è automatica o manuale, l'ultima commutazione e lo stato di ogni ramo con i motivi.",
+      "Un operatore, tecnico o amministratore che ha effettuato l'accesso ha «{ops.useMain}» e «{ops.useBackup}». «{ops.release}» compare mentre un ramo è scelto a mano, e «{ops.unlock}» mentre la catena è bloccata.",
+      "Blocchi: «{ops.lockFlapping}»; «{ops.lockSplit}».",
+      "«{ops.history}» elenca gli ultimi 20 eventi. Tutto questo sceglie solo un ramo; non attiva mai la RF.",
+    ],
+    orders: [
+      "Accedi come operatore, tecnico o amministratore per vedere gli ordini e darli.",
+      "Scegli un nodo e un ordine. «{ops.identify}» non richiede conferma. «{ops.restart}» (solo tecnico o amministratore) e «{ops.stop}» richiedono di spuntare la conferma prima di «{ops.send}».",
+      "«{ops.latest}» elenca gli ultimi 20 ordini, chi li ha inviati e come sono finiti: {ops.sent}, {ops.acknowledged}, {ops.done}, {ops.rejected}, {ops.failed} o {ops.timedOut}. Un ordine inviato non è eseguito finché il nodo non risponde.",
+      "L'avvio di un trasmettitore non è offerto. Se il server non ha un broker MQTT, non viene inviato nulla.",
+    ],
+    automation: [
+      "Mostra la sorgente e il profilo scelti adesso, il motivo (predefinito, programmazione, riserva per silenzio o scelta a mano) e l'ora usata dalla programmazione. Sceglie solo sorgente e profilo; non attiva mai la RF. Se sul server l'automazione è spenta, la sezione dice «{auto.off}»",
+      "Un operatore, tecnico o amministratore che ha effettuato l'accesso può scegliere a mano: sorgente, profilo e «{auto.select}». Indica i minuti, oppure lascia vuoto per mantenere la scelta fino a «{auto.release}».",
+      "«{auto.calendar}» mostra ciò che è programmato in ogni giorno della settimana e in date singole.",
+      "Un tecnico o amministratore ha «{auto.edit}»: fuso orario, sorgenti, profili, cosa va in onda quando non c'è nulla in programma, voci settimanali o con data, e la riserva per silenzio (livello in dBFS, tempi in millisecondi e sorgente di riserva). «{auto.save}» la invia al server, che la controlla. Se nel frattempo qualcun altro l'ha cambiata, annulla e modifica di nuovo.",
+      "«{auto.history}» elenca le ultime 20 modifiche.",
+    ],
+    rds: [
+      "L'editor lavora in questo browser e non richiede l'accesso per modificare. «{rds.open}» legge un file .rds e «{rds.save}» scarica le impostazioni come station-PI.rds.",
+      "Contiene il codice PI (quattro cifre esadecimali), il nome del programma (fino a 8 caratteri, fisso o scorrevole), RadioText (fino a 64), il tipo di programma, gli indicatori di traffico e altri, le frequenze alternative, l'ora e fino a 8 altre reti (EON).",
+      "I problemi sono elencati sotto i campi; salvare e inviare restano disattivati finché non sono risolti. Quando le impostazioni sono corrette, l'editor elenca i nomi inviati a un ricevitore.",
+      "Per inviarle a un nodo, accedi come operatore, tecnico o amministratore, scegli il nodo RDS (l'elenco ha tutti i nodi, non solo quelli RDS), spunta la conferma e premi «{rds.sendRds}». La risposta del nodo compare in «{ops.orders}». L'invio a un nodo reale non è stato provato.",
+      "Il tipo di programma 31 è l'allarme di emergenza: i ricevitori vi reagiscono.",
+    ],
+    accounts: [
+      "Accedi con nome e password, e con un codice o un codice di recupero se hai attivo il secondo fattore. Il server ha bisogno di una cartella dati per avere account.",
+      "Il primo account si crea con il token di amministratore del server e deve essere un amministratore.",
+      "Ruoli: un osservatore legge soltanto; un operatore inoltre prende in carico gli allarmi e dà ordini, tranne il riavvio di un nodo; un tecnico può anche riavviare i nodi e modificare la programmazione; un amministratore gestisce anche gli account.",
+      "Puoi cambiare la password (12 caratteri o più) e attivare il secondo fattore con il codice QR. I codici di recupero sono mostrati una sola volta: salvali. Quelli nuovi sostituiscono i precedenti.",
+      "Un amministratore aggiunge e rimuove account, cambia ruoli e password, reimposta un secondo fattore e scarica o ripristina una copia protetta da una passphrase. Il ripristino chiede di scrivere restore e disconnette tutti.",
+      "Il registro di controllo, per un amministratore o tecnico, mostra le ultime 100 voci. Senza cartella dati si perde al riavvio del server.",
+    ],
+    updates: [
+      "Per un amministratore o tecnico che ha effettuato l'accesso, o con il token di amministratore. Il server rifiuta ciò che il tuo ruolo non consente, e gli aggiornamenti possono essere disattivati.",
+      "Per il server e Studio mostra la versione installata. Usa «{t.upCheck}», oppure «{t.upFromFile}» con il pacchetto (.tgz) e il suo file di firma (.sig.json).",
+      "Sono accettati solo pacchetti firmati. Da qui non si installa nulla finché non scrivi il nome del programma e premi «{t.upInstall}». Se la nuova versione non funziona bene, torna in esecuzione la precedente; «{t.upGoBack}» ci torna a mano.",
+      "Attendi cinque minuti tra un'installazione e l'altra. Dopo aver aggiornato Studio, ricarica la pagina. Una macchina simulata lo dichiara: lì non cambia nulla di reale.",
+    ],
+    system: [
+      "Per un amministratore o tecnico che ha effettuato l'accesso, o con il token di amministratore.",
+      "Mostra versione del server, tempo di attività, memoria e disco liberi, temperatura, cartella dati, MQTT e aggiornamenti. Non si aggiornano da soli: usa «{sys.refresh}».",
+      "«{sys.showLogs}» mostra le ultime 500 righe del registro del server, scaricabili. «{sys.diagnostics}» salva un file senza token, password, nomi di account né indirizzi di rete; i nodi sono nominati.",
+      "«{sys.restart}» compare solo se il server lo consente, e prima chiede conferma. Le sessioni vengono chiuse.",
+    ],
+    help: [
+      "Ogni sezione ha il suo «{ui.panel}». Questo pannello li riunisce tutti.",
+      "Scrivi una o più parole per cercare: compaiono gli argomenti che le contengono tutte. Maiuscole e accenti non contano.",
+      "L'aiuto descrive questa versione di Studio. L'effetto di un comando dipende anche dalla versione e dalle impostazioni del server.",
+    ],
+  },
+};
+export default help;

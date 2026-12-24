@@ -5,6 +5,7 @@ import { useState, type ChangeEvent } from "react";
 import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
 import { sendRds } from "../api/commands";
+import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import {
   emptyForm, MAX_FILE_BYTES, MAX_NETWORKS, NETWORK_DEFAULTS, parse, psFrames, serialize, validate,
@@ -95,6 +96,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
     <DisclosurePanel id="rds" title={t.title} open={open} onToggle={() => setOpen(!open)} showText={t.show} hideText={t.hide}>
       {open ? (
         <div className="nx-rds">
+          <PanelHelp topic="rds" language={language} />
           <p>{t.note}</p>
           <label>
             {t.open}

@@ -73,4 +73,15 @@ test("the system panel shows the server and its log, and help says the version",
   const help = page.getByRole("region", { name: "Help and about" });
   await help.getByRole("button", { name: "Show" }).click();
   await expect(help.getByText(/^Studio version: \d/)).toBeVisible();
+
+  // The search of the help leaves the topics that have the words, open.
+  await help.getByRole("searchbox", { name: "Search the help" }).fill("alternative frequencies");
+  await expect(help.locator("details")).toHaveCount(1);
+  await expect(help.getByText(/^The editor works in this browser/)).toBeVisible();
+  await help.getByRole("searchbox").fill("zzzz");
+  await expect(help.getByRole("status")).toHaveText("No help topic has all those words.");
+
+  // Each section has its own help, written only while it is open.
+  await system.getByText("Help for this section").click();
+  await expect(system.getByText(/^For a signed in administrator or technician/)).toBeVisible();
 });

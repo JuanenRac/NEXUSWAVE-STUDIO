@@ -36,10 +36,6 @@ const english = {
   noServer: "The server does not answer.",
   failed: "The operation failed.",
   help: "Help and about",
-  helpOverview: "Overview and audio chain show what each node last reported. Values marked as simulated were not measured on real equipment.",
-  helpAccounts: "Accounts: sign in, roles, second factor, audit log and encrypted backup. They need a data folder on the server.",
-  helpUpdates: "Updates: only signed packages are installed, and a version that does not work is replaced by the previous one.",
-  helpSystem: "System: health, the log, a diagnostics file and the restart of the server, for an administrator or technician.",
   studioVersion: "Studio version",
   license: "Licence",
   author: "Author",
@@ -57,10 +53,7 @@ const spanish: SystemTexts = {
   restarting: "El servidor se está reiniciando. Espera unos segundos.", restartOff: "El reinicio está desactivado en el servidor.",
   unauthorized: "El servidor no acepta ese token.", forbidden: "Tu rol no permite esto.", noAdmin: "El servidor no tiene administrador: este panel está cerrado.",
   wait: "Demasiados intentos: espera un momento.", noServer: "El servidor no responde.", failed: "La operación ha fallado.",
-  help: "Ayuda y acerca de", helpOverview: "El resumen y la cadena de audio muestran lo último que envió cada nodo. Los valores marcados como simulados no se han medido en equipos reales.",
-  helpAccounts: "Cuentas: inicio de sesión, roles, segundo factor, registro de auditoría y copia cifrada. Necesitan una carpeta de datos en el servidor.",
-  helpUpdates: "Actualizaciones: solo se instalan paquetes firmados, y una versión que no funciona se sustituye por la anterior.",
-  helpSystem: "Sistema: estado, registro, archivo de diagnóstico y reinicio del servidor, para un administrador o técnico.",
+  help: "Ayuda y acerca de",
   studioVersion: "Versión de Studio", license: "Licencia", author: "Autor", untested: "Este software no se ha validado en equipos reales.",
 };
 
@@ -73,10 +66,7 @@ const german: SystemTexts = {
   restarting: "Der Server startet neu. Bitte einige Sekunden warten.", restartOff: "Der Neustart ist auf dem Server ausgeschaltet.",
   unauthorized: "Der Server akzeptiert dieses Token nicht.", forbidden: "Ihre Rolle erlaubt das nicht.", noAdmin: "Der Server hat keinen Administrator: dieser Bereich ist geschlossen.",
   wait: "Zu viele Versuche: bitte kurz warten.", noServer: "Der Server antwortet nicht.", failed: "Der Vorgang ist fehlgeschlagen.",
-  help: "Hilfe und Info", helpOverview: "Übersicht und Audiokette zeigen, was jeder Knoten zuletzt gemeldet hat. Als simuliert markierte Werte wurden nicht an echten Geräten gemessen.",
-  helpAccounts: "Konten: Anmeldung, Rollen, zweiter Faktor, Prüfprotokoll und verschlüsselte Sicherung. Sie benötigen einen Datenordner auf dem Server.",
-  helpUpdates: "Aktualisierungen: nur signierte Pakete werden installiert, und eine nicht funktionierende Version wird durch die vorige ersetzt.",
-  helpSystem: "System: Zustand, Protokoll, Diagnosedatei und Neustart des Servers, für Administrator oder Techniker.",
+  help: "Hilfe und Info",
   studioVersion: "Studio-Version", license: "Lizenz", author: "Autor", untested: "Diese Software wurde nicht an echten Geräten validiert.",
 };
 
@@ -89,10 +79,7 @@ const french: SystemTexts = {
   restarting: "Le serveur redémarre. Attendez quelques secondes.", restartOff: "Le redémarrage est désactivé sur le serveur.",
   unauthorized: "Le serveur n'accepte pas ce jeton.", forbidden: "Votre rôle ne le permet pas.", noAdmin: "Le serveur n'a pas d'administrateur : ce panneau est fermé.",
   wait: "Trop de tentatives : attendez un instant.", noServer: "Le serveur ne répond pas.", failed: "L'opération a échoué.",
-  help: "Aide et à propos", helpOverview: "L'aperçu et la chaîne audio montrent le dernier envoi de chaque nœud. Les valeurs marquées comme simulées n'ont pas été mesurées sur du matériel réel.",
-  helpAccounts: "Comptes : connexion, rôles, second facteur, journal d'audit et sauvegarde chiffrée. Ils demandent un dossier de données sur le serveur.",
-  helpUpdates: "Mises à jour : seuls les paquets signés sont installés, et une version défaillante est remplacée par la précédente.",
-  helpSystem: "Système : état, journal, fichier de diagnostic et redémarrage du serveur, pour un administrateur ou un technicien.",
+  help: "Aide et à propos",
   studioVersion: "Version de Studio", license: "Licence", author: "Auteur", untested: "Ce logiciel n'a pas été validé sur du matériel réel.",
 };
 
@@ -105,10 +92,7 @@ const italian: SystemTexts = {
   restarting: "Il server si sta riavviando. Attendi qualche secondo.", restartOff: "Il riavvio è disattivato sul server.",
   unauthorized: "Il server non accetta quel token.", forbidden: "Il tuo ruolo non lo permette.", noAdmin: "Il server non ha un amministratore: questo pannello è chiuso.",
   wait: "Troppi tentativi: attendi un momento.", noServer: "Il server non risponde.", failed: "L'operazione non è riuscita.",
-  help: "Aiuto e informazioni", helpOverview: "Panoramica e catena audio mostrano l'ultimo invio di ogni nodo. I valori indicati come simulati non sono stati misurati su apparecchi reali.",
-  helpAccounts: "Account: accesso, ruoli, secondo fattore, registro di controllo e copia cifrata. Richiedono una cartella dati sul server.",
-  helpUpdates: "Aggiornamenti: si installano solo pacchetti firmati, e una versione che non funziona è sostituita dalla precedente.",
-  helpSystem: "Sistema: stato, registro, file di diagnostica e riavvio del server, per un amministratore o un tecnico.",
+  help: "Aiuto e informazioni",
   studioVersion: "Versione di Studio", license: "Licenza", author: "Autore", untested: "Questo software non è stato validato su apparecchi reali.",
 };
 
@@ -121,10 +105,7 @@ const japanese: SystemTexts = {
   restarting: "サーバーを再起動しています。数秒お待ちください。", restartOff: "サーバーで再起動は無効になっています。",
   unauthorized: "サーバーはそのトークンを受け付けません。", forbidden: "あなたの権限では実行できません。", noAdmin: "サーバーに管理者がいないため、このパネルは閉じています。",
   wait: "試行回数が多すぎます。少しお待ちください。", noServer: "サーバーが応答しません。", failed: "操作に失敗しました。",
-  help: "ヘルプと情報", helpOverview: "概要と音声チェーンは各ノードの最後の報告を表示します。模擬値と表示されたものは実機で測定していません。",
-  helpAccounts: "アカウント：サインイン、権限、二要素目、監査ログ、暗号化バックアップ。サーバーにデータフォルダーが必要です。",
-  helpUpdates: "更新：署名されたパッケージのみをインストールし、動作しないバージョンは前のものに戻します。",
-  helpSystem: "システム：状態、ログ、診断ファイル、サーバーの再起動。管理者または技術者向けです。",
+  help: "ヘルプと情報",
   studioVersion: "Studio のバージョン", license: "ライセンス", author: "作者", untested: "このソフトウェアは実機で検証されていません。",
 };
 
@@ -137,10 +118,7 @@ const chinese: SystemTexts = {
   restarting: "服务器正在重启，请稍候几秒。", restartOff: "服务器上已关闭重启功能。",
   unauthorized: "服务器不接受该令牌。", forbidden: "你的角色无权执行此操作。", noAdmin: "服务器没有管理员：此面板已关闭。",
   wait: "尝试次数过多，请稍候。", noServer: "服务器没有响应。", failed: "操作失败。",
-  help: "帮助与关于", helpOverview: "概览和音频链显示每个节点最后一次上报的内容。标为模拟的数值并非在真实设备上测得。",
-  helpAccounts: "账户：登录、角色、第二因素、审计日志和加密备份。需要服务器上有数据文件夹。",
-  helpUpdates: "更新：只安装已签名的软件包，无法正常工作的版本会换回上一个版本。",
-  helpSystem: "系统：运行状态、日志、诊断文件和服务器重启，供管理员或技术员使用。",
+  help: "帮助与关于",
   studioVersion: "Studio 版本", license: "许可证", author: "作者", untested: "本软件尚未在真实设备上验证。",
 };
 
@@ -153,10 +131,7 @@ const portuguese: SystemTexts = {
   restarting: "O servidor está a reiniciar. Aguarde alguns segundos.", restartOff: "O reinício está desligado no servidor.",
   unauthorized: "O servidor não aceita esse token.", forbidden: "A sua função não permite isto.", noAdmin: "O servidor não tem administrador: este painel está fechado.",
   wait: "Demasiadas tentativas: aguarde um momento.", noServer: "O servidor não responde.", failed: "A operação falhou.",
-  help: "Ajuda e acerca de", helpOverview: "A vista geral e a cadeia de áudio mostram o último envio de cada nó. Os valores marcados como simulados não foram medidos em equipamento real.",
-  helpAccounts: "Contas: início de sessão, funções, segundo fator, registo de auditoria e cópia cifrada. Precisam de uma pasta de dados no servidor.",
-  helpUpdates: "Atualizações: só se instalam pacotes assinados, e uma versão que não funciona é substituída pela anterior.",
-  helpSystem: "Sistema: estado, registo, ficheiro de diagnóstico e reinício do servidor, para um administrador ou técnico.",
+  help: "Ajuda e acerca de",
   studioVersion: "Versão do Studio", license: "Licença", author: "Autor", untested: "Este software não foi validado em equipamento real.",
 };
 
