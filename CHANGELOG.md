@@ -15,6 +15,7 @@
 ### Added
 
 - "At a glance", in the overview: nodes online, active alarms, the leg in use, the automation source and profile, and the level, clock drift, lost packets, peak limiter and RDS of each node of the chain, with the simulated values marked. With its own help, in the eight languages.
+- README (eight languages): the History area and the number of automated tests.
 
 ## [0.0.4] - Built-in help, alarms with their reading and RDS editor
 
