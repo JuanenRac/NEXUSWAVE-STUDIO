@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.8] - New sign-in, professional layout and smooth level meters
+
 - Sign-in screen redone: a centred card with the logo, the account form first and the tokens of the server as second options. Eight languages.
 - New frame: menu with the logo that can be folded (kept in the browser), name of the section in the top bar, a foot bar with host, link, version, simulation, user and clock, and a head on the overview. Eight languages.
 - Level meters rebuilt: canvas instruments that move at the frame rate of the screen with real ballistics (VU needle and PPM bar), peak hold, clip lamp, scale in dBFS with zones, stereo. Without readings they show none and computed readings are marked as simulated. The VU needles can be switched off and the level of 0 VU chosen (-18 dBFS from the factory); both are kept in the browser. The same component in both Studios.
