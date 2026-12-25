@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- TypeScript is updated to 7.1.2 and the nginx base image of the container to 1.31.
+
 ## [0.0.6] - Transmitter area, RDS editor profiles and new RDS inputs
 
 - Transmitter area and power timetable: a warning when a power was limited to the maximum of the node, and a node whose report is old no longer shows the power as held. Help in eight languages.
