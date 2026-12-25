@@ -36,6 +36,45 @@ const server = spawn(process.execPath, ["--import", "tsx", "src/server.ts"], {
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
+/** The window is made as tall as the page for the picture: the header and the status bar stay at their ends instead of being drawn across the middle. */
+async function whole(page, file) {
+  const size = page.viewportSize();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: size.width, height: Math.max(size.height, height) });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: resolve(output, file) });
+  await page.setViewportSize(size);
+  console.log(`wrote docs/screenshots/${file}`);
+}
+
+/** The sign-in screen: a second server that asks who is reading. */
+async function signIn() {
+  const folder = mkdtempSync(resolve(tmpdir(), "nexuswave-shots-login-"));
+  const port = 18191;
+  const gated = spawn(process.execPath, ["--import", "tsx", "src/server.ts"], {
+    cwd: serverDir,
+    stdio: "inherit",
+    env: { ...process.env, NEXUSWAVE_HOST: "127.0.0.1", NEXUSWAVE_PORT: String(port), NEXUSWAVE_REQUIRE_LOGIN: "1", NEXUSWAVE_ADMIN_TOKEN: adminToken, NEXUSWAVE_MQTT_URL: "", NEXUSWAVE_DATA_DIR: folder },
+  });
+  let gate;
+  try {
+    await until("the second server", async () => (await fetch(`http://127.0.0.1:${port}/healthz`)).ok, 30_000);
+    gate = await preview({ root, logLevel: "warn", preview: { host: "127.0.0.1", port: 4174, strictPort: true, proxy: { "/api": `http://127.0.0.1:${port}` } } });
+    const context = await browser.newContext({ viewport: { width: 1100, height: 760 }, colorScheme: "dark", locale: "en-GB" });
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4174/");
+    await page.locator('.nx-shell[data-gate]').waitFor();
+    await whole(page, "sign-in.png");
+    await context.close();
+  } finally {
+    await gate?.close();
+    const left = new Promise((done) => gated.once("exit", done));
+    if (gated.kill()) await left;
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
 async function until(what, check, limitMs) {
   const end = Date.now() + limitMs;
   while (Date.now() < end) {
@@ -87,10 +126,10 @@ async function pages() {
   }
   await theme.selectOption("nexuswave");
   const open = (area) => page.locator(`nav button[data-area="${area}"]`).click();
-  for (const area of ["chain", "automation", "orders"]) {
+  for (const area of ["chain", "automation", "emission", "transmitter", "alarms", "system", "help", "orders"]) {
     await open(area);
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: resolve(output, `area-${area}.png`), fullPage: true });
+    await page.waitForTimeout(1500);
+    await whole(page, `area-${area}.png`);
   }
   // The RDS editor with made-up settings; nothing is sent.
   await open("rds");
@@ -106,7 +145,7 @@ async function pages() {
   // Back to the top: the preview and the menu follow the scroll.
   await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
   await page.waitForTimeout(400);
-  await page.screenshot({ path: resolve(output, "area-rds.png"), fullPage: true });
+  await whole(page, "area-rds.png");
   await rds.getByRole("button", { name: "Hide" }).click();
 
   // The history holds the readings of the simulated chain since the server started.
@@ -115,7 +154,7 @@ async function pages() {
   await page.getByTestId("history-span").selectOption("15min");
   await page.locator(".nx-chart").first().waitFor();
   await page.waitForTimeout(11_000);
-  await page.screenshot({ path: resolve(output, "area-history.png"), fullPage: true });
+  await whole(page, "area-history.png");
 
   await open("accounts");
 
@@ -182,10 +221,10 @@ try {
     if (shot.scheme === "light") await page.locator("header select").nth(1).selectOption("nexuswave-light");
     await page.getByRole("heading", { name: "ip-mpx-sim" }).waitFor();
     await page.locator("li", { hasText: "Online" }).nth(1).waitFor();
-    await page.screenshot({ path: resolve(output, shot.file), fullPage: true });
+    await whole(page, shot.file);
     await context.close();
-    console.log(`wrote docs/screenshots/${shot.file}`);
   }
+  await signIn();
   await pages();
 } finally {
   await browser?.close();

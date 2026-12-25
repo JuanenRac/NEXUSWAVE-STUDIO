@@ -7,6 +7,8 @@ The pictures in `docs/screenshots/` are taken from the running software: the bui
 | `studio-dark.png` | Menu and readings at a glance, dark look (the default) |
 | `studio-light.png` | The same, light look |
 | `studio-phone.png` | The same at the width of a phone |
+| `sign-in.png` | The sign-in screen of a server that asks who is reading |
+| `area-emission.png`, `area-transmitter.png`, `area-alarms.png`, `area-system.png`, `area-help.png` | Emission, transmitter, alarms, system (pairing and server) and help with the versions |
 | `area-chain.png`, `area-automation.png`, `area-orders.png` | The areas of the audio chain, the automation and the node orders |
 | `area-rds.png`, `area-history.png` | The RDS editor with made-up settings and its preview; the history of the readings of the simulated chain |
 | `accounts.png` | Accounts, backup and audit log of an administrator; the times of the log covered |
