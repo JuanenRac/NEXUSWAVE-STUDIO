@@ -27,6 +27,7 @@ import { inputText } from "../rds/inputText";
 import { liveText } from "../rds/liveText";
 import { atLeast, hiddenInUse, loadPresets, loadProfile, PROFILES, profileOf, removePreset, savePreset, saveProfile, type Profile } from "../rds/profile";
 import { ALIGNMENTS, messageFrames, presentationOf, PRESENTATIONS, repeatOf, secondsOf, type Alignment, type Presentation } from "../rds/psModes";
+import { LanguageCodeSelect } from "./LanguageCodeSelect";
 
 const UNSUPPORTED = ["levels"];
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
@@ -295,7 +296,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
             <legend>{t.cardCodes}</legend>
             {text("long_ps", 32, t.longPsHint)}
             {text("ecc", 2, t.eccHint)}
-            {text("lic", 2, t.licHint)}
+            <LanguageCodeSelect label={t.lic} value={fields.lic} screen={language} hint={t.licHint} onChange={(value) => set("lic", value)} />
           </fieldset>
           </>
           ) : null}

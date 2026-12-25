@@ -92,6 +92,7 @@ const help: HelpText = {
       "Das Profil (Einfach, Mittel, Fortgeschritten, Vollständig) legt fest, was angezeigt wird, und wird für jede Person in diesem Browser gemerkt. Ab Fortgeschritten führt der Server die Live-Texte eines Knotens: Namen und RadioTexte im Wechsel, Datenquellen, Zeitplan und zeitgesteuerte Meldungen, jeweils mit Schalter, alles aus, bis Sie es einschalten.",
       "Der Editor arbeitet in diesem Browser und braucht zum Bearbeiten keine Anmeldung. „{rds.open}“ liest eine .rds-Datei, „{rds.save}“ lädt die Einstellungen als station-PI.rds herunter.",
       "Er enthält den PI-Code (vier Hexadezimalziffern), den Programmnamen (bis 8 Zeichen, fest oder laufend), RadioText (bis 64), Programmtyp, Verkehrs- und weitere Kennzeichen, alternative Frequenzen, Uhrzeit und bis zu 8 weitere Netze (EON).",
+      "Der Sprachcode wird aus der Liste von ETSI TS 101 756 gewählt, mit Suche nach Name oder Code.",
       "Name der Programmart, erweiterter Länder- und Sprachcode, langer Programmname, RadioText Plus (Titel und Interpret) und eine Gruppenfolge sind freiwillig. Die Vorschau zeichnet die Eingaben; sie ist keine Anzeige eines Empfängers.",
       "Probleme stehen unter den Feldern; Speichern und Senden bleiben gesperrt, bis sie behoben sind. Sind die Einstellungen richtig, listet der Editor die Namen, die ein Empfänger erhält.",
       "Zum Senden an einen Knoten als Bediener, Techniker oder Administrator anmelden, den RDS-Knoten wählen (die Liste enthält alle Knoten, nicht nur RDS-Knoten), die Bestätigung ankreuzen und „{rds.sendRds}“ drücken. Die Antwort des Knotens erscheint unter „{ops.orders}“. Das Senden an einen echten Knoten wurde nicht erprobt.",
@@ -108,6 +109,7 @@ const help: HelpText = {
       "Sie können Ihr Passwort ändern (12 Zeichen oder mehr) und den zweiten Faktor mit dem QR-Code einschalten. Die Wiederherstellungscodes werden nur einmal gezeigt: speichern Sie sie. Neue Codes ersetzen die alten.",
       "Administratoren legen Konten an und entfernen sie, ändern Rollen und Passwörter, setzen einen zweiten Faktor zurück und laden eine durch eine Passphrase geschützte Sicherung herunter oder spielen sie ein. Zum Wiederherstellen ist restore einzutippen; danach sind alle abgemeldet.",
       "Das Prüfprotokoll, für Administratoren und Techniker, zeigt die letzten 100 Einträge. Ohne Datenordner geht es beim Neustart des Servers verloren.",
+      "Jedes Passwort- und Token-Feld hat ein Auge, das die Eingabe zeigt.",
     ],
     updates: [
       "Für angemeldete Administratoren und Techniker oder mit dem Administrator-Token. Der Server lehnt ab, was Ihre Rolle nicht erlaubt, und Aktualisierungen können dort abgeschaltet sein.",

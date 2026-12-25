@@ -93,6 +93,7 @@ const help: HelpText = {
       "The profile (Basic, Intermediate, Advanced, Complete) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on.",
       "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",
       "It holds the PI code (four hexadecimal digits), the programme name (up to 8 characters, fixed or scrolling), RadioText (up to 64), programme type, traffic and other marks, alternative frequencies, clock time and up to 8 other networks (EON).",
+      "The language code is chosen from the list of ETSI TS 101 756, searched by name or code.",
       "Programme type name, extended country and language codes, long programme name, RadioText Plus (title and artist) and a sequence of groups are optional. The preview draws what was typed; it is not a reading of a receiver.",
       "Problems are listed below the fields, and saving and sending stay disabled until they are solved. When the settings are right, the editor lists the names a receiver is sent.",
       "To send them to a node, sign in as an operator, technician or administrator, choose the RDS node (the list has every node, not only RDS ones), tick the confirmation and press \"{rds.sendRds}\". The answer of the node appears under \"{ops.orders}\". Sending to a real node has not been tried.",
@@ -109,6 +110,7 @@ const help: HelpText = {
       "You can change your password (12 characters or more) and turn the second factor on with the QR code. The recovery codes are shown only once: save them. You can make new ones, which replace the old ones.",
       "An administrator adds and removes accounts, changes roles and passwords, resets a second factor, and downloads or restores a backup protected by a passphrase. Restoring asks you to type restore, and signs everybody out.",
       "The audit log, for an administrator or technician, shows the last 100 entries. Without a data folder it is lost when the server restarts.",
+      "Every password and token field has an eye that shows what you type.",
     ],
     updates: [
       "For a signed in administrator or technician, or with the administrator token. The server refuses what your role does not allow, and updating may be switched off on it.",

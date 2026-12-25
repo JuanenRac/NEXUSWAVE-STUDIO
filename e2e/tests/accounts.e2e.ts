@@ -71,7 +71,7 @@ test("a first visit is offered signing in, not a read token", async () => {
 
 test("the administrator token of the server makes the first administrator", async () => {
   await panel().getByLabel("Administrator token of the server").fill(stack.adminToken);
-  await panel().locator("form", { has: page.getByLabel("Administrator token of the server") }).getByRole("button").click();
+  await panel().locator("form", { has: page.getByLabel("Administrator token of the server") }).locator('button[type="submit"]').click();
   await expect(newAccount().getByLabel("Role")).toHaveValue("admin");
   await addAccount("boss", "admin");
   await panel().getByRole("button", { name: "Sign out" }).click();
@@ -119,7 +119,7 @@ test("the own password can be changed", async () => {
   const form = panel().locator("form", { has: page.getByRole("heading", { name: "Change password" }) });
   await form.getByLabel("Current password").fill(PASSWORD);
   await form.getByLabel("New password").fill(NEW_PASSWORD);
-  await form.getByRole("button").click();
+  await form.locator('button[type="submit"]').click();
   await expect(panel().getByRole("alert")).toHaveText("Done.");
   await signOut();
   await signIn("oper", NEW_PASSWORD);
@@ -133,7 +133,7 @@ test("the second factor is turned on with a QR code, takes a recovery code once 
   await password().fill(PASSWORD);
   await panel().getByRole("button", { name: "Turn on" }).click();
   const secret = (await panel().locator("code").first().innerText()).replace(/\s/g, "");
-  await expect(panel().locator("form svg")).toBeVisible();
+  await expect(panel().locator("form svg[role=img]")).toBeVisible();
   await panel().locator('input[name="code"]').fill(totp(secret));
   await panel().locator("form", { has: page.locator('input[name="code"]') }).getByRole("button", { name: "Turn on" }).click();
   await expect(panel().getByRole("button", { name: "Turn off" })).toBeVisible();
