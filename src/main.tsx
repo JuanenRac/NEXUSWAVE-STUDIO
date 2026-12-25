@@ -7,6 +7,8 @@ import { App } from "./App";
 import "./ui/components.css";
 import "./tokens.css";
 import "./design.css";
+import "./shell.css";
+import "./instruments/instruments.css";
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>

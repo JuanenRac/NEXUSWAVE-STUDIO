@@ -1,5 +1,5 @@
 {
   "refreshMs": 5000,
   "minRefreshMs": 1000,
-  "meterRefreshMs": 500
+  "meterRefreshMs": 250
 }
