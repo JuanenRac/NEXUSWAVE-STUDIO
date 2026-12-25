@@ -20,6 +20,8 @@ export interface Warning {
 export interface Alerts {
   tmc: boolean;
   ews: boolean;
+  /** Absent on a server from before this switch. */
+  operator_start?: boolean;
   active: Warning[];
 }
 
@@ -32,7 +34,9 @@ export const isWarning = (value: unknown): value is Warning =>
 
 export function parseAlerts(body: unknown): Alerts | null {
   if (!isObject(body) || typeof body.tmc !== "boolean" || typeof body.ews !== "boolean" || !Array.isArray(body.active)) return null;
-  return { tmc: body.tmc, ews: body.ews, active: body.active.filter(isWarning) };
+  const found: Alerts = { tmc: body.tmc, ews: body.ews, active: body.active.filter(isWarning) };
+  if (typeof body.operator_start === "boolean") found.operator_start = body.operator_start;
+  return found;
 }
 
 async function call(fetcher: typeof fetch, path: string, token: string | null, method: string, body?: unknown): Promise<unknown> {
@@ -59,7 +63,7 @@ export async function fetchAlerts(token: string | null, fetcher: typeof fetch = 
 }
 
 /** A change needs an administrator. */
-export async function saveAlerts(change: { tmc?: boolean; ews?: boolean }, token: string, fetcher: typeof fetch = fetch): Promise<Alerts> {
+export async function saveAlerts(change: { tmc?: boolean; ews?: boolean; operator_start?: boolean }, token: string, fetcher: typeof fetch = fetch): Promise<Alerts> {
   return alerts(await call(fetcher, "/api/v1/rds-alerts", token, "PUT", change));
 }
 

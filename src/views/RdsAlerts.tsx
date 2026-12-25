@@ -92,7 +92,7 @@ export function RdsAlertSwitches({ language, alerts, session, onChange }: { lang
   const [failed, setFailed] = useState(false);
   if (alerts === null) return null;
   const admin = session !== null && session.role === "admin" ? session.token : null;
-  const save = (change: { tmc?: boolean; ews?: boolean }) => {
+  const save = (change: { tmc?: boolean; ews?: boolean; operator_start?: boolean }) => {
     if (admin === null) return;
     setFailed(false);
     void saveAlerts(change, admin).then(onChange, () => setFailed(true));
@@ -106,24 +106,31 @@ export function RdsAlertSwitches({ language, alerts, session, onChange }: { lang
           {t(key === "tmc" ? "allowTmc" : "allowEws")}
         </label>
       ))}
+      {alerts.operator_start === undefined ? null : (
+        <label className="nx-check">
+          <input type="checkbox" checked={alerts.operator_start} disabled={admin === null} onChange={(event) => save({ operator_start: event.target.checked })} />
+          {t("allowOperator")}
+        </label>
+      )}
       {failed ? <p role="alert">{t("notSaved")}</p> : null}
     </fieldset>
   );
 }
 
-/** Starting a test or an alarm with the settings of the form: an administrator or a technician, after ticking the box. */
-export function RdsWarningStart({ language, session, nodeId, settings, ready, onChange }: {
+/** Starting a test or an alarm with the settings of the form: an administrator or a technician (an operator when the server allows it), after ticking the box. */
+export function RdsWarningStart({ language, session, nodeId, settings, ready, operatorStart, onChange }: {
   language: Language;
   session: Session;
   nodeId: string;
   settings: string;
   ready: boolean;
+  operatorStart: boolean;
   onChange: () => void;
 }) {
   const t = alertText(language);
   const [confirmed, setConfirmed] = useState(false);
   const [problem, setProblem] = useState<unknown>(null);
-  if (session.role !== "admin" && session.role !== "technician") return null;
+  if (session.role !== "admin" && session.role !== "technician" && !(operatorStart && session.role === "operator")) return null;
   const start = (state: AlarmState) => {
     setConfirmed(false);
     setProblem(null);
