@@ -92,6 +92,7 @@ const help: HelpText = {
       "El perfil (Básico, Intermedio, Avanzado, Completo) elige lo que se muestra y se recuerda para cada persona en este navegador. Desde Avanzado, los textos en vivo de un nodo los lleva el servidor: nombres y RadioText por turnos, fuentes de datos, horario por franjas y mensajes por horario, cada uno con su interruptor, todo apagado hasta que lo enciendas.",
       "El editor trabaja en este navegador y no exige sesión para editar. «{rds.open}» lee un fichero .rds y «{rds.save}» descarga los ajustes como station-PI.rds.",
       "Contiene el código PI (cuatro cifras hexadecimales), el nombre del programa (hasta 8 caracteres, fijo o desplazable), RadioText (hasta 64), el tipo de programa, las marcas de tráfico y otras, las frecuencias alternativas, la hora y hasta 8 redes más (EON).",
+      "El código de idioma se elige en la lista de ETSI TS 101 756, buscando por nombre o código.",
       "El nombre del tipo de programa, los códigos ampliados de país e idioma, el nombre largo, RadioText Plus (título y artista) y la secuencia de grupos son opcionales. La vista previa dibuja lo escrito; no es la lectura de un receptor.",
       "Los problemas se listan bajo los campos, y guardar y enviar quedan desactivados hasta resolverlos. Cuando los ajustes son correctos, el editor lista los nombres que se envían a un receptor.",
       "Para enviarlos a un nodo, inicia sesión como operador, técnico o administrador, elige el nodo RDS (la lista tiene todos los nodos, no solo los de RDS), marca la confirmación y pulsa «{rds.sendRds}». La respuesta del nodo aparece en «{ops.orders}». El envío a un nodo real no se ha probado.",
@@ -108,6 +109,7 @@ const help: HelpText = {
       "Puedes cambiar tu contraseña (12 caracteres o más) y activar el segundo factor con el código QR. Los códigos de recuperación se muestran una sola vez: guárdalos. Puedes generar otros, que sustituyen a los anteriores.",
       "Un administrador crea y quita cuentas, cambia roles y contraseñas, restablece un segundo factor y descarga o restaura una copia protegida con una frase de paso. Restaurar pide escribir restore, y cierra todas las sesiones.",
       "El registro de auditoría, para un administrador o técnico, muestra las últimas 100 entradas. Sin carpeta de datos se pierde al reiniciar el servidor.",
+      "Cada campo de contraseña o token tiene un ojo que muestra lo que escribes.",
     ],
     updates: [
       "Para un administrador o técnico con sesión iniciada, o con el token de administrador. El servidor rechaza lo que tu rol no permite, y puede tener las actualizaciones desactivadas.",

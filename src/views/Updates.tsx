@@ -10,6 +10,7 @@ import { PanelHelp } from "../help/PanelHelp";
 import type { Language, Texts } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { codeText, failureText } from "./updateText";
+import { SecretInput } from "./SecretInput";
 
 export function Updates({ language, texts, session }: { language: Language; texts: Texts; session: Session | null }) {
   const [open, setOpen] = useState(false);
@@ -119,7 +120,7 @@ export function Updates({ language, texts, session }: { language: Language; text
           {token === null ? (
             <form onSubmit={useToken} autoComplete="off">
               <label>
-                {texts.upAdminToken} <input type="password" name="admin" autoComplete="off" spellCheck={false} required />
+                {texts.upAdminToken} <SecretInput name="admin" autoComplete="off" spellCheck={false} required />
               </label>{" "}
               <button type="submit">{texts.useToken}</button>
               <p>{texts.tokenNote}</p>

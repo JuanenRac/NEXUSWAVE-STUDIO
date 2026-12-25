@@ -92,6 +92,7 @@ const help: HelpText = {
       "Il profilo (Base, Intermedio, Avanzato, Completo) sceglie cosa mostrare ed è ricordato per ogni persona in questo browser. Da Avanzato, il server gestisce i testi dal vivo di un nodo: nomi e RadioText a turno, fonti dati, fasce orarie e messaggi a orario, ognuno con il proprio interruttore, tutto spento finché non lo attivi.",
       "L'editor lavora in questo browser e non richiede l'accesso per modificare. «{rds.open}» legge un file .rds e «{rds.save}» scarica le impostazioni come station-PI.rds.",
       "Contiene il codice PI (quattro cifre esadecimali), il nome del programma (fino a 8 caratteri, fisso o scorrevole), RadioText (fino a 64), il tipo di programma, gli indicatori di traffico e altri, le frequenze alternative, l'ora e fino a 8 altre reti (EON).",
+      "Il codice lingua si sceglie dall'elenco di ETSI TS 101 756, con ricerca per nome o codice.",
       "Il nome del tipo di programma, i codici paese esteso e lingua, il nome lungo, RadioText Plus (titolo e artista) e la sequenza di gruppi sono facoltativi. L'anteprima disegna quanto scritto; non è la lettura di un ricevitore.",
       "I problemi sono elencati sotto i campi; salvare e inviare restano disattivati finché non sono risolti. Quando le impostazioni sono corrette, l'editor elenca i nomi inviati a un ricevitore.",
       "Per inviarle a un nodo, accedi come operatore, tecnico o amministratore, scegli il nodo RDS (l'elenco ha tutti i nodi, non solo quelli RDS), spunta la conferma e premi «{rds.sendRds}». La risposta del nodo compare in «{ops.orders}». L'invio a un nodo reale non è stato provato.",
@@ -108,6 +109,7 @@ const help: HelpText = {
       "Puoi cambiare la password (12 caratteri o più) e attivare il secondo fattore con il codice QR. I codici di recupero sono mostrati una sola volta: salvali. Quelli nuovi sostituiscono i precedenti.",
       "Un amministratore aggiunge e rimuove account, cambia ruoli e password, reimposta un secondo fattore e scarica o ripristina una copia protetta da una passphrase. Il ripristino chiede di scrivere restore e disconnette tutti.",
       "Il registro di controllo, per un amministratore o tecnico, mostra le ultime 100 voci. Senza cartella dati si perde al riavvio del server.",
+      "Ogni campo di password o token ha un occhio che mostra ciò che si scrive.",
     ],
     updates: [
       "Per un amministratore o tecnico che ha effettuato l'accesso, o con il token di amministratore. Il server rifiuta ciò che il tuo ruolo non consente, e gli aggiornamenti possono essere disattivati.",

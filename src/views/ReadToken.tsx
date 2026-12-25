@@ -4,6 +4,7 @@
 import type { FormEvent } from "react";
 import { cleanToken } from "../api/client";
 import type { Texts } from "../locales/index";
+import { SecretInput } from "./SecretInput";
 
 export function ReadToken({ inUse, onChange, texts }: { inUse: boolean; onChange: (token: string | null) => void; texts: Texts }) {
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -17,7 +18,7 @@ export function ReadToken({ inUse, onChange, texts }: { inUse: boolean; onChange
   return (
     <form className="nx-panel" onSubmit={submit} autoComplete="off">
       <label>
-        {texts.readToken} <input type="password" name="token" autoComplete="off" spellCheck={false} required />
+        {texts.readToken} <SecretInput name="token" autoComplete="off" spellCheck={false} required />
       </label>{" "}
       <button type="submit">{texts.useToken}</button>{" "}
       {inUse ? <button type="button" onClick={() => onChange(null)}>{texts.forgetToken}</button> : null}

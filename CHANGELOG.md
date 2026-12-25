@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Every password and token field has an eye that shows what is typed and hides it again; a test stops a secret field without one.
+- RDS language identification code: chosen among all the codes of ETSI TS 101 756, with a search by name or code, instead of typed in hexadecimal. The languages of the screen stay eight.
 - Screenshots of the README taken again from the current console: the sign-in screen, the new frame and level meters, emission, transmitter, system and help. All values in them are simulated.
 
 ## [0.0.8] - New sign-in, professional layout and smooth level meters

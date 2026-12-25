@@ -219,3 +219,9 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-warning button {
   margin-inline-start: 0.75rem;
 }
+
+/* A field that hides what is typed, with its eye. */
+.nx-secret { position: relative; display: inline-flex; min-width: 0; vertical-align: middle; }
+.nx-secret > input { flex: 1; min-width: 0; padding-right: 2.75rem; }
+.nx-secret > button.nx-secret-eye { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); display: inline-flex; width: auto; min-width: 0; min-height: 0; margin: 0; padding: 0.3rem 0.45rem; border: 0; background: transparent; box-shadow: none; color: var(--nx-muted); }
+.nx-secret > button.nx-secret-eye:hover, .nx-secret > button.nx-secret-eye[aria-pressed="true"] { color: var(--nx-text); }

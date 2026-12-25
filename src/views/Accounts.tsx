@@ -9,6 +9,7 @@ import type { Language } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { ACCOUNT_TEXTS, accountFailure, type AccountText } from "./accountText";
 import { QrCode } from "./QrCode";
+import { SecretInput } from "./SecretInput";
 
 interface Props {
   language: Language;
@@ -125,7 +126,7 @@ export function Accounts({ language, session, onSession, required = false }: Pro
 
   const password = (name: string, label: string) => (
     <label>
-      {label} <input type="password" name={name} autoComplete="off" required minLength={PASSWORD_MIN} />
+      {label} <SecretInput name={name} autoComplete="off" required minLength={PASSWORD_MIN} />
     </label>
   );
   const roleSelect = (value: Role, change?: (role: Role) => void) => (
@@ -149,14 +150,14 @@ export function Accounts({ language, session, onSession, required = false }: Pro
             <>
               <form onSubmit={signIn} autoComplete="off">
                 <label>{t.name} <input name="name" autoComplete="off" required /></label>{" "}
-                <label>{t.password} <input type="password" name="password" autoComplete="off" required /></label>{" "}
+                <label>{t.password} <SecretInput name="password" autoComplete="off" required /></label>{" "}
                 {needsCode ? <label>{t.codeOrRecovery} <input name="code" autoComplete="one-time-code" required /></label> : null}{" "}
                 <button type="submit" disabled={busy}>{t.signIn}</button>
                 <p>{t.rules}</p>
               </form>
               {adminToken === null ? (
                 <form onSubmit={useToken} autoComplete="off">
-                  <label>{t.useAdminToken} <input type="password" name="admin" autoComplete="off" spellCheck={false} required /></label>{" "}
+                  <label>{t.useAdminToken} <SecretInput name="admin" autoComplete="off" spellCheck={false} required /></label>{" "}
                   <button type="submit">{t.signIn}</button>
                 </form>
               ) : (
@@ -170,7 +171,7 @@ export function Accounts({ language, session, onSession, required = false }: Pro
               </p>
               <form autoComplete="off" onSubmit={(event) => { const field = take(event); act(() => api.changePassword(field("current"), field("password"))); }}>
                 <h3>{t.changePassword}</h3>
-                <label>{t.currentPassword} <input type="password" name="current" autoComplete="off" required /></label>{" "}
+                <label>{t.currentPassword} <SecretInput name="current" autoComplete="off" required /></label>{" "}
                 {password("password", t.newPassword)}{" "}
                 <button type="submit" disabled={busy}>{t.changePassword}</button>
               </form>
@@ -186,7 +187,7 @@ export function Accounts({ language, session, onSession, required = false }: Pro
                   } else setSecret(await api.startSecondFactor(value));
                 });
               }}>
-                <label>{t.password} <input type="password" name="password" autoComplete="off" required /></label>{" "}
+                <label>{t.password} <SecretInput name="password" autoComplete="off" required /></label>{" "}
                 <button type="submit" disabled={busy}>{session.totp ? t.turnOff : t.turnOn}</button>
               </form>
               {secret !== null && !session.totp ? (
@@ -226,7 +227,7 @@ export function Accounts({ language, session, onSession, required = false }: Pro
                   });
                 }}>
                   <p>{t.recoveryLeft}: {left}</p>
-                  <label>{t.password} <input type="password" name="password" autoComplete="off" required /></label>{" "}
+                  <label>{t.password} <SecretInput name="password" autoComplete="off" required /></label>{" "}
                   <button type="submit" disabled={busy}>{t.recoveryNew}</button>
                   <p>{t.recoveryNewHint}</p>
                 </form>

@@ -9,6 +9,7 @@ import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { duration, megabytes, SYSTEM_TEXTS, systemFailure, type SystemTexts } from "./systemText";
+import { SecretInput } from "./SecretInput";
 
 /** Hands a text to the browser as a file, without sending it anywhere. */
 function save(name: string, content: string): void {
@@ -96,7 +97,7 @@ export function System({ language, session }: { language: Language; session: Ses
           {token === null ? (
             <form onSubmit={useToken} autoComplete="off">
               <label>
-                {texts.token} <input type="password" name="system" autoComplete="off" spellCheck={false} required />
+                {texts.token} <SecretInput name="system" autoComplete="off" spellCheck={false} required />
               </label>{" "}
               <button type="submit">{texts.use}</button>
             </form>
