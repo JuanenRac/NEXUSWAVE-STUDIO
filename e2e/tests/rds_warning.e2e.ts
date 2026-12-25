@@ -40,7 +40,8 @@ test("warnings are off until switched on, and a test needs its confirmation", as
   const allowed = editor.getByLabel("The server may send emergency warnings");
   await expect(allowed).not.toBeChecked(slow);
   await expect(editor.getByRole("button", { name: "Start a test" })).toHaveCount(0);
-  await allowed.check();
+  // The box follows the server: it is ticked once the change is saved, not by the click itself.
+  await allowed.click();
   await expect(allowed).toBeChecked(slow);
   await editor.getByLabel("Programme identification (PI, four hexadecimal digits)").fill("C201");
   await editor.getByLabel("Allow warnings in these settings").check();
