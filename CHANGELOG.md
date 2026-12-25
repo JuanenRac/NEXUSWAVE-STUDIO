@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- A server switch lets operators start an emergency alarm or test too (changed by an administrator, off at the factory), with the same confirmation and record. Not checked against receivers.
 - TypeScript is updated to 7.1.2 and the nginx base image of the container to 1.31.
 - RDS editor, complete profile: traffic messages (TMC) and emergency warnings (EWS), both off, with the server switches, a test or an alarm that needs a confirmation, a notice on every area while it is on, its time limit (30 minutes unless changed) and the warning log in the emission area. In eight languages, with help. It needs a NEXUSWAVE-SERVER that has them; not checked against any receiver.
 

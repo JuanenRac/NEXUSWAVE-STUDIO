@@ -440,7 +440,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
             </fieldset>
           )}
           {session !== null && alerts?.ews === true && fields.ews === "1" && nodeId !== "" ? (
-            <RdsWarningStart key={nodeId} language={language} session={session} nodeId={nodeId} settings={serialize(form)} ready={problems.length === 0} onChange={onAlerts} />
+            <RdsWarningStart key={nodeId} language={language} session={session} nodeId={nodeId} settings={serialize(form)} ready={problems.length === 0} operatorStart={alerts.operator_start === true} onChange={onAlerts} />
           ) : null}
           {sentText !== null && sentText === serialize(form) ? <p role="status">{t.sentRds}</p> : null}
           {problem === null ? null : <p role="alert">{alertFailure(problem, language) ?? orderFailure(problem, OPERATION_TEXTS[language])}</p>}
