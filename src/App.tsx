@@ -30,6 +30,7 @@ import { NodeOrders } from "./views/NodeOrders";
 import { ThemePicker } from "./theme/ThemePicker";
 import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
+import { Pairing } from "./views/Pairing";
 import { Rds } from "./views/Rds";
 import { ReadToken } from "./views/ReadToken";
 import { Retention } from "./views/Retention";
@@ -242,6 +243,7 @@ export function App() {
         </div>
         <div key="system" className="nx-area" hidden={area !== "system"}>
           {gate ? null : <Retention active={area === "system"} token={readWith} session={session} language={language} texts={texts} />}
+          {gate ? null : <Pairing active={area === "system"} session={session} language={language} />}
           {gate ? null : <System language={language} session={session} />}
         </div>
         <div key="help" className="nx-area" hidden={area !== "help"}>

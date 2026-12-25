@@ -110,6 +110,11 @@ const help: HelpText = {
       "Nur signierte Pakete werden angenommen. Von hier aus wird nichts installiert, bis Sie den Programmnamen eintippen und „{t.upInstall}“ drücken. Läuft die neue Version nicht richtig, läuft wieder die vorige; „{t.upGoBack}“ kehrt von Hand zu ihr zurück.",
       "Zwischen zwei Installationen fünf Minuten warten. Nach einer Studio-Aktualisierung die Seite neu laden. Eine simulierte Maschine sagt das: dort wird nichts Echtes geändert.",
     ],
+    pairing: [
+      "Zwei Schalter, ab Werk aus, die nur ein Administrator ändert: \"{pair.pairing}\" und \"{pair.discovery}\". Keiner gibt jemandem Zugriff: Die Person meldet sich weiterhin an.",
+      "\"{pair.make}\" zeigt einen QR-Code, der einmal und fünf Minuten lang gilt. Er enthält die Adresse, den Fingerabdruck des Zertifikats und einen Einmalcode; kein Kennwort und kein Token. In der App auf dem Anmeldebildschirm das Scannen wählen.",
+      "Solange die Suche an ist, kann die App die Server im lokalen Netz auflisten. Eine Antwort im Netz beweist nicht, wer sie gesendet hat: Vergleichen Sie vor der Nutzung den Fingerabdruck in der App mit \"{pair.fingerprint}\" hier.",
+    ],
     system: [
       "Für angemeldete Administratoren und Techniker oder mit dem Administrator-Token.",
       "Zeigt Serverversion, Laufzeit, freien Speicher und Plattenplatz, Temperatur, Datenordner, MQTT und Aktualisierungen. Die Werte erneuern sich nicht selbst: „{sys.refresh}“ verwenden.",

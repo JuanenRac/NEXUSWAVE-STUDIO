@@ -111,6 +111,11 @@ const help: HelpText = {
       "Only signed packages are accepted. From here nothing is installed until you type the program name and press \"{t.upInstall}\". If the new version is not well, the previous one runs again; \"{t.upGoBack}\" returns to it by hand.",
       "Wait five minutes between installations. After updating Studio, reload the page. A simulated machine says so: nothing real is changed there.",
     ],
+    pairing: [
+      "Two switches, off from the factory, changed only by an administrator: \"{pair.pairing}\" and \"{pair.discovery}\". Neither gives anyone access: the person still signs in.",
+      "\"{pair.make}\" shows a QR that works once, for five minutes. It holds the address, the certificate fingerprint and a one-use code; no password and no token. In the app, choose to scan the code on the sign-in screen.",
+      "While discovery is on the app can list the servers of the local network. An answer on a network proves nothing about who sent it: compare the fingerprint shown in the app with \"{pair.fingerprint}\" here before using it.",
+    ],
     system: [
       "For a signed in administrator or technician, or with the administrator token.",
       "Shows server version, running time, free memory and disk, temperature, data folder, MQTT and updates. These do not refresh by themselves: use \"{sys.refresh}\".",
