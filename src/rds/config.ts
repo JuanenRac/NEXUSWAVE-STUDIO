@@ -5,6 +5,7 @@
 // tests/vectors/station.rds; the live inputs, free groups and timetable are those of docs/LIVE.md of NEXUSWAVE-AUDIO-DSP.
 // Nothing here sends anything.
 
+import { ALERT_DEFAULTS, alertProblems, alertWritten, MAX_EWS_MESSAGES, MAX_TMC_MESSAGES, type AlertKey } from "./alerts";
 import { rdsCodes } from "./charset";
 import {
   freeReadable, freeTypeAllowed, freeValue, INPUT_DEFAULTS, inputProblems, INPUT_CODES, MAX_FREE_GROUPS, MAX_ODA, MAX_SLOTS, odaReadable,
@@ -42,6 +43,7 @@ export const DEFAULTS = {
   rt_ab: "",
   schedule: "0",
   ...INPUT_DEFAULTS,
+  ...ALERT_DEFAULTS,
 };
 
 /** Keys of another network, without the "eon." prefix; "pi" starts it. */
@@ -64,9 +66,12 @@ export interface Form {
   freeGroups: FreeGroup[];
   oda: Oda[];
   slots: Slot[];
+  /** One line each, as written in `tmc_message` and `ews_message`. */
+  tmcMessages: string[];
+  ewsMessages: string[];
 }
 
-export const emptyForm = (): Form => ({ fields: { ...DEFAULTS }, frames: [], networks: [], freeGroups: [], oda: [], slots: [] });
+export const emptyForm = (): Form => ({ fields: { ...DEFAULTS }, frames: [], networks: [], freeGroups: [], oda: [], slots: [], tmcMessages: [], ewsMessages: [] });
 
 export const MAX_FILE_BYTES = 8192;
 export const MAX_NETWORKS = 8;
@@ -149,6 +154,17 @@ const READABLE: Record<Key, (value: string) => boolean> = {
   now_playing_format: () => true,
   now_playing_rtplus: flag,
   now_playing_hold: wholeNumber,
+  tmc: flag,
+  tmc_ltn: () => true,
+  tmc_sid: wholeNumber,
+  tmc_afi: flag,
+  tmc_scope: () => true,
+  tmc_gap: wholeNumber,
+  tmc_repeat: wholeNumber,
+  tmc_provider: () => true,
+  ews: flag,
+  ews_id: () => true,
+  ews_max_min: wholeNumber,
 };
 const NETWORK_READABLE: Record<NetworkKey, (value: string) => boolean> = {
   pi: (v) => PI.test(v),
@@ -163,6 +179,10 @@ const NETWORK_READABLE: Record<NetworkKey, (value: string) => boolean> = {
 export function serialize(form: Form): string {
   const lines = [HEADER];
   for (const key of Object.keys(DEFAULTS) as Key[]) {
+    if (key in ALERT_DEFAULTS) {
+      if (alertWritten(key as AlertKey, form.fields)) lines.push(`${key}=${form.fields[key].normalize("NFC")}`);
+      continue;
+    }
     // A PI that is not there is not written as an empty one, which could not be read back.
     if (WHEN_CHANGED.has(key) && form.fields[key] === DEFAULTS[key]) continue;
     if (!(OPTIONAL.has(key) || key === "pi") || form.fields[key] !== "") lines.push(`${key}=${form.fields[key].normalize("NFC")}`);
@@ -171,6 +191,9 @@ export function serialize(form: Form): string {
   for (const group of form.freeGroups) lines.push(`free_group=${freeValue(group)}`);
   for (const application of form.oda) lines.push(`oda=${odaValue(application)}`);
   for (const slot of form.slots) lines.push(...slotLines(slot));
+  // An empty line of the box is no message.
+  if (form.fields.tmc === "1") for (const message of form.tmcMessages) if (message !== "") lines.push(`tmc_message=${message}`);
+  if (form.fields.ews === "1") for (const message of form.ewsMessages) if (message !== "") lines.push(`ews_message=${message}`);
   for (const network of form.networks) {
     for (const key of Object.keys(NETWORK_DEFAULTS) as NetworkKey[]) lines.push(`eon.${key}=${network[key].normalize("NFC")}`);
   }
@@ -200,7 +223,14 @@ export function parse(text: string): Parsed {
     if (equals < 0) return refused;
     const key = line.slice(0, equals);
     const value = line.slice(equals + 1);
-    if (key === "ps_frame") {
+    if (key === "tmc_message" || key === "ews_message") {
+      const list = key === "tmc_message" ? form.tmcMessages : form.ewsMessages;
+      if (value === "" || list.length >= (key === "tmc_message" ? MAX_TMC_MESSAGES : MAX_EWS_MESSAGES)) return refused;
+      list.push(value);
+    } else if (key === "ews_alarm") {
+      // A file never carries an alarm: it is started by a person, on a node.
+      if (value !== "off") return refused;
+    } else if (key === "ps_frame") {
       // The only key, with those of the other networks, that is repeated.
       const found = /^(\d{1,3}):(.*)$/.exec(value);
       if (found === null || form.frames.length >= MAX_FRAMES) return refused;
@@ -243,6 +273,13 @@ export function parse(text: string): Parsed {
       form.fields[name] = value;
     }
   }
+  // What belongs to a feature that is off is not kept: it would not be written back.
+  for (const key of Object.keys(ALERT_DEFAULTS) as AlertKey[]) {
+    const feature = key.startsWith("tmc") ? "tmc" : "ews";
+    if (form.fields[feature] !== "1") form.fields[key] = ALERT_DEFAULTS[key];
+  }
+  if (form.fields.tmc !== "1") form.tmcMessages = [];
+  if (form.fields.ews !== "1") form.ewsMessages = [];
   return header ? { ok: true, form } : { ok: false, line: 1 };
 }
 
@@ -298,6 +335,7 @@ export function validate(form: Form): Problem[] {
   if (problems.length > 0) return problems;
 
   for (const code of inputProblems(f)) add(code);
+  for (const code of alertProblems(f, form.tmcMessages.filter((line) => line !== ""), form.ewsMessages.filter((line) => line !== ""))) add(code);
   if (form.freeGroups.length > MAX_FREE_GROUPS || !form.freeGroups.every((group) => freeReadable(group) && freeTypeAllowed(f, group.type))) add("free_group_invalid");
   if (form.oda.length > MAX_ODA || !form.oda.every((application) => odaReadable(application) && application.aid !== "0000" && freeTypeAllowed(f, application.type))) add("oda_invalid");
   if (form.slots.length > MAX_SLOTS || !form.slots.every(slotValid)) add("slot_invalid");

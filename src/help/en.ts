@@ -73,6 +73,9 @@ const help: HelpText = {
       "One line for each silence a node reports: node, start, end and duration, newest first. \"{air.csv}\" saves them.",
       "\"{quiet.record}\" is on from the factory; a technician or administrator can switch it off. Silences of a simulated node are marked \"{air.simulated}\", and \"{air.interrupted}\" means the end is only the last time it was known.",
     ],
+    warnings: [
+      "Every alarm and test the server sent: kind, node, start, end, who, and how it ended. The log says what the server sent and what the node refused, not what is on air.",
+    ],
     retention: [
       "How long the server keeps the readings shown under \"{history.title}\". It starts at 24 hours. A technician or administrator can change it, up to what fits in the free disk space and the memory of the server.",
       "A shorter time deletes the older readings, after asking. 0 switches the history off.",
@@ -96,6 +99,8 @@ const help: HelpText = {
       "Programme type 31 is the emergency alarm: receivers act on it.",
       "The complete profile adds the UECP input, free groups and open data applications; the advanced one adds the timetable the node follows and the \"now playing\" input. Everything is off until you switch it on.",
       "The UECP and \"now playing\" inputs have no password: give the one allowed address or keep their ports inside a trusted network. A warning stays on screen while one of them is on, with any profile.",
+      "Traffic messages (TMC) and emergency warnings (EWS) are in the complete profile. Both are off from the factory, in these settings (\"{warn.tmcOn}\", \"{warn.ewsOn}\") and in the server (\"{warn.allowTmc}\", \"{warn.allowEws}\", which only an administrator changes). Nothing of them has been checked against a receiver.",
+      "A test or an alarm is started by an administrator or a technician: choose the node, tick \"{warn.confirm}\" and press \"{warn.startTest}\" or \"{warn.startAlarm}\". A red notice stays on every screen while it is on, with \"{warn.end}\". It ends by itself after 30 minutes unless the time limit says otherwise (0: no limit), and no other settings go to that node while it lasts.",
     ],
     accounts: [
       "Sign in with your name and password, and with a code or a recovery code if you have the second factor on. The server needs a data folder to have accounts.",

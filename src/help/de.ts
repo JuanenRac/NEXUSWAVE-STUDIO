@@ -72,6 +72,9 @@ const help: HelpText = {
       "Eine Zeile je von einem Knoten gemeldeter Stille: Knoten, Beginn, Ende und Dauer, neueste zuerst. „{air.csv}“ speichert sie.",
       "„{quiet.record}“ ist ab Werk ein; Techniker oder Administrator können es ausschalten. Stille eines simulierten Knotens ist mit „{air.simulated}“ markiert, „{air.interrupted}“ heißt: das Ende ist nur der letzte bekannte Zeitpunkt.",
     ],
+    warnings: [
+      "Jeder vom Server gesendete Alarm und Test: Art, Knoten, Beginn, Ende, wer und wie beendet. Das Protokoll sagt, was der Server gesendet und der Knoten abgelehnt hat, nicht was auf Sendung ist.",
+    ],
     retention: [
       "Wie lange der Server die unter „{history.title}“ gezeigten Messwerte behält. Ab Werk 24 Stunden. Techniker und Administratoren können das ändern, bis zu dem, was in den freien Speicherplatz und den Arbeitsspeicher des Servers passt.",
       "Eine kürzere Zeit löscht nach Rückfrage die älteren Messwerte. 0 schaltet den Verlauf ab.",
@@ -95,6 +98,8 @@ const help: HelpText = {
       "Programmtyp 31 ist der Notfallalarm: Empfänger reagieren darauf.",
       "Das vollständige Profil ergänzt den UECP-Eingang, freie Gruppen und offene Datenanwendungen; das fortgeschrittene den Zeitplan des Knotens und den Eingang „Jetzt läuft“. Alles ist aus, bis Sie es einschalten.",
       "Die Eingänge UECP und „Jetzt läuft“ haben kein Passwort: Geben Sie die eine erlaubte Adresse an oder lassen Sie die Ports in einem vertrauenswürdigen Netz. Solange einer aktiv ist, bleibt in jedem Profil eine Warnung sichtbar.",
+      "Verkehrsmeldungen (TMC) und Notfallwarnungen (EWS) stehen im vollständigen Profil. Beide sind ab Werk aus, in diesen Einstellungen (\"{warn.tmcOn}\", \"{warn.ewsOn}\") und im Server (\"{warn.allowTmc}\", \"{warn.allowEws}\", nur durch einen Administrator änderbar). Nichts davon wurde mit einem Empfänger geprüft.",
+      "Einen Test oder Alarm startet ein Administrator oder Techniker: Knoten wählen, \"{warn.confirm}\" ankreuzen und \"{warn.startTest}\" oder \"{warn.startAlarm}\" drücken. Solange er läuft, steht auf jeder Seite ein roter Hinweis mit \"{warn.end}\". Er endet nach 30 Minuten von selbst, sofern die Höchstdauer nichts anderes sagt (0: unbegrenzt), und so lange gehen keine anderen Einstellungen an diesen Knoten.",
     ],
     accounts: [
       "Melden Sie sich mit Name und Passwort an, bei eingeschaltetem zweitem Faktor zusätzlich mit einem Code oder Wiederherstellungscode. Für Konten braucht der Server einen Datenordner.",

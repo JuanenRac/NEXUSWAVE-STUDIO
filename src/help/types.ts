@@ -3,7 +3,7 @@
 
 /** One topic per section of the page, named by the id of its panel; "start" is the top of the page. */
 export const TOPICS = [
-  "start", "history", "glance", "nodes", "alarms", "chain", "redundancy", "orders", "automation", "silence", "emission", "silences", "retention", "transmitter", "power", "rds", "accounts", "updates", "pairing", "system", "help",
+  "start", "history", "glance", "nodes", "alarms", "chain", "redundancy", "orders", "automation", "silence", "emission", "silences", "warnings", "retention", "transmitter", "power", "rds", "accounts", "updates", "pairing", "system", "help",
 ] as const;
 export type Topic = (typeof TOPICS)[number];
 

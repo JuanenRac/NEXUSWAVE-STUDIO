@@ -72,6 +72,9 @@ const help: HelpText = {
       "Une ligne par silence signalé par un nœud : nœud, début, fin et durée, les plus récents d’abord. « {air.csv} » les enregistre.",
       "« {quiet.record} » est activé d’usine ; un technicien ou un administrateur peut le couper. Les silences d’un nœud simulé portent « {air.simulated} », et « {air.interrupted} » signifie que la fin n’est que le dernier instant connu.",
     ],
+    warnings: [
+      "Chaque alerte et test envoyé par le serveur : type, nœud, début, fin, qui et comment il s’est terminé. Le journal dit ce que le serveur a envoyé et ce que le nœud a refusé, pas ce qui est à l’antenne.",
+    ],
     retention: [
       "Combien de temps le serveur conserve les mesures affichées dans « {history.title} ». 24 heures au départ. Un technicien ou administrateur peut le changer, dans la limite de l'espace disque libre et de la mémoire du serveur.",
       "Une durée plus courte supprime les mesures les plus anciennes, après confirmation. 0 désactive l'historique.",
@@ -95,6 +98,8 @@ const help: HelpText = {
       "Le type de programme 31 est l'alerte d'urgence : les récepteurs y réagissent.",
       "Le profil complet ajoute l'entrée UECP, les groupes libres et les applications de données ouvertes ; l'avancé, la grille suivie par le nœud et l'entrée « titre en cours ». Tout est désactivé tant que vous ne l'activez pas.",
       "Les entrées UECP et « titre en cours » n'ont pas de mot de passe : indiquez la seule adresse autorisée ou gardez leurs ports dans un réseau de confiance. Tant qu'une est active, un avertissement reste affiché, quel que soit le profil.",
+      "Les messages de trafic (TMC) et les alertes d’urgence (EWS) sont dans le profil complet. Les deux sont désactivés d’usine, dans ces réglages (\"{warn.tmcOn}\", \"{warn.ewsOn}\") et sur le serveur (\"{warn.allowTmc}\", \"{warn.allowEws}\", que seul un administrateur change). Rien n’a été vérifié avec un récepteur.",
+      "Un test ou une alerte est lancé par un administrateur ou un technicien : choisissez le nœud, cochez \"{warn.confirm}\" et appuyez sur \"{warn.startTest}\" ou \"{warn.startAlarm}\". Un bandeau rouge reste sur tous les écrans tant qu’il dure, avec \"{warn.end}\". Il s’arrête seul après 30 minutes sauf si la durée maximale dit autre chose (0 : sans limite), et aucun autre réglage n’est envoyé à ce nœud pendant ce temps.",
     ],
     accounts: [
       "Connectez-vous avec votre nom et votre mot de passe, plus un code ou un code de récupération si le second facteur est activé. Le serveur a besoin d'un dossier de données pour avoir des comptes.",

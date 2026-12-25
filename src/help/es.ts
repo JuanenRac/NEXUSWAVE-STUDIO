@@ -72,6 +72,9 @@ const help: HelpText = {
       "Una línea por cada silencio que informa un nodo: nodo, inicio, fin y duración, lo más reciente primero. «{air.csv}» las guarda.",
       "«{quiet.record}» viene activado; un técnico o administrador puede apagarlo. Los silencios de un nodo simulado llevan «{air.simulated}», y «{air.interrupted}» significa que el fin es solo la última vez que se supo de él.",
     ],
+    warnings: [
+      "Cada alerta y prueba que envió el servidor: tipo, nodo, inicio, fin, quién y cómo terminó. El registro dice lo que envió el servidor y lo que rechazó el nodo, no lo que está en antena.",
+    ],
     retention: [
       "Cuánto tiempo guarda el servidor las lecturas que se ven en «{history.title}». De fábrica, 24 horas. Un técnico o administrador puede cambiarlo, hasta lo que quepa en el espacio libre del disco y en la memoria del servidor.",
       "Un tiempo menor borra las lecturas más antiguas, previa confirmación. 0 desactiva el histórico.",
@@ -95,6 +98,8 @@ const help: HelpText = {
       "El tipo de programa 31 es la alarma de emergencia: los receptores reaccionan a él.",
       "El perfil completo añade la entrada UECP, los grupos libres y las aplicaciones de datos abiertas; el avanzado, el horario que sigue el nodo y la entrada «sonando ahora». Todo está apagado hasta que lo actives.",
       "Las entradas UECP y «sonando ahora» no tienen contraseña: pon la única dirección permitida o deja sus puertos en una red de confianza. Mientras una esté activada se ve un aviso, con cualquier perfil.",
+      "Los mensajes de tráfico (TMC) y las alertas de emergencia (EWS) están en el perfil completo. Ambos vienen apagados de fábrica, en estos ajustes (\"{warn.tmcOn}\", \"{warn.ewsOn}\") y en el servidor (\"{warn.allowTmc}\", \"{warn.allowEws}\", que solo cambia un administrador). Nada de ello se ha verificado contra un receptor.",
+      "Una prueba o una alerta la inicia un administrador o un técnico: elige el nodo, marca \"{warn.confirm}\" y pulsa \"{warn.startTest}\" o \"{warn.startAlarm}\". Mientras está activa hay un aviso rojo en todas las pantallas, con \"{warn.end}\". Se apaga sola a los 30 minutos salvo que la duración máxima diga otra cosa (0: sin límite), y mientras dura no van otros ajustes a ese nodo.",
     ],
     accounts: [
       "Inicia sesión con tu nombre y contraseña, y con un código o un código de recuperación si tienes activado el segundo factor. El servidor necesita una carpeta de datos para tener cuentas.",

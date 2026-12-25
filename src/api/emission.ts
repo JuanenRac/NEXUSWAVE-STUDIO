@@ -3,6 +3,7 @@
 
 import { REASONS, type Reason } from "./automation";
 import { ApiError, REQUEST_TIMEOUT_MS } from "./client";
+import { isWarning, type Warning } from "./warnings";
 
 export interface Entry {
   sequence: number;
@@ -34,6 +35,8 @@ export interface EmissionLog {
   entries: Entry[];
   /** Null: the server is older than the silence log. */
   silences: Silence[] | null;
+  /** Null: the server is older than the emergency warnings. */
+  warnings: Warning[] | null;
 }
 
 export const LOG_LIMIT = 500;
@@ -55,8 +58,9 @@ export function parseLog(body: unknown): EmissionLog {
   const found = isObject(body) ? body : {};
   const entries = Array.isArray(found.entries) ? (found.entries.filter(isEntry) as Entry[]) : [];
   const silences = Array.isArray(found.silences) ? (found.silences.filter(isSilence) as Silence[]) : null;
+  const warnings = Array.isArray(found.warnings) ? found.warnings.filter(isWarning) : null;
   // A simulated period marks the log, whatever the answer itself says.
-  return { available: found.available === true, simulated: found.simulated === true || entries.some((entry) => entry.simulated), entries, silences };
+  return { available: found.available === true, simulated: found.simulated === true || entries.some((entry) => entry.simulated), entries, silences, warnings };
 }
 
 /** The periods of the last `spanMs`, newest first; all that are kept when the span is null. */

@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - TypeScript is updated to 7.1.2 and the nginx base image of the container to 1.31.
+- RDS editor, complete profile: traffic messages (TMC) and emergency warnings (EWS), both off, with the server switches, a test or an alarm that needs a confirmation, a notice on every area while it is on, its time limit (30 minutes unless changed) and the warning log in the emission area. In eight languages, with help. It needs a NEXUSWAVE-SERVER that has them; not checked against any receiver.
+
 - System area: pairing a phone by QR (a code of one use and five minutes, with the address and the certificate fingerprint; no password) and the switch that lets the apps find the server on the local network. Both off from the factory, changed by an administrator; help in eight languages. It needs a NEXUSWAVE-SERVER with these routes; not tried with a phone.
 
 ## [0.0.6] - Transmitter area, RDS editor profiles and new RDS inputs

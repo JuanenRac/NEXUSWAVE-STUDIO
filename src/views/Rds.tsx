@@ -4,6 +4,9 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
+import type { Alerts } from "../api/warnings";
+import { alertFailure, alertText, alertTexts } from "../rds/alertText";
+import { RdsAlertFields, RdsAlertSwitches, RdsWarningStart } from "./RdsAlerts";
 import { sendRds } from "../api/commands";
 import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
@@ -25,12 +28,18 @@ import { liveText } from "../rds/liveText";
 import { atLeast, hiddenInUse, loadPresets, loadProfile, PROFILES, profileOf, removePreset, savePreset, saveProfile, type Profile } from "../rds/profile";
 import { ALIGNMENTS, messageFrames, presentationOf, PRESENTATIONS, repeatOf, secondsOf, type Alignment, type Presentation } from "../rds/psModes";
 
-const UNSUPPORTED = ["tmc", "levels"];
+const UNSUPPORTED = ["levels"];
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
 /** Half hours from -12:00 to +14:00. */
 const OFFSETS = Array.from({ length: 53 }, (_, index) => index - 24);
 
-export function Rds({ language, nodes, session }: { language: Language; nodes: NodeState[]; session: Session | null }) {
+export function Rds({ language, nodes, session, alerts, onAlerts }: {
+  language: Language;
+  nodes: NodeState[];
+  session: Session | null;
+  alerts: Alerts | null;
+  onAlerts: () => void;
+}) {
   const t: RdsTexts = RDS_TEXTS[language];
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<Form>(emptyForm);
@@ -45,6 +54,8 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
   const [problem, setProblem] = useState<unknown>(null);
   const nodeId = nodes.some((node) => node.node_id === chosen) ? chosen : "";
   const p = liveText(language);
+  // While a warning is on at the node, only its end changes what it sends from here.
+  const warned = alerts?.active.some((warning) => warning.node_id === nodeId) === true;
   const x = inputText(language);
   const user = session?.name ?? "";
   const [profile, setProfile] = useState<Profile>(() => loadProfile(user));
@@ -366,6 +377,8 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
             <>
               <RdsInput input="uecp" language={language} form={form} set={set} />
               <RdsGroups language={language} form={form} change={change} />
+              <RdsAlertFields language={language} form={form} set={set} change={change} />
+              <RdsAlertSwitches language={language} alerts={alerts} session={session} onChange={onAlerts} />
             </>
           ) : null}
           {shows("complete") ? (
@@ -402,7 +415,7 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
               <ul>
                 {problems.map((problem) => (
                   <li key={`${problem.code} ${problem.key ?? ""}`}>
-                    {problem.code === "format" ? `${t.format}: ${problem.key}` : problem.code === "ps_frame_invalid" ? p(problem.code) : problem.code in t ? t[problem.code as keyof RdsTexts] : x(problem.code)}
+                    {problem.code === "format" ? `${t.format}: ${problem.key}` : problem.code in alertTexts(language) ? alertTexts(language)[problem.code] : problem.code === "ps_frame_invalid" ? p(problem.code) : problem.code in t ? t[problem.code as keyof RdsTexts] : x(problem.code)}
                   </li>
                 ))}
               </ul>
@@ -422,11 +435,15 @@ export function Rds({ language, nodes, session }: { language: Language; nodes: N
                 <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
                 {t.confirmSend}
               </label>
-              <button type="button" disabled={problems.length > 0 || nodeId === "" || !confirmed} onClick={send}>{t.sendRds}</button>
+              <button type="button" disabled={problems.length > 0 || nodeId === "" || !confirmed || warned} onClick={send}>{t.sendRds}</button>
+              {warned ? <p role="note">{alertText(language)("blocked")}</p> : null}
             </fieldset>
           )}
+          {session !== null && alerts?.ews === true && fields.ews === "1" && nodeId !== "" ? (
+            <RdsWarningStart key={nodeId} language={language} session={session} nodeId={nodeId} settings={serialize(form)} ready={problems.length === 0} onChange={onAlerts} />
+          ) : null}
           {sentText !== null && sentText === serialize(form) ? <p role="status">{t.sentRds}</p> : null}
-          {problem === null ? null : <p role="alert">{orderFailure(problem, OPERATION_TEXTS[language])}</p>}
+          {problem === null ? null : <p role="alert">{alertFailure(problem, language) ?? orderFailure(problem, OPERATION_TEXTS[language])}</p>}
           {!shows("advanced") ? null : session !== null && (session.role === "admin" || session.role === "technician") ? (
             <RdsLive language={language} nodes={nodes} token={session.token} settings={serialize(form)} />
           ) : (
