@@ -64,6 +64,12 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 <p align="center"><em>À la largeur d'un téléphone, avec des données simulées.</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="L'écran de connexion d'un serveur qui demande qui consulte." width="70%">
+</p>
+
+<p align="center"><em>L'écran de connexion d'un serveur qui demande qui consulte.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="Le domaine de la chaîne audio : chaque nœud et la chaîne principale et de secours, simulés." width="70%">
 </p>
 
@@ -92,6 +98,30 @@ La console dans le navigateur pour gérer un ou plusieurs nœuds par le serveur.
 </p>
 
 <p align="center"><em>L'historique des mesures d'un nœud, issues de la chaîne audio simulée du serveur : toutes les valeurs sont simulées.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="Émission : l'état des sources, le journal des silences et celui des alertes, avec des données simulées." width="70%">
+</p>
+
+<p align="center"><em>Émission : l'état des sources, le journal des silences et celui des alertes, avec des données simulées.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="La zone émetteur et son horaire de puissance. Les nœuds sont simulés ; rien n'est émis." width="70%">
+</p>
+
+<p align="center"><em>La zone émetteur et son horaire de puissance. Les nœuds sont simulés ; rien n'est émis.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="Système : conservation, appairage d'un téléphone et serveur, avec les interrupteurs coupés d'usine." width="70%">
+</p>
+
+<p align="center"><em>Système : conservation, appairage d'un téléphone et serveur, avec les interrupteurs coupés d'usine.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="Aide et à propos : versions et liens." width="70%">
+</p>
+
+<p align="center"><em>Aide et à propos : versions et liens.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Comptes, sauvegarde et journal, avec un administrateur créé pour la capture. Les heures du journal sont masquées." width="70%">

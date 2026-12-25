@@ -64,6 +64,12 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 <p align="center"><em>À largura de um telemóvel, com dados simulados.</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="O ecrã de início de sessão de um servidor que pede quem está a ler." width="70%">
+</p>
+
+<p align="center"><em>O ecrã de início de sessão de um servidor que pede quem está a ler.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="A área da cadeia de áudio: cada nó e a cadeia principal e de reserva, simuladas." width="70%">
 </p>
 
@@ -92,6 +98,30 @@ A consola no navegador para gerir um ou vários nós através do servidor. Os n�
 </p>
 
 <p align="center"><em>O histórico de leituras de um nó, da cadeia de áudio simulada do servidor: todos os valores são simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="Emissão: o estado das fontes, o registo de silêncios e o de avisos, com dados simulados." width="70%">
+</p>
+
+<p align="center"><em>Emissão: o estado das fontes, o registo de silêncios e o de avisos, com dados simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="A área do emissor e o seu horário de potência. Os nós são simulados; nada é emitido." width="70%">
+</p>
+
+<p align="center"><em>A área do emissor e o seu horário de potência. Os nós são simulados; nada é emitido.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="Sistema: retenção, emparelhamento de um telemóvel e servidor, com os interruptores desligados de fábrica." width="70%">
+</p>
+
+<p align="center"><em>Sistema: retenção, emparelhamento de um telemóvel e servidor, com os interruptores desligados de fábrica.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="Ajuda e acerca de: versões e ligações." width="70%">
+</p>
+
+<p align="center"><em>Ajuda e acerca de: versões e ligações.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Contas, cópia de segurança e registo de auditoria, com um administrador criado para a captura. As horas do registo estão tapadas." width="70%">
