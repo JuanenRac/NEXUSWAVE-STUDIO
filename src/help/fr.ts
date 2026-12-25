@@ -83,7 +83,7 @@ const help: HelpText = {
     ],
     power: [
       "La puissance qu'un émetteur doit avoir au long de la semaine, par nœud. L'horaire est arrêté tant que « {power.on} » n'est pas coché et enregistré, et aucune puissance ne dépasse « {power.max} ». Le profil choisit seulement ce qui est affiché.",
-      "Avec « {tx.sendOn} » désactivé (d’usine), rien n’atteint le nœud, et « {tx.muteOn} » le maintient à 0 W. Défaut, verrouillage et sourdine passent avant l’horaire et le motif est affiché. Seul un administrateur ou un technicien peut enregistrer. La RF n’est jamais activée.",
+      "Avec « {tx.sendOn} » désactivé (d’usine), rien n’atteint le nœud, et « {tx.muteOn} » le maintient à 0 W. Défaut, verrouillage et sourdine passent avant l’horaire et le motif est affiché. Seul un administrateur ou un technicien peut enregistrer. La RF n’est jamais activée. Un nœud sans rapport depuis 3 minutes ne retient plus rien et l’horaire reprend de lui-même. Une puissance supérieure au maximum du nœud y est limitée, avec un avertissement.",
     ],
     rds: [
       "Le profil (Basique, Intermédiaire, Avancé, Complet) choisit ce qui est affiché et est mémorisé pour chaque personne dans ce navigateur. À partir d'Avancé, le serveur tient les textes en direct d'un nœud : noms et RadioText à tour de rôle, sources de données, grille horaire et messages programmés, chacun avec son interrupteur, tout désactivé jusqu'à activation.",

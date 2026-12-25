@@ -11,7 +11,7 @@ import { hiddenPower, newSlot, overMaximum, twoSlots } from "../rds/powerShape";
 import { atLeast, loadPowerProfile, PROFILES, savePowerProfile, type Profile } from "../rds/profile";
 import { Panel } from "../ui/components/Panel";
 import { powerText } from "./powerText";
-import { HOLD_TEXT, isHold, orderText } from "./transmitterFormat";
+import { HOLD_TEXT, isHold, orderText, limitedText } from "./transmitterFormat";
 import { transmitterText } from "./transmitterText";
 import type { Power } from "../usePower";
 import { RowList, type Field, type ListTexts, type Row } from "./RowList";
@@ -111,6 +111,7 @@ export function PowerSchedule({ language, nodes, session, power }: { language: L
             <p><strong>{t("level")}:</strong> {status.level_w === null ? "-" : `${status.level_w} W`}{status.reason === null ? "" : ` (${reasonName(status.reason)})`}</p>
             {status.next === null ? null : <p><strong>{t("next")}:</strong> {clock(status.next.at_ms, language)} - {status.next.power_w} W</p>}
             {status.clock_ok ? null : <p role="alert">{t("clockOff")}</p>}
+            {status.limited ? <p role="alert">{limitedText(status.limited, tx)}</p> : null}
             {!status.order ? null : <p><strong>{tx("lastOrder")}:</strong> {status.order.power_w} W - {orderText(status.order.status, status.order.reason, tx)}</p>}
             <button type="button" onClick={power.reload}>{t("refresh")}</button>
           </div>

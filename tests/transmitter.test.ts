@@ -10,7 +10,7 @@ import { canOrder, sendPower, type PowerStatus } from "../src/api/power";
 import { LANGUAGES, type Language } from "../src/locales/index";
 import { silenceCsv } from "../src/views/emissionFormat";
 import { silenceTexts } from "../src/views/silenceText";
-import { holdNow, latestFigures, orderText, powerFailure } from "../src/views/transmitterFormat";
+import { holdNow, latestFigures, limitedText, orderText, powerFailure } from "../src/views/transmitterFormat";
 import { transmitterText, transmitterTexts } from "../src/views/transmitterText";
 
 const t = transmitterText("en");
@@ -40,6 +40,11 @@ test("the answer of a node names what to enable, and an unknown reason is shown 
   assert.match(orderText("rejected", "no_node_maximum", t), /set max_power_w/);
   assert.match(orderText("rejected", "no_transmitter_adapter", t), /sim normal/);
   assert.equal(orderText("done", "something_new", t), `${t("stDone")}: something_new`);
+});
+
+test("a limited power is told with both figures, and a silent node holds nothing", () => {
+  assert.equal(limitedText({ requested_w: 500, max_w: 300 }, t), `${t("limited_to_node_maximum")}: 500 W \u2192 300 W`);
+  assert.equal(holdNow({ ...status, node: { ...report, interlock_open: true, stale: true } }), null);
 });
 
 test("a fault, the interlock and mute are shown, and an older server offers no orders", () => {
