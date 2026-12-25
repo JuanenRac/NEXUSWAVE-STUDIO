@@ -27,15 +27,15 @@ test("the meters of each node move with the readings and are marked as simulated
   await page.locator('form:has(input[name="name"]) button[type="submit"]').click();
   await openArea(page, "chain");
   const meters = page.getByRole("region", { name: "Audio chain" }).getByRole("group", { name: "Level meters: ip-mpx-sim" });
-  await expect(meters.getByText("SIMULATED")).toBeVisible();
+  await expect(meters.getByText("SIMULATED").first()).toBeVisible();
   await expect(meters).toHaveAttribute("data-state", "live");
-  const left = meters.getByRole("img", { name: /^Input Left: / });
-  await expect(left).toHaveAttribute("aria-label", /-\d+\.\d dBFS$/);
-  await expect(meters.getByRole("img", { name: /^Pilot: / })).toHaveAttribute("aria-label", /%$/);
-  const first = await left.getAttribute("aria-label");
-  await expect.poll(() => left.getAttribute("aria-label"), { timeout: 10_000 }).not.toBe(first);
-  // The bar is drawn on the picture itself.
-  await expect.poll(async () => Number(await left.locator("clipPath rect").first().getAttribute("height"))).toBeGreaterThan(10);
+  const left = meters.getByRole("meter", { name: "Input Left" });
+  await expect(left).toHaveAttribute("aria-valuetext", /-\d+\.\d dBFS$/);
+  await expect(meters.getByRole("meter", { name: "Pilot" })).toHaveAttribute("aria-valuetext", /%$/);
+  const first = await left.getAttribute("aria-valuetext");
+  await expect.poll(() => left.getAttribute("aria-valuetext"), { timeout: 10_000 }).not.toBe(first);
+  // The bars are drawn on their own picture.
+  await expect.poll(async () => (await meters.locator("canvas.ins-strip").boundingBox())?.height ?? 0).toBeGreaterThan(10);
   await page.route("**/api/v1/chain**", (route) => route.abort());
   await expect(meters).toHaveAttribute("data-state", "none", { timeout: 15_000 });
   await expect(meters.getByText("No new readings")).toBeVisible();
