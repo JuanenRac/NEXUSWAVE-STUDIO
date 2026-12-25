@@ -84,7 +84,7 @@ const help: HelpText = {
     ],
     power: [
       "The power a transmitter should have along the week, set by node. It is off until \"{power.on}\" is checked and saved, and no power goes over \"{power.max}\". The profile only chooses what is shown.",
-      "With \"{tx.sendOn}\" off (factory) nothing reaches the node, and \"{tx.muteOn}\" holds it at 0 W. A fault, the interlock and mute come before the timetable and the reason is shown. Only an administrator or a technician can save. It never switches RF on.",
+      "With \"{tx.sendOn}\" off (factory) nothing reaches the node, and \"{tx.muteOn}\" holds it at 0 W. A fault, the interlock and mute come before the timetable and the reason is shown. Only an administrator or a technician can save. It never switches RF on. A node that sends no report for 3 minutes holds nothing any more and the timetable resumes by itself. A power above the maximum of the node is limited to it, with a warning.",
     ],
     rds: [
       "The profile (Basic, Intermediate, Advanced, Complete) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on.",

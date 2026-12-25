@@ -83,7 +83,7 @@ const help: HelpText = {
     ],
     power: [
       "La potencia que debe tener un transmisor a lo largo de la semana, por nodo. Está apagado hasta que se marca «{power.on}» y se guarda, y ninguna potencia pasa de «{power.max}». El perfil solo elige lo que se muestra.",
-      "Con «{tx.sendOn}» apagado (de fábrica) no llega nada al nodo, y «{tx.muteOn}» lo mantiene a 0 W. Una avería, el enclavamiento y el silencio van antes que el horario y se muestra el motivo. Solo un administrador o un técnico puede guardar. Nunca enciende la RF.",
+      "Con «{tx.sendOn}» apagado (de fábrica) no llega nada al nodo, y «{tx.muteOn}» lo mantiene a 0 W. Una avería, el enclavamiento y el silencio van antes que el horario y se muestra el motivo. Solo un administrador o un técnico puede guardar. Nunca enciende la RF. Un nodo que pasa 3 minutos sin informar deja de retener y el horario se reanuda solo. Una potencia por encima del máximo del nodo se limita a él, con un aviso.",
     ],
     rds: [
       "El perfil (Básico, Intermedio, Avanzado, Completo) elige lo que se muestra y se recuerda para cada persona en este navegador. Desde Avanzado, los textos en vivo de un nodo los lleva el servidor: nombres y RadioText por turnos, fuentes de datos, horario por franjas y mensajes por horario, cada uno con su interruptor, todo apagado hasta que lo enciendas.",

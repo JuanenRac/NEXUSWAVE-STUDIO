@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.0.6] - Transmitter area, RDS editor profiles and new RDS inputs
+
+- Transmitter area and power timetable: a warning when a power was limited to the maximum of the node, and a node whose report is old no longer shows the power as held. Help in eight languages.
 - RDS editor: the keys of the live inputs of the node are accepted and edited: the timetable the node follows and the "now playing" input from the Advanced profile; the UECP input, free groups and open data applications in the Complete one. All off from the factory, and written to a file only when used. A sequence of groups also accepts 5A to 9A, 12A and 13A when a free group of that type exists. The screen says that the UECP and "now playing" inputs have no password and warns, with any profile, while settings would open one. Eight languages and help. Checked against the parser of the RDS engine; not tried with a node or a receiver.
 - Transmitter area: what the node of a transmitter reports (output power, setpoint, node maximum, frequency, interlock, mute, fault and the other readings), a power setpoint by hand with the answer of the node, what holds the power at 0 W and the settings the node needs (`power_control`, `max_power_w`, simulation). Simulated values are marked. Nothing switches RF on. It needs a NEXUSWAVE-SERVER with the orders to nodes; tried against a server with made-up node messages, not with a node.
 - Power timetable: moved to the Transmitter area, with its switches to send the level to the node and to mute (both off until switched on), the last order with its answer and the reason of each change.

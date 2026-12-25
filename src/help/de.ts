@@ -83,7 +83,7 @@ const help: HelpText = {
     ],
     power: [
       "Die Leistung, die ein Sender im Wochenverlauf haben soll, je Knoten. Er ist aus, bis „{power.on}“ angehakt und gespeichert ist, und keine Leistung geht über „{power.max}“. Das Profil legt nur fest, was angezeigt wird.",
-      "Ist „{tx.sendOn}“ aus (ab Werk), erreicht nichts den Knoten; „{tx.muteOn}“ hält ihn bei 0 W. Störung, Verriegelung und Stummschaltung gehen dem Zeitplan vor, der Grund wird angezeigt. Nur Administrator oder Techniker können speichern. HF wird nie eingeschaltet.",
+      "Ist „{tx.sendOn}“ aus (ab Werk), erreicht nichts den Knoten; „{tx.muteOn}“ hält ihn bei 0 W. Störung, Verriegelung und Stummschaltung gehen dem Zeitplan vor, der Grund wird angezeigt. Nur Administrator oder Techniker können speichern. HF wird nie eingeschaltet. Ein Knoten, der 3 Minuten lang nichts meldet, hält nichts mehr zurück, und der Zeitplan läuft von selbst weiter. Eine Leistung über dem Maximum des Knotens wird darauf begrenzt, mit einem Hinweis.",
     ],
     rds: [
       "Das Profil (Einfach, Mittel, Fortgeschritten, Vollständig) legt fest, was angezeigt wird, und wird für jede Person in diesem Browser gemerkt. Ab Fortgeschritten führt der Server die Live-Texte eines Knotens: Namen und RadioTexte im Wechsel, Datenquellen, Zeitplan und zeitgesteuerte Meldungen, jeweils mit Schalter, alles aus, bis Sie es einschalten.",
