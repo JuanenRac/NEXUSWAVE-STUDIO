@@ -49,13 +49,14 @@ test("a refused token and too many wrong ones have their own state and text", ()
   }
 });
 
-test("nothing but the theme choice and the RDS profile and presets writes to the storage of the browser", () => {
+test("nothing but the theme, meter and RDS choices writes to the storage of the browser", () => {
   // theme/store.ts keeps the name of a theme and is tested in theme.test.ts; rds/profile.ts keeps the profile each person
-  // chose for the RDS editor and their station presets. Neither ever holds a token.
-  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((name) => /\.tsx?$/.test(name) && !["theme/store.ts", "rds/profile.ts"].includes(name.replaceAll("\\", "/")));
+  // chose for the RDS editor and their station presets; instruments/preferences.ts how the meters are shown. None ever holds a token.
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((name) => /\.tsx?$/.test(name) && !["theme/store.ts", "rds/profile.ts", "instruments/preferences.ts"].includes(name.replaceAll("\\", "/")));
   assert.ok(files.length > 0);
   assert.doesNotMatch(readFileSync(join("src", "theme", "store.ts"), "utf8"), /token|sessionStorage|indexedDB|document\.cookie/i);
   assert.doesNotMatch(readFileSync(join("src", "rds", "profile.ts"), "utf8"), /token|sessionStorage|indexedDB|document\.cookie/i);
+  assert.doesNotMatch(readFileSync(join("src", "instruments", "preferences.ts"), "utf8"), /token|sessionStorage|indexedDB|document\.cookie/i);
   for (const name of files) {
     assert.doesNotMatch(readFileSync(join("src", name), "utf8"), /localStorage|sessionStorage|indexedDB|document\.cookie/, name);
   }

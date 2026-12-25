@@ -1,0 +1,95 @@
+/* NEXUSWAVE-STUDIO - the frame around the sections: brand and menu, top bar, foot bar, the head of the status area and the
+   sign-in screen. Read after design.css. */
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later. */
+
+.nx-shell { grid-template-rows: auto 1fr auto; background: radial-gradient(circle at 75% -10%, color-mix(in srgb, var(--nx-accent) 16%, transparent) 0, transparent 40%), var(--nx-bg); }
+.nx-shell[data-menu="folded"] { grid-template-columns: 4.2rem minmax(0, 1fr); }
+.nx-shell > .nx-sidebar { grid-row: 1 / 4; }
+.nx-shell .nx-brand { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem; }
+.nx-brand img { flex: none; border-radius: 0.6rem; box-shadow: 0 0 18px color-mix(in srgb, var(--nx-accent) 45%, transparent); }
+.nx-brand > div { min-width: 0; }
+.nx-brand small { font: 500 0.58rem ui-monospace, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nx-muted); white-space: nowrap; }
+.nx-brand button.nx-fold { margin-left: auto; width: 1.9rem; min-height: 1.9rem; padding: 0; font-size: 1.1rem; }
+.nx-shell[data-menu="folded"] .nx-brand { flex-direction: column; }
+.nx-shell[data-menu="folded"] .nx-brand > div, .nx-shell[data-menu="folded"] .nx-nav-group p, .nx-shell[data-menu="folded"] .nx-nav-group button span { display: none; }
+.nx-shell[data-menu="folded"] .nx-brand button.nx-fold { margin: 0; }
+.nx-shell[data-menu="folded"] .nx-nav-group button { justify-content: center; padding: 0.45rem 0; }
+.nx-shell > header { position: sticky; top: 0; z-index: 5; }
+.nx-top-title { display: flex; align-items: center; gap: 0.55rem; font-size: 1.05rem; font-weight: 700; }
+.nx-area-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nx-top-title .nx-area-icon { color: var(--nx-accent); width: 22px; height: 22px; }
+
+.nx-shell > footer.nx-statusbar { grid-column: 2; position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.2rem; padding: 0.3rem 1.25rem; border-top: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); background: var(--nx-panel); color: var(--nx-muted); font: 600 0.66rem ui-monospace, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.nx-statusbar strong, .nx-statusbar time { color: var(--nx-text); }
+.nx-statusbar time { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.nx-statusbar-host, .nx-statusbar-user { text-transform: none; }
+.nx-statusbar-host { padding: 0.15rem 0.6rem; border: 1px solid color-mix(in srgb, var(--nx-line) 70%, transparent); border-radius: 5px; }
+.nx-statusbar-link::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.4rem; border-radius: 50%; background: var(--nx-ok); box-shadow: 0 0 8px var(--nx-ok); }
+.nx-statusbar-link[data-linked="false"]::before { background: var(--nx-error); box-shadow: 0 0 8px var(--nx-error); }
+.nx-statusbar-sim { border: 1px dashed var(--nx-warn); border-radius: 5px; padding: 0 0.5rem; color: var(--nx-warn); }
+.nx-statusbar-space { flex: 1 1 auto; }
+
+.nx-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; padding: 0.9rem 1.2rem; border: 1px solid color-mix(in srgb, var(--nx-accent) 60%, transparent); border-radius: 16px; background: linear-gradient(105deg, color-mix(in srgb, var(--nx-accent) 24%, var(--nx-panel)), var(--nx-panel) 55%); }
+.nx-hero img { border-radius: 0.8rem; }
+.nx-hero p { margin: 0; }
+.nx-hero-title { font-size: 1.35rem; font-weight: 800; font-style: italic; text-transform: uppercase; }
+.nx-hero-text { font-size: 0.8rem; color: var(--nx-muted); }
+.nx-hero-state { margin-left: auto; display: grid; padding: 0.4rem 1.2rem; border-radius: 12px; background: var(--nx-bg); border: 1px solid color-mix(in srgb, var(--nx-line) 70%, transparent); }
+.nx-hero-state[data-tone="warn"] { border-color: var(--nx-warn); }
+.nx-hero-state span { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nx-muted); }
+.nx-hero-state strong { font-size: 1.15rem; }
+
+/* ---- sign-in: one centred card over a soft glow; the pickers in a corner and the few open sections under it ---- */
+.nx-shell[data-gate] { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 1rem; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--nx-accent) 34%, transparent) 0, transparent 46%), repeating-linear-gradient(45deg, color-mix(in srgb, var(--nx-text) 4%, transparent) 0 1px, transparent 1px 13px), var(--nx-bg); }
+.nx-shell[data-gate] > header { position: absolute; top: 0.75rem; right: 0.75rem; background: none; border: 0; padding: 0; }
+.nx-shell[data-gate] > .nx-statusbar, .nx-shell[data-gate] .nx-brand { display: none; }
+.nx-shell[data-gate] > main { order: 1; width: min(28rem, 100%); padding: 0; flex: none; }
+.nx-shell[data-gate] > .nx-sidebar { order: 2; width: min(28rem, 100%); background: none; border: 0; }
+.nx-shell[data-gate] .nx-sidebar nav { position: static; flex-direction: row; justify-content: center; padding: 0.75rem 0 0; }
+.nx-shell[data-gate] .nx-nav-group { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.nx-shell[data-gate] .nx-nav-group p { display: none; }
+.nx-shell[data-gate] .nx-nav-group button { width: auto; font-size: 0.78rem; color: var(--nx-muted); }
+.nx-shell[data-gate] .nx-panel { border-radius: 20px; padding: 1.4rem 1.6rem; box-shadow: 0 28px 90px rgb(0 0 0 / 0.45); }
+.nx-shell[data-gate] #accounts-title + button { display: none; }
+.nx-shell[data-gate] .nx-panel > h2.nx-title { text-align: center; font-size: 1rem; color: var(--nx-muted); }
+.nx-shell[data-gate] .nx-panel > h2.nx-title::after { display: none; }
+.nx-shell[data-gate] .nx-panel form { display: grid; gap: 0.6rem; margin: 0 0 1rem; }
+.nx-shell[data-gate] .nx-panel form label { display: grid; gap: 0.3rem; font-size: 0.8rem; font-weight: 700; }
+.nx-shell[data-gate] .nx-panel input { width: 100%; min-height: 2.6rem; background: var(--nx-bg); }
+.nx-shell[data-gate] .nx-panel form button[type="submit"] { min-height: 2.6rem; background: var(--nx-accent); border-color: var(--nx-accent); color: var(--nx-on-accent); }
+.nx-shell[data-gate] .nx-panel form p { margin: 0; font-size: 0.72rem; color: var(--nx-muted); }
+.nx-shell[data-gate] .nx-panel form + form { padding-top: 0.9rem; border-top: 1px solid color-mix(in srgb, var(--nx-line) 45%, transparent); }
+.nx-shell[data-gate] .nx-panel form + form button[type="submit"] { background: transparent; color: var(--nx-text); }
+.nx-shell[data-gate] details > summary { text-align: center; font-size: 0.8rem; color: var(--nx-muted); }
+.nx-shell[data-gate] main p[role="status"] { margin: 0; text-align: center; color: var(--nx-muted); }
+.nx-signin-brand { display: grid; justify-items: center; gap: 0.3rem; }
+.nx-signin-brand p { margin: 0; }
+.nx-orbit { display: grid; place-items: center; width: 88px; height: 88px; border: 1px solid color-mix(in srgb, var(--nx-text) 55%, transparent); border-radius: 50%; box-shadow: 0 0 32px color-mix(in srgb, var(--nx-accent) 55%, transparent); animation: nx-pulse 2.5s ease-in-out infinite; }
+.nx-orbit img { border-radius: 16px; }
+@keyframes nx-pulse { 50% { box-shadow: 0 0 46px color-mix(in srgb, var(--nx-accent) 80%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .nx-orbit { animation: none; } }
+.nx-eyebrow { font: 500 0.65rem ui-monospace, Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--nx-muted); text-align: center; }
+.nx-signin-name { font-size: 2rem; font-weight: 800; letter-spacing: 0.04em; }
+.nx-signin-name span { color: var(--nx-accent); }
+
+@media (max-width: 62rem) {
+  .nx-shell, .nx-shell[data-menu="folded"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; }
+  .nx-shell > .nx-sidebar, .nx-shell > footer.nx-statusbar { grid-column: 1; grid-row: auto; }
+  .nx-brand button.nx-fold, .nx-top-title { display: none; }
+  .nx-shell > header, .nx-shell > footer.nx-statusbar { position: static; }
+}
+.nx-shell[data-gate] .nx-panel .nx-help { display: none; }
+
+/* ---- the figures of one node of the chain as a strip of readouts, the name over the value ---- */
+@media (min-width: 80rem) {
+  .nx-panel .nx-chain-node dl { grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 1px; margin: 0.6rem 0 0; border: 1px solid color-mix(in srgb, var(--nx-line) 45%, transparent); border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--nx-line) 45%, transparent); }
+  .nx-panel .nx-chain-node dt { padding: 0.45rem 0.6rem 0; background: var(--nx-panel); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nx-panel .nx-chain-node dd { padding: 0.15rem 0.6rem 0.5rem; background: var(--nx-panel); font-weight: 700; font-size: 1.05rem; }
+}
+
+/* ---- the forms of the accounts: each one a row of named fields in its own box ---- */
+.nx-shell:not([data-gate]) .nx-panel:has(#accounts-title) form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 0.9rem; margin: 0.4rem 0; padding: 0.7rem 0.9rem; border: 1px solid color-mix(in srgb, var(--nx-line) 45%, transparent); border-radius: 10px; background: var(--nx-bg); }
+.nx-shell:not([data-gate]) .nx-panel:has(#accounts-title) form label:not(.nx-check) { display: inline-flex; flex-direction: column; gap: 0.2rem; font-size: 0.78rem; font-weight: 600; color: var(--nx-muted); }
+.nx-panel form label:has(input[type="file"]) { min-width: 0; max-width: 100%; }
+.nx-panel form input[type="file"] { width: 100%; min-width: 0; }

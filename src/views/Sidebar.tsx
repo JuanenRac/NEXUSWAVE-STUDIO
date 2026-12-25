@@ -9,6 +9,7 @@ import { HISTORY_TEXTS } from "./historyText";
 import { NAV_TEXTS, type NavTexts } from "./navText";
 import { OPERATION_TEXTS } from "./operationText";
 import { RDS_TEXTS } from "../rds/text";
+import { SHELL_TEXTS } from "./shellText";
 import { SYSTEM_TEXTS } from "./systemText";
 import { transmitterText } from "./transmitterText";
 
@@ -60,12 +61,22 @@ export function areaName(area: Area, language: Language): string {
   return names[area];
 }
 
-export function Sidebar({ language, areas, area, onChoose }: { language: Language; areas: readonly Area[]; area: Area; onChoose: (area: Area) => void }) {
+export function AreaIcon({ area }: { area: Area }) {
+  return <svg className="nx-area-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d={ICONS[area]} /></svg>;
+}
+
+export function Sidebar({ language, areas, area, onChoose, folded, onFold }: { language: Language; areas: readonly Area[]; area: Area; onChoose: (area: Area) => void; folded: boolean; onFold: () => void }) {
+  const shell = SHELL_TEXTS[language];
   const t = NAV_TEXTS[language];
   return (
     <aside className="nx-sidebar">
       <div className="nx-brand">
-        <h1>NEXUS<span>WAVE</span> Studio</h1>
+        <img src="/icon.svg" alt="" width="40" height="40" />
+        <div>
+          <h1>NEXUS<span>WAVE</span></h1>
+          <small>{shell.console}</small>
+        </div>
+        <button type="button" className="nx-fold" title={folded ? shell.expand : shell.collapse} aria-label={folded ? shell.expand : shell.collapse} aria-expanded={!folded} onClick={onFold}>{folded ? "\u203a" : "\u2039"}</button>
       </div>
       <nav aria-label={t.menu}>
         {GROUPS.map((group) => {
@@ -74,9 +85,9 @@ export function Sidebar({ language, areas, area, onChoose }: { language: Languag
             <div key={group.title} className="nx-nav-group" data-group={group.title}>
               <p>{t[group.title]}</p>
               {shown.map((id) => (
-                <button key={id} type="button" data-area={id} aria-current={id === area ? "page" : undefined} onClick={() => onChoose(id)}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d={ICONS[id]} /></svg>
-                  {areaName(id, language)}
+                <button key={id} type="button" data-area={id} title={areaName(id, language)} aria-current={id === area ? "page" : undefined} onClick={() => onChoose(id)}>
+                  <AreaIcon area={id} />
+                  <span>{areaName(id, language)}</span>
                 </button>
               ))}
             </div>

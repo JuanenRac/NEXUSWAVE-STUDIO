@@ -11,7 +11,7 @@ import { meterInterval, refreshInterval } from "./config";
 import { PanelHelp } from "./help/PanelHelp";
 import { failureState, STATE_TEXT, type LoadState } from "./loadState";
 import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
-import { loadLanguage, saveLanguage } from "./theme/store";
+import { loadLanguage, loadMenuFolded, saveLanguage, saveMenuFolded } from "./theme/store";
 import { About } from "./views/About";
 import { Alarms } from "./views/Alarms";
 import { Automation } from "./views/Automation";
@@ -25,7 +25,8 @@ import { usePower } from "./usePower";
 import { Glance } from "./views/Glance";
 import { History } from "./views/History";
 import { NAV_TEXTS } from "./views/navText";
-import { AREAS, GATE_AREAS, Sidebar, type Area } from "./views/Sidebar";
+import { AreaIcon, areaName, AREAS, GATE_AREAS, Sidebar, type Area } from "./views/Sidebar";
+import { Hero, SignInBrand, StatusBar } from "./views/Frame";
 import { NodeOrders } from "./views/NodeOrders";
 import { ThemePicker } from "./theme/ThemePicker";
 import { LanguagePicker } from "./ui/components/LanguagePicker";
@@ -168,13 +169,19 @@ export function App() {
   const nav = NAV_TEXTS[language];
   // One node chosen for the transmitter and its timetable.
   const power = usePower(readWith ?? "", !gate && area === "transmitter");
+  const [folded, setFolded] = useState(() => loadMenuFolded());
+  const fold = () => {
+    saveMenuFolded(!folded);
+    setFolded(!folded);
+  };
   // Read by the timer of the chain without starting it again when the area changes.
   metersShown.current = !gate && (area === "status" || area === "chain");
 
   return (
-    <div className="nx-shell">
-      <Sidebar language={language} areas={areas} area={area} onChoose={setArea} />
+    <div className="nx-shell" data-gate={gate ? "" : undefined} data-menu={folded && !gate ? "folded" : undefined}>
+      <Sidebar language={language} areas={areas} area={area} onChoose={setArea} folded={folded} onFold={fold} />
       <header>
+        {gate ? null : <div className="nx-top-title" aria-hidden="true"><AreaIcon area={area} /><span>{areaName(area, language)}</span></div>}
         <div className="nx-status">
           {gate ? null : (
             <>
@@ -186,7 +193,6 @@ export function App() {
                 {nav.alarmsCount}: {alarmsState === "ready" ? alarms.active.length : "\u2014"}
               </button>
               {simulated ? <span className="nx-chip" data-state="sim">{nav.simulated}</span> : null}
-              {session === null ? null : <span className="nx-chip" data-testid="user">{session.name}</span>}
             </>
           )}
         </div>
@@ -200,10 +206,12 @@ export function App() {
       </header>
       <main>
         {gate ? null : <WarningBanner alerts={warnings.alerts} session={session} language={language} onChange={warnings.reload} />}
+        {gate && area === "accounts" ? <SignInBrand key="brand" language={language} /> : null}
         <PanelHelp topic="start" language={language} />
         {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
         {/* Every section stays mounted and only the chosen one is shown: what was typed or opened is not lost. */}
         <div key="status" className="nx-area" hidden={area !== "status"}>
+          {gate ? null : <Hero language={language} label={nav.nodesOnline} value={nodesState === "ready" ? `${online} / ${nodes.length}` : "\u2014"} tone={nodesState === "ready" && online === nodes.length && nodes.length > 0 ? "ok" : "warn"} />}
           {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} chainState={chainState} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
           {gate ? null : <Overview nodes={nodes} state={nodesState} language={language} texts={texts} />}
         </div>
@@ -260,6 +268,9 @@ export function App() {
           {gate ? null : <NodeOrders nodes={nodes} session={session} language={language} />}
         </div>
       </main>
+      <StatusBar language={language} linked={!gate && nodesState === "ready"} simulated={simulated}>
+        {session === null ? null : <span className="nx-statusbar-user" data-testid="user">{session.name}</span>}
+      </StatusBar>
     </div>
   );
 }

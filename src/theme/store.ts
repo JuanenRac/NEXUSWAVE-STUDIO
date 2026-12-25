@@ -1,6 +1,6 @@
 // NEXUSWAVE-STUDIO - remembers the chosen theme and language in this browser.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
-// This is the only file of the console that writes to the storage of the browser, and it keeps those two choices only.
+// This file keeps the theme, the language and whether the menu is folded, and nothing else.
 
 import { isChoice, SYSTEM, THEMES } from "./catalogue";
 
@@ -55,6 +55,24 @@ export function loadLanguage(store: Store | null = browserStore()): string | nul
 export function saveLanguage(language: string, store: Store | null = browserStore()): void {
   try {
     store?.setItem(LANGUAGE_KEY, language);
+  } catch {
+    return;
+  }
+}
+
+export const MENU_KEY = "nexuswave.studio.menu";
+
+export function loadMenuFolded(store: Store | null = browserStore()): boolean {
+  try {
+    return store?.getItem(MENU_KEY) === "folded";
+  } catch {
+    return false;
+  }
+}
+
+export function saveMenuFolded(folded: boolean, store: Store | null = browserStore()): void {
+  try {
+    store?.setItem(MENU_KEY, folded ? "folded" : "open");
   } catch {
     return;
   }
