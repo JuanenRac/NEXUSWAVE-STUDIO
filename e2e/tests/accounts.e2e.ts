@@ -133,7 +133,7 @@ test("the second factor is turned on with a QR code, takes a recovery code once 
   await password().fill(PASSWORD);
   await panel().getByRole("button", { name: "Turn on" }).click();
   const secret = (await panel().locator("code").first().innerText()).replace(/\s/g, "");
-  await expect(panel().locator("form svg")).toBeVisible();
+  await expect(panel().locator("form svg[role=img]")).toBeVisible();
   await panel().locator('input[name="code"]').fill(totp(secret));
   await panel().locator("form", { has: page.locator('input[name="code"]') }).getByRole("button", { name: "Turn on" }).click();
   await expect(panel().getByRole("button", { name: "Turn off" })).toBeVisible();
