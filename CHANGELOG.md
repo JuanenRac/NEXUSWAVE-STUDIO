@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Screenshots of the README taken again from the current console: the sign-in screen, the new frame and level meters, emission, transmitter, alarms, system and help. All values in them are simulated.
+- Screenshots of the README taken again from the current console: the sign-in screen, the new frame and level meters, emission, transmitter, system and help. All values in them are simulated.
 
 ## [0.0.8] - New sign-in, professional layout and smooth level meters
 

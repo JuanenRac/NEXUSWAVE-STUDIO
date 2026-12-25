@@ -126,9 +126,12 @@ async function pages() {
   }
   await theme.selectOption("nexuswave");
   const open = (area) => page.locator(`nav button[data-area="${area}"]`).click();
-  for (const area of ["chain", "automation", "emission", "transmitter", "alarms", "system", "help", "orders"]) {
+  for (const area of ["chain", "automation", "emission", "transmitter", "system", "help", "orders"]) {
     await open(area);
     await page.waitForTimeout(1500);
+    // Help and about shows its text when asked to.
+    if (area === "help") await page.getByRole("button", { name: "Show" }).filter({ visible: true }).first().click();
+    await page.waitForTimeout(500);
     await whole(page, `area-${area}.png`);
   }
   // The RDS editor with made-up settings; nothing is sent.
@@ -164,7 +167,7 @@ async function pages() {
   const updates = page.locator("section", { has: page.getByRole("heading", { name: "Updates", exact: true }) });
   const picture = async (name, locator, ...secrets) => {
     await page.waitForTimeout(400);
-    await locator.screenshot({ path: resolve(output, `${name}.png`), mask: secrets, maskColor: "#5e656e" });
+    await locator.screenshot({ path: resolve(output, `${name}.png`), mask: secrets, maskColor: "#5e656e", style: ".nx-shell > header, .nx-shell > footer, .nx-statusbar { visibility: hidden !important; }" });
     console.log(`wrote docs/screenshots/${name}.png`);
   };
   await accounts.getByRole("button", { name: "Show" }).click();
@@ -223,7 +226,12 @@ try {
     if (shot.scheme === "light") await page.locator("header select").nth(1).selectOption("nexuswave-light");
     await page.getByRole("heading", { name: "ip-mpx-sim" }).waitFor();
     await page.locator("li", { hasText: "Online" }).nth(1).waitFor();
-    await whole(page, shot.file);
+    // The first screens of the phone only; the whole page is very long.
+    if (shot.width < 500) {
+      await page.setViewportSize({ width: shot.width, height: 1500 });
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: resolve(output, shot.file) });
+    } else await whole(page, shot.file);
     await context.close();
   }
   await signIn();
