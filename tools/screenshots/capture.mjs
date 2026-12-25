@@ -135,6 +135,8 @@ async function pages() {
   await open("rds");
   const rds = page.getByRole("region", { name: "RDS editor" });
   await rds.getByRole("button", { name: "Show" }).click();
+  // The editor shows the fields of the profile chosen: the complete one has them all.
+  await rds.locator('input[name="rds-profile"]').last().check();
   for (const [label, value] of [
     [/^Programme identification/, "C201"], [/^Programme name \(PS/, "NEXUS FM"], [/^Programme type name/, "ROCK"],
     [/^RadioText \(up to/, "Now playing Blue Sky by The Waves"], [/^Title of what plays/, "Blue Sky"], [/^Artist of what plays/, "The Waves"],
