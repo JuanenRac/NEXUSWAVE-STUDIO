@@ -8,7 +8,7 @@ COPY src ./src
 COPY public ./public
 RUN npm run build
 
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 ENV NEXUSWAVE_SERVER_UPSTREAM=server:18190 NEXUSWAVE_LISTEN=80 NEXUSWAVE_PROXY_SOURCE=off NGINX_ENVSUBST_FILTER=NEXUSWAVE_
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY nginx/security_headers.conf /etc/nginx/snippets/security_headers.conf
