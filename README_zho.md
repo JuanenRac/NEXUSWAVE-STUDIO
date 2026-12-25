@@ -64,6 +64,12 @@ NEXUSWAVE 是用于生成、处理、分发、监测和控制模拟调频广播�
 <p align="center"><em>手机宽度下的显示，数据为模拟。</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="要求确认访问者身份的服务器登录界面。" width="70%">
+</p>
+
+<p align="center"><em>要求确认访问者身份的服务器登录界面。</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="音频链分区：各节点以及主备链路，数据为模拟。" width="70%">
 </p>
 
@@ -92,6 +98,30 @@ NEXUSWAVE 是用于生成、处理、分发、监测和控制模拟调频广播�
 </p>
 
 <p align="center"><em>节点读数历史，来自服务器的模拟音频链：所有数值均为模拟。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="播出：信号源状态、静音记录和警报记录（模拟数据）。" width="70%">
+</p>
+
+<p align="center"><em>播出：信号源状态、静音记录和警报记录（模拟数据）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="发射机区域及其功率时间表。节点为模拟，不发射任何信号。" width="70%">
+</p>
+
+<p align="center"><em>发射机区域及其功率时间表。节点为模拟，不发射任何信号。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="系统：数据保留、手机配对和服务器（开关出厂时关闭）。" width="70%">
+</p>
+
+<p align="center"><em>系统：数据保留、手机配对和服务器（开关出厂时关闭）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="帮助与关于：版本和链接。" width="70%">
+</p>
+
+<p align="center"><em>帮助与关于：版本和链接。</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="以为截图创建的管理员登录后的账户、备份和审计日志。日志时间已遮盖。" width="70%">

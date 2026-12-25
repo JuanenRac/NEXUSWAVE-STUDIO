@@ -64,6 +64,12 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 <p align="center"><em>In Telefonbreite, mit simulierten Daten.</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="Der Anmeldebildschirm eines Servers, der fragt, wer liest." width="70%">
+</p>
+
+<p align="center"><em>Der Anmeldebildschirm eines Servers, der fragt, wer liest.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="Der Bereich Audiokette: jeder Knoten und die Haupt- und Ersatzkette, simuliert." width="70%">
 </p>
 
@@ -92,6 +98,30 @@ Die Browserkonsole zur Verwaltung eines oder mehrerer Knoten über den Server. D
 </p>
 
 <p align="center"><em>Der Verlauf der Messwerte eines Knotens aus der simulierten Audiokette des Servers: alle Werte sind simuliert.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="Ausstrahlung: Zustand der Quellen, Stille- und Warnprotokoll, mit simulierten Daten." width="70%">
+</p>
+
+<p align="center"><em>Ausstrahlung: Zustand der Quellen, Stille- und Warnprotokoll, mit simulierten Daten.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="Der Senderbereich und sein Leistungszeitplan. Die Knoten sind simuliert; nichts wird gesendet." width="70%">
+</p>
+
+<p align="center"><em>Der Senderbereich und sein Leistungszeitplan. Die Knoten sind simuliert; nichts wird gesendet.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="System: Aufbewahrung, Kopplung eines Telefons und Server, mit ab Werk ausgeschalteten Schaltern." width="70%">
+</p>
+
+<p align="center"><em>System: Aufbewahrung, Kopplung eines Telefons und Server, mit ab Werk ausgeschalteten Schaltern.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="Hilfe und Info: Versionen und Links." width="70%">
+</p>
+
+<p align="center"><em>Hilfe und Info: Versionen und Links.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Konten, Sicherung und Protokoll, angemeldet als für die Aufnahme angelegter Administrator. Die Uhrzeiten sind abgedeckt." width="70%">

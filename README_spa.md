@@ -64,6 +64,12 @@ La consola de navegador para gestionar uno o varios nodos a través del servidor
 <p align="center"><em>Al ancho de un teléfono, con datos simulados.</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="La pantalla de entrada de un servidor que pide saber quién lee." width="70%">
+</p>
+
+<p align="center"><em>La pantalla de entrada de un servidor que pide saber quién lee.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="El área de la cadena de audio: cada nodo y la cadena principal y de reserva, simuladas." width="70%">
 </p>
 
@@ -92,6 +98,30 @@ La consola de navegador para gestionar uno o varios nodos a través del servidor
 </p>
 
 <p align="center"><em>El histórico de lecturas de un nodo, de la cadena de audio simulada del servidor: todos los valores son simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="Emisión: el estado de las fuentes, el registro de silencios y el de avisos, con datos simulados." width="70%">
+</p>
+
+<p align="center"><em>Emisión: el estado de las fuentes, el registro de silencios y el de avisos, con datos simulados.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="El área del transmisor y su horario de potencia. Los nodos son simulados; no se emite nada." width="70%">
+</p>
+
+<p align="center"><em>El área del transmisor y su horario de potencia. Los nodos son simulados; no se emite nada.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="Sistema: conservación, vinculación de un móvil y el servidor, con los interruptores apagados de fábrica." width="70%">
+</p>
+
+<p align="center"><em>Sistema: conservación, vinculación de un móvil y el servidor, con los interruptores apagados de fábrica.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="Ayuda y acerca de: versiones y enlaces." width="70%">
+</p>
+
+<p align="center"><em>Ayuda y acerca de: versiones y enlaces.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Cuentas, copia de seguridad y registro de auditoría, con un administrador creado para la captura. Las horas del registro van tapadas." width="70%">

@@ -64,6 +64,12 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 <p align="center"><em>Alla larghezza di un telefono, con dati simulati.</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="La schermata di accesso di un server che chiede chi sta leggendo." width="70%">
+</p>
+
+<p align="center"><em>La schermata di accesso di un server che chiede chi sta leggendo.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="L'area della catena audio: ogni nodo e la catena principale e di riserva, simulate." width="70%">
 </p>
 
@@ -92,6 +98,30 @@ La console nel browser per gestire uno o più nodi tramite il server. I nodi res
 </p>
 
 <p align="center"><em>Lo storico delle letture di un nodo, dalla catena audio simulata del server: tutti i valori sono simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="Emissione: lo stato delle sorgenti, il registro dei silenzi e quello degli avvisi, con dati simulati." width="70%">
+</p>
+
+<p align="center"><em>Emissione: lo stato delle sorgenti, il registro dei silenzi e quello degli avvisi, con dati simulati.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="L'area del trasmettitore e il suo orario di potenza. I nodi sono simulati; nulla viene trasmesso." width="70%">
+</p>
+
+<p align="center"><em>L'area del trasmettitore e il suo orario di potenza. I nodi sono simulati; nulla viene trasmesso.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="Sistema: conservazione, associazione di un telefono e server, con gli interruttori spenti di fabbrica." width="70%">
+</p>
+
+<p align="center"><em>Sistema: conservazione, associazione di un telefono e server, con gli interruttori spenti di fabbrica.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="Aiuto e informazioni: versioni e collegamenti." width="70%">
+</p>
+
+<p align="center"><em>Aiuto e informazioni: versioni e collegamenti.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Account, backup e registro, con un amministratore creato per la cattura. Gli orari del registro sono coperti." width="70%">

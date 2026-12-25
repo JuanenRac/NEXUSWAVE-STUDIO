@@ -64,6 +64,12 @@ NEXUSWAVEは、アナログFM放送を生成、処理、配信、監視、制御
 <p align="center"><em>スマートフォンの幅での表示（模擬データ）。</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="閲覧者の確認を求めるサーバーのサインイン画面。" width="70%">
+</p>
+
+<p align="center"><em>閲覧者の確認を求めるサーバーのサインイン画面。</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="オーディオチェーンの画面。各ノードと主系・予備系（模擬）。" width="70%">
 </p>
 
@@ -92,6 +98,30 @@ NEXUSWAVEは、アナログFM放送を生成、処理、配信、監視、制御
 </p>
 
 <p align="center"><em>サーバーの模擬オーディオチェーンによるノードの測定値の履歴。すべて模擬の値です。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="送出：ソースの状態、無音記録と警報記録（模擬データ）。" width="70%">
+</p>
+
+<p align="center"><em>送出：ソースの状態、無音記録と警報記録（模擬データ）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="送信機の画面と出力タイムテーブル。ノードは模擬で、何も送信しません。" width="70%">
+</p>
+
+<p align="center"><em>送信機の画面と出力タイムテーブル。ノードは模擬で、何も送信しません。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="システム：保存期間、端末のペアリング、サーバー（スイッチは出荷時オフ）。" width="70%">
+</p>
+
+<p align="center"><em>システム：保存期間、端末のペアリング、サーバー（スイッチは出荷時オフ）。</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="ヘルプと情報：バージョンとリンク。" width="70%">
+</p>
+
+<p align="center"><em>ヘルプと情報：バージョンとリンク。</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="撮影用に作成した管理者でサインインした、アカウント、バックアップ、監査ログ。ログの時刻は隠しています。" width="70%">

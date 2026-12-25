@@ -64,6 +64,12 @@ The browser console to manage one or several nodes through the server. Nodes kee
 <p align="center"><em>At the width of a phone, with simulated data.</em></p>
 
 <p align="center">
+  <img src="docs/screenshots/sign-in.png" alt="The sign-in screen of a server that asks who is reading." width="70%">
+</p>
+
+<p align="center"><em>The sign-in screen of a server that asks who is reading.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/area-chain.png" alt="The audio chain area: each node and the main and backup chain, simulated." width="70%">
 </p>
 
@@ -92,6 +98,30 @@ The browser console to manage one or several nodes through the server. Nodes kee
 </p>
 
 <p align="center"><em>The history of the readings of a node, from the simulated audio chain of the server: every value is simulated.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-emission.png" alt="Emission: the state of the sources, the silence log and the warning log, with simulated data." width="70%">
+</p>
+
+<p align="center"><em>Emission: the state of the sources, the silence log and the warning log, with simulated data.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-transmitter.png" alt="The transmitter area and its power timetable. The nodes are simulated; nothing is transmitted." width="70%">
+</p>
+
+<p align="center"><em>The transmitter area and its power timetable. The nodes are simulated; nothing is transmitted.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-system.png" alt="System: retention, pairing of a phone and the server, with the switches off from the factory." width="70%">
+</p>
+
+<p align="center"><em>System: retention, pairing of a phone and the server, with the switches off from the factory.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/area-help.png" alt="Help and about: versions and links." width="70%">
+</p>
+
+<p align="center"><em>Help and about: versions and links.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/accounts.png" alt="Accounts, backup and audit log, signed in as an administrator made for the capture. The times of the log are covered." width="70%">
