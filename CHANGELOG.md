@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- TypeScript is updated to 7.1.2 and the nginx base image of the container to 1.31.
 - System area: pairing a phone by QR (a code of one use and five minutes, with the address and the certificate fingerprint; no password) and the switch that lets the apps find the server on the local network. Both off from the factory, changed by an administrator; help in eight languages. It needs a NEXUSWAVE-SERVER with these routes; not tried with a phone.
 
 ## [0.0.6] - Transmitter area, RDS editor profiles and new RDS inputs
