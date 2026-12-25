@@ -110,6 +110,11 @@ const help: HelpText = {
       "Seuls les paquets signés sont acceptés. Depuis cette page, rien ne s'installe tant que vous n'avez pas saisi le nom du programme et appuyé sur « {t.upInstall} ». Si la nouvelle version ne va pas, la précédente repart ; « {t.upGoBack} » y revient à la main.",
       "Attendez cinq minutes entre deux installations. Après une mise à jour de Studio, rechargez la page. Une machine simulée le dit : rien de réel n'y est modifié.",
     ],
+    pairing: [
+      "Deux interrupteurs, désactivés d'usine, que seul un administrateur change : \"{pair.pairing}\" et \"{pair.discovery}\". Aucun ne donne accès à qui que ce soit : la personne se connecte toujours.",
+      "\"{pair.make}\" affiche un code QR qui sert une fois, pendant cinq minutes. Il contient l'adresse, l'empreinte du certificat et un code à usage unique ; ni mot de passe ni jeton. Dans l'application, choisissez de scanner le code sur l'écran de connexion.",
+      "Tant que la découverte est active, l'application peut lister les serveurs du réseau local. Une réponse sur un réseau ne prouve pas qui l'a envoyée : comparez l'empreinte affichée dans l'application avec \"{pair.fingerprint}\" ici avant de l'utiliser.",
+    ],
     system: [
       "Pour un administrateur ou technicien connecté, ou avec le jeton d'administrateur.",
       "Montre la version du serveur, la durée de marche, la mémoire et le disque libres, la température, le dossier de données, MQTT et les mises à jour. Ces valeurs ne se rafraîchissent pas seules : utilisez « {sys.refresh} ».",
