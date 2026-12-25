@@ -72,6 +72,9 @@ const help: HelpText = {
       "Uma linha por cada silêncio comunicado por um nó: nó, início, fim e duração, os mais recentes primeiro. «{air.csv}» guarda-os.",
       "«{quiet.record}» vem ligado de fábrica; um técnico ou administrador pode desligá-lo. Os silêncios de um nó simulado têm a marca «{air.simulated}», e «{air.interrupted}» significa que o fim é apenas o último momento conhecido.",
     ],
+    warnings: [
+      "Cada alarme e teste que o servidor enviou: tipo, nó, início, fim, quem e como terminou. O registo diz o que o servidor enviou e o que o nó recusou, não o que está no ar.",
+    ],
     retention: [
       "Durante quanto tempo o servidor guarda as leituras mostradas em «{history.title}». De fábrica, 24 horas. Um técnico ou administrador pode alterá-lo, até ao que couber no espaço livre em disco e na memória do servidor.",
       "Um tempo menor apaga as leituras mais antigas, após confirmação. 0 desativa o histórico.",
@@ -95,6 +98,8 @@ const help: HelpText = {
       "O tipo de programa 31 é o alarme de emergência: os recetores reagem a ele.",
       "O perfil completo acrescenta a entrada UECP, os grupos livres e as aplicações de dados abertos; o avançado, o horário que o nó segue e a entrada «a tocar». Tudo está desligado até o ligar.",
       "As entradas UECP e «a tocar» não têm palavra-passe: indique o único endereço permitido ou mantenha os portos numa rede de confiança. Enquanto uma estiver ligada, há um aviso no ecrã, em qualquer perfil.",
+      "As mensagens de trânsito (TMC) e os alertas de emergência (EWS) estão no perfil completo. Ambos vêm desligados de fábrica, nestas definições (\"{warn.tmcOn}\", \"{warn.ewsOn}\") e no servidor (\"{warn.allowTmc}\", \"{warn.allowEws}\", que só um administrador altera). Nada disto foi verificado com um recetor.",
+      "Um teste ou um alarme é iniciado por um administrador ou técnico: escolha o nó, assinale \"{warn.confirm}\" e prima \"{warn.startTest}\" ou \"{warn.startAlarm}\". Enquanto durar há um aviso vermelho em todos os ecrãs, com \"{warn.end}\". Termina sozinho ao fim de 30 minutos, salvo se a duração máxima indicar outra coisa (0: sem limite), e entretanto não vão outras definições para esse nó.",
     ],
     accounts: [
       "Inicie sessão com o nome e a palavra-passe, e com um código ou um código de recuperação se tiver o segundo fator ativo. O servidor precisa de uma pasta de dados para ter contas.",

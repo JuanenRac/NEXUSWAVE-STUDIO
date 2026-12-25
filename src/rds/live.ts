@@ -84,11 +84,14 @@ export interface Oda {
 export const FREE_TYPES = ["1A", "1B", "5A", "5B", "6A", "6B", "7A", "7B", "8A", "8B", "9A", "9B", "11A", "11B", "12A", "12B", "13A", "13B"];
 
 export const freeTypeAllowed = (
-  f: { ecc: string; lic: string; rtplus_title: string; rtplus_artist: string; now_playing_rtplus: string },
+  f: { ecc: string; lic: string; rtplus_title: string; rtplus_artist: string; now_playing_rtplus: string; tmc: string; ews: string; ews_id: string },
   type: string,
 ): boolean => {
   if (!FREE_TYPES.includes(type)) return false;
-  if (type === "1A") return f.ecc === "" && f.lic === "";
+  if (type === "1A") return f.ecc === "" && f.lic === "" && !(f.ews === "1" && f.ews_id !== "");
+  // Traffic messages travel in 8A and emergency warnings in 9A.
+  if (type === "8A" && f.tmc === "1") return false;
+  if (type === "9A" && f.ews === "1") return false;
   // RadioText Plus travels in 11A.
   if (type === "11A") return f.rtplus_title === "" && f.rtplus_artist === "" && f.now_playing_rtplus !== "1";
   return true;

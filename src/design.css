@@ -234,3 +234,14 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-panel .nx-setup li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; border: 0; padding: 0.15rem 0; }
 .nx-setup code { padding: 0.1rem 0.5rem; border: 1px solid color-mix(in srgb, var(--nx-line) 70%, transparent); border-radius: 6px; background: var(--nx-bg); }
 .nx-record { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
+
+/* An emergency alarm or test is on. */
+.nx-warning {
+  border: 3px solid #c62828;
+  border-radius: 8px;
+  padding: 0.25rem 1rem;
+  background: rgba(198, 40, 40, 0.14);
+}
+.nx-warning button {
+  margin-inline-start: 0.75rem;
+}

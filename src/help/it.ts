@@ -72,6 +72,9 @@ const help: HelpText = {
       "Una riga per ogni silenzio segnalato da un nodo: nodo, inizio, fine e durata, i più recenti per primi. «{air.csv}» li salva.",
       "«{quiet.record}» è attivo di fabbrica; un tecnico o amministratore può spegnerlo. I silenzi di un nodo simulato sono marcati «{air.simulated}», e «{air.interrupted}» significa che la fine è solo l’ultimo istante noto.",
     ],
+    warnings: [
+      "Ogni allarme e prova inviati dal server: tipo, nodo, inizio, fine, chi e come è terminato. Il registro dice cosa ha inviato il server e cosa ha rifiutato il nodo, non cosa è in onda.",
+    ],
     retention: [
       "Per quanto tempo il server conserva le letture mostrate in «{history.title}». Di fabbrica 24 ore. Un tecnico o amministratore può cambiarlo, fino a quanto entra nello spazio libero su disco e nella memoria del server.",
       "Un tempo più breve cancella le letture più vecchie, dopo conferma. 0 disattiva lo storico.",
@@ -95,6 +98,8 @@ const help: HelpText = {
       "Il tipo di programma 31 è l'allarme di emergenza: i ricevitori vi reagiscono.",
       "Il profilo completo aggiunge l'ingresso UECP, i gruppi liberi e le applicazioni dati aperte; l'avanzato l'orario seguito dal nodo e l'ingresso «in riproduzione». Tutto è spento finché non lo attivi.",
       "Gli ingressi UECP e «in riproduzione» non hanno password: indica l'unico indirizzo ammesso o tieni le porte in una rete fidata. Finché uno è attivo resta visibile un avviso, con qualsiasi profilo.",
+      "I messaggi sul traffico (TMC) e le allerte di emergenza (EWS) sono nel profilo completo. Entrambi sono spenti di fabbrica, in queste impostazioni (\"{warn.tmcOn}\", \"{warn.ewsOn}\") e nel server (\"{warn.allowTmc}\", \"{warn.allowEws}\", che solo un amministratore cambia). Nulla è stato verificato con un ricevitore.",
+      "Una prova o un allarme è avviato da un amministratore o da un tecnico: scegliere il nodo, spuntare \"{warn.confirm}\" e premere \"{warn.startTest}\" o \"{warn.startAlarm}\". Finché dura resta un avviso rosso su ogni schermata, con \"{warn.end}\". Termina da solo dopo 30 minuti salvo diversa durata massima (0: nessun limite), e intanto a quel nodo non vanno altre impostazioni.",
     ],
     accounts: [
       "Accedi con nome e password, e con un codice o un codice di recupero se hai attivo il secondo fattore. Il server ha bisogno di una cartella dati per avere account.",

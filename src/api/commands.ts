@@ -58,6 +58,7 @@ export async function sendOrder(nodeId: string, name: Order, token: string, fetc
 }
 
 /** The text of the RDS editor for one RDS node, which checks it and answers like to any order. */
-export async function sendRds(nodeId: string, settings: string, token: string, fetcher: typeof fetch = fetch): Promise<void> {
-  await call(fetcher, `/api/v1/nodes/${encodeURIComponent(nodeId)}/rds`, token, { settings });
+export async function sendRds(nodeId: string, settings: string, token: string, fetcher: typeof fetch = fetch, confirm = false): Promise<void> {
+  // `confirm` goes only with an emergency alarm or test, which the person has ticked.
+  await call(fetcher, `/api/v1/nodes/${encodeURIComponent(nodeId)}/rds`, token, confirm ? { settings, confirm } : { settings });
 }

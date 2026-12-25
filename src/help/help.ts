@@ -15,6 +15,7 @@ import { OPERATION_TEXTS } from "../views/operationText";
 import { PAIRING_TEXTS } from "../views/pairingText";
 import { powerTexts } from "../views/powerText";
 import { silenceTexts } from "../views/silenceText";
+import { alertTexts } from "../rds/alertText";
 import { SYSTEM_TEXTS } from "../views/systemText";
 import { transmitterTexts } from "../views/transmitterText";
 import de from "./de";
@@ -49,6 +50,7 @@ function fill(language: Language, text: string): string {
     tx: transmitterTexts(language),
     quiet: silenceTexts(language),
     rds: RDS_TEXTS[language],
+    warn: alertTexts(language),
     acc: ACCOUNT_TEXTS[language],
     sys: SYSTEM_TEXTS[language],
     theme: THEME_TEXTS[language],
@@ -75,6 +77,7 @@ const TITLES: Record<Exclude<Topic, "start">, string> = {
   emission: "{air.log}",
   retention: "{keep.title}",
   silences: "{quiet.title}",
+  warnings: "{warn.logTitle}",
   transmitter: "{tx.title}",
   power: "{power.title}",
   rds: "{rds.title}",

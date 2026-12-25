@@ -32,6 +32,9 @@ import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
 import { Pairing } from "./views/Pairing";
 import { Rds } from "./views/Rds";
+import { WarningLog } from "./views/WarningLog";
+import { useAlerts } from "./rds/useAlerts";
+import { WarningBanner } from "./rds/WarningBanner";
 import { ReadToken } from "./views/ReadToken";
 import { Retention } from "./views/Retention";
 import { Redundancy } from "./views/Redundancy";
@@ -157,6 +160,7 @@ export function App() {
 
   const online = nodes.filter((node) => node.online).length;
   const simulated = chain.simulated || redundancy.simulated || automation.state?.simulated === true;
+  const warnings = useAlerts(readWith, !gate);
   // Signing in comes first: until then only what needs no server is offered.
   const areas: readonly Area[] = gate ? GATE_AREAS : AREAS;
   const [chosenArea, setArea] = useState<Area>("status");
@@ -195,6 +199,7 @@ export function App() {
         </div>
       </header>
       <main>
+        {gate ? null : <WarningBanner alerts={warnings.alerts} session={session} language={language} onChange={warnings.reload} />}
         <PanelHelp topic="start" language={language} />
         {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
         {/* Every section stays mounted and only the chosen one is shown: what was typed or opened is not lost. */}
@@ -218,6 +223,7 @@ export function App() {
         <div key="emission" className="nx-area" hidden={area !== "emission"}>
           {gate ? null : <Emission automation={automation} state={automationState} active={area === "emission"} token={readWith} session={session} language={language} texts={texts} />}
           {gate ? null : <SilenceLog active={area === "emission"} token={readWith} session={session} language={language} texts={texts} />}
+          {gate ? null : <WarningLog active={area === "emission"} token={readWith} language={language} texts={texts} />}
         </div>
         <div key="transmitter" className="nx-area" hidden={area !== "transmitter"}>
           {gate ? null : <Transmitter language={language} nodes={nodes} session={session} token={readWith} power={power} active={area === "transmitter"} />}
@@ -225,7 +231,7 @@ export function App() {
         </div>
         {/* The RDS editor works on a file of this computer; only a signed in person sends it to a node. */}
         <div key="rds" className="nx-area" hidden={area !== "rds"}>
-          <Rds language={language} nodes={nodes} session={session} />
+          <Rds language={language} nodes={nodes} session={session} alerts={warnings.alerts} onAlerts={warnings.reload} />
         </div>
         <div key="accounts" className="nx-area" hidden={area !== "accounts"}>
           {token !== null ? <ReadToken key="token" inUse onChange={useReadToken} texts={texts} /> : null}
