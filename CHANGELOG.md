@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- System area: pairing a phone by QR (a code of one use and five minutes, with the address and the certificate fingerprint; no password) and the switch that lets the apps find the server on the local network. Both off from the factory, changed by an administrator; help in eight languages. It needs a NEXUSWAVE-SERVER with these routes; not tried with a phone.
+
 ## [0.0.6] - Transmitter area, RDS editor profiles and new RDS inputs
 
 - Transmitter area and power timetable: a warning when a power was limited to the maximum of the node, and a node whose report is old no longer shows the power as held. Help in eight languages.
