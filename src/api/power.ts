@@ -42,7 +42,10 @@ export interface NodeReport {
   fault: boolean;
   interlock_open: boolean;
   muted: boolean;
-  /** Too old to be of now. */
+  /** Absent on an older server. */
+  frequency_mhz?: number | null;
+  power_control?: boolean | null;
+  /** Too old to be of now; it holds nothing then. */
   stale: boolean;
 }
 
@@ -52,6 +55,12 @@ export interface PowerOrder {
   sent_ms: number;
   status: CommandStatus | null;
   reason?: string;
+}
+
+/** A power asked for above the maximum of the node, limited to it. */
+export interface Limited {
+  requested_w: number;
+  max_w: number;
 }
 
 export interface PowerStatus {
@@ -64,6 +73,7 @@ export interface PowerStatus {
   /** Both absent on a server older than the orders to nodes. */
   node?: NodeReport | null;
   order?: PowerOrder | null;
+  limited?: Limited;
   changes: { at_ms: number; power_w: number; reason?: PowerReason }[];
 }
 
@@ -95,8 +105,8 @@ export const savePower = (node: string, programme: PowerProgramme, token: string
 /** Whether the server can send power to a node: an older one has neither `send` nor `mute` and refuses them. */
 export const canOrder = (status: PowerStatus): boolean => typeof status.programme.send === "boolean";
 
-/** One setpoint by hand. The node applies its own maximum and answers later; the order returned is only "sent". */
-export async function sendPower(node: string, powerW: number, token: string, fetcher: typeof fetch = fetch): Promise<Command> {
+/** One setpoint by hand, limited to the maximum of the node. The node answers later; the order returned is only "sent". */
+export async function sendPower(node: string, powerW: number, token: string, fetcher: typeof fetch = fetch): Promise<Command & { limited?: Limited }> {
   const response = await fetcher(`/api/v1/nodes/${encodeURIComponent(node)}/power`, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     method: "POST",
@@ -107,5 +117,5 @@ export async function sendPower(node: string, powerW: number, token: string, fet
     const found = await response.json().then((answer: unknown) => (answer as { error?: unknown } | null)?.error, () => undefined);
     throw new ApiError(response.status, typeof found === "string" ? found : "unknown");
   }
-  return (await response.json()) as Command;
+  return (await response.json()) as Command & { limited?: Limited };
 }

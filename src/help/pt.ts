@@ -83,7 +83,7 @@ const help: HelpText = {
     ],
     power: [
       "A potência que um transmissor deve ter ao longo da semana, por nó. Está desligado até se marcar «{power.on}» e guardar, e nenhuma potência passa de «{power.max}». O perfil só escolhe o que é mostrado.",
-      "Com «{tx.sendOn}» desligado (de fábrica) nada chega ao nó, e «{tx.muteOn}» mantém-no em 0 W. Avaria, encravamento e silêncio passam à frente do horário e o motivo é mostrado. Só um administrador ou um técnico pode guardar. Nunca liga a RF.",
+      "Com «{tx.sendOn}» desligado (de fábrica) nada chega ao nó, e «{tx.muteOn}» mantém-no em 0 W. Avaria, encravamento e silêncio passam à frente do horário e o motivo é mostrado. Só um administrador ou um técnico pode guardar. Nunca liga a RF. Um nó sem relatórios há 3 minutos deixa de reter e o horário retoma sozinho. Uma potência acima do máximo do nó é limitada a ele, com um aviso.",
     ],
     rds: [
       "O perfil (Básico, Intermédio, Avançado, Completo) escolhe o que é mostrado e é memorizado para cada pessoa neste navegador. A partir de Avançado, o servidor gere os textos em direto de um nó: nomes e RadioText à vez, fontes de dados, horário por faixas e mensagens por horário, cada um com o seu interruptor, tudo desligado até o ligar.",

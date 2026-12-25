@@ -4,7 +4,7 @@
 import { ApiError } from "../api/client";
 import type { CommandStatus } from "../api/commands";
 import type { HistoryData } from "../api/history";
-import { HOLDS, type Hold, type PowerStatus } from "../api/power";
+import { HOLDS, type Hold, type Limited, type PowerStatus } from "../api/power";
 import type { TransmitterKey } from "./transmitterText";
 
 export const ORDER_STATUS: Record<CommandStatus, TransmitterKey> = {
@@ -28,13 +28,17 @@ export const orderText = (status: CommandStatus | null, reason: string | undefin
 
 export const isHold = (reason: unknown): reason is Hold => (HOLDS as readonly unknown[]).includes(reason);
 
-/** What holds the power now: what the server says of its timetable, else what the node reported. */
+/** What holds the power now: what the server says of its timetable, else what the node reported while that is fresh. */
 export function holdNow(status: PowerStatus): Hold | null {
   if (isHold(status.reason)) return status.reason;
   const node = status.node;
-  if (!node) return null;
+  if (!node || node.stale) return null;
   return node.fault ? "fault" : node.interlock_open ? "interlock" : node.muted ? "mute" : null;
 }
+
+/** The warning of a power limited to the maximum of the node. */
+export const limitedText = (limited: Limited, t: (key: TransmitterKey) => string): string =>
+  `${t("limited_to_node_maximum")}: ${limited.requested_w} W \u2192 ${limited.max_w} W`;
 
 /** Why the server did not take a setpoint sent by hand. */
 export function powerFailure(failure: unknown, t: (key: TransmitterKey) => string): string {

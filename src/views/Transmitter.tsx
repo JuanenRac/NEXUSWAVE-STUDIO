@@ -7,13 +7,13 @@ import type { Session } from "../api/accounts";
 import type { NodeState } from "../api/client";
 import { fetchCommands, type Command } from "../api/commands";
 import { fetchHistory } from "../api/history";
-import { canOrder, sendPower, type PowerStatus } from "../api/power";
+import { canOrder, sendPower, type Limited, type PowerStatus } from "../api/power";
 import { refreshInterval } from "../config";
 import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { HISTORY_TEXTS, metricName } from "./historyText";
-import { HOLD_TEXT, holdNow, latestFigures, orderText, OTHER_METRICS, powerFailure } from "./transmitterFormat";
+import { HOLD_TEXT, holdNow, latestFigures, limitedText, orderText, OTHER_METRICS, powerFailure } from "./transmitterFormat";
 import { transmitterText } from "./transmitterText";
 import type { Power } from "../usePower";
 
@@ -49,11 +49,13 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
   const [confirmed, setConfirmed] = useState(false);
   const [order, setOrder] = useState<Command | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  const [limited, setLimited] = useState<Limited | null>(null);
 
   useEffect(() => {
     setFigures({});
     setOrder(null);
     setProblem(null);
+    setLimited(null);
     setConfirmed(false);
   }, [node]);
 
@@ -99,8 +101,12 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
     if (editor === null) return;
     setProblem(null);
     setOrder(null);
+    setLimited(null);
     setConfirmed(false);
-    void sendPower(node, Number(watts), editor).then(setOrder, (failure: unknown) => setProblem(powerFailure(failure, t)));
+    void sendPower(node, Number(watts), editor).then((sent) => {
+      setOrder(sent);
+      setLimited(sent.limited ?? null);
+    }, (failure: unknown) => setProblem(powerFailure(failure, t)));
   };
 
   const report = status?.node ?? null;
@@ -170,6 +176,7 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
       {hold === null ? null : (
         <p className="nx-hold" role="alert"><strong>{t("held")}:</strong> {t(HOLD_TEXT[hold])}</p>
       )}
+      {status?.limited ? <p className="nx-hold" role="alert">{limitedText(status.limited, t)}</p> : null}
       {status === null ? null : readings(status)}
       <details className="nx-setup-box" open={status !== null && report === null}>
         <summary>{t("setup")}</summary>
@@ -193,6 +200,7 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
           </label>
           <button type="button" disabled={timetable || !confirmed || !valid} onClick={send}>{t("send")}</button>
           {problem === null ? null : <p role="alert">{problem}</p>}
+          {limited === null ? null : <p role="alert">{limitedText(limited, t)}</p>}
           {order === null ? null : <p role="status"><strong>{t("reply")}:</strong> {orderText(order.status, order.reason, t)}</p>}
         </fieldset>
       )}

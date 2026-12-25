@@ -83,7 +83,7 @@ const help: HelpText = {
     ],
     power: [
       "La potenza che un trasmettitore deve avere durante la settimana, per nodo. È spento finché non si seleziona «{power.on}» e si salva, e nessuna potenza supera «{power.max}». Il profilo sceglie solo cosa mostrare.",
-      "Con «{tx.sendOn}» spento (di fabbrica) nulla raggiunge il nodo, e «{tx.muteOn}» lo tiene a 0 W. Guasto, interblocco e silenziamento precedono l’orario e il motivo è mostrato. Solo un amministratore o un tecnico può salvare. La RF non si accende mai.",
+      "Con «{tx.sendOn}» spento (di fabbrica) nulla raggiunge il nodo, e «{tx.muteOn}» lo tiene a 0 W. Guasto, interblocco e silenziamento precedono l’orario e il motivo è mostrato. Solo un amministratore o un tecnico può salvare. La RF non si accende mai. Un nodo senza rapporti da 3 minuti non trattiene più nulla e l’orario riprende da solo. Una potenza sopra il massimo del nodo viene limitata a quel valore, con un avviso.",
     ],
     rds: [
       "Il profilo (Base, Intermedio, Avanzato, Completo) sceglie cosa mostrare ed è ricordato per ogni persona in questo browser. Da Avanzato, il server gestisce i testi dal vivo di un nodo: nomi e RadioText a turno, fonti dati, fasce orarie e messaggi a orario, ognuno con il proprio interruttore, tutto spento finché non lo attivi.",
