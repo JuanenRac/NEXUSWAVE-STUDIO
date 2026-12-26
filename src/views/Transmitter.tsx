@@ -20,6 +20,7 @@ import type { IconName } from "../visual/Icon";
 import { ratio } from "../visual/model";
 import { Lamp, Ring } from "../visual/parts";
 import type { Power } from "../usePower";
+import { useSimulatedSource } from "../simulated";
 
 /** The history gives the figures the report does not carry; older points are not of now. */
 const RECENT_MS = 120_000;
@@ -114,12 +115,13 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
   };
 
   const report = status?.node ?? null;
+  useSimulatedSource(report?.simulated === true);
   const hold = status === null ? null : holdNow(status);
   const timetable = status !== null && status.programme.enabled && status.programme.send === true;
   const valid = watts.trim() !== "" && Number.isFinite(Number(watts)) && Number(watts) >= 0 && Number(watts) <= 100_000;
   const inWatts = (value: number | null | undefined): string => (value === null || value === undefined ? DASH : `${value} W`);
   const tile = (icon: IconName, name: string, value: string, level?: "ok" | "warn") => (
-    <Tile icon={icon} label={name} value={value} level={level} simulated={report?.simulated === true ? HISTORY_TEXTS[language].simulated : undefined} />
+    <Tile icon={icon} label={name} value={value} level={level} />
   );
 
   const commands = (list: readonly (readonly [string, "hintPower" | "hintMax" | "hintSim" | "hintReadings" | null])[]) => (
@@ -135,7 +137,6 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
     if (report === null) return <p className="nx-empty" data-testid="no-report">{t("noReport")}</p>;
     return (
       <>
-        {report.simulated ? <p className="nx-sim-banner" role="note">{t("simulatedBanner")}</p> : null}
         {report.stale ? <p role="alert">{t("stale")}</p> : null}
         <div className="nx-rings">
           <Ring share={ratio(report.power_w, report.max_w)} value={inWatts(report.power_w)} label={t("output")} tone={report.fault ? "error" : "ok"} />

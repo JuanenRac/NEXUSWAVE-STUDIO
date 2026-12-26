@@ -14,6 +14,7 @@ import { Icon } from "../visual/Icon";
 import { Cards } from "../visual/Periods";
 import { VISUAL_TEXTS } from "../visual/text";
 import { CONSOLE_TEXTS } from "./consoleText";
+import { useSimulatedSource } from "../simulated";
 
 const SHOWN = 100;
 
@@ -42,6 +43,7 @@ export function WarningLog({ active, token, language, texts }: { active: boolean
     };
   }, [active, token, language]);
 
+  useSimulatedSource(warnings?.some((warning) => warning.simulated) === true);
   const moment = (ms: number): string => new Date(ms).toLocaleString(language);
   // A warning held by a node has the node as its author.
   const who = (warning: Warning, name: string): string => (name === warning.node_id ? t("atNode") : name);
@@ -60,7 +62,6 @@ export function WarningLog({ active, token, language, texts }: { active: boolean
             <span>{warning.node_id}</span>
             <span className="nx-event-time">{moment(warning.start_ms)}</span>
             <span className="nx-event-time">{warning.end_ms === undefined ? t("ongoing") : moment(warning.end_ms)}</span>
-            {warning.simulated ? <span className="nx-chip" data-state="sim">{t("simulated")}</span> : null}
           </li>
         )} />
         <details>
@@ -73,7 +74,7 @@ export function WarningLog({ active, token, language, texts }: { active: boolean
             <tbody>
               {warnings.slice(0, SHOWN).map((warning) => (
                 <tr key={warning.sequence}>
-                  <td>{t(warning.state)}{warning.simulated ? <span className="nx-chip" data-state="sim">{t("simulated")}</span> : null}</td>
+                  <td>{t(warning.state)}</td>
                   <td>{warning.node_id}</td>
                   <td>{moment(warning.start_ms)}</td>
                   <td>{warning.end_ms === undefined ? <strong>{t("ongoing")}</strong> : moment(warning.end_ms)}</td>

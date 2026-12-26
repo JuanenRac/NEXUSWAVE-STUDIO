@@ -37,11 +37,10 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
   const by = (name: string): string => texts.alarmBy.replace("{name}", () => name);
   const shown = alarms.active.map((alarm) => {
     const { title, action } = alarmText(alarm.code, language, alarm);
-    const { reading, simulated } = readingOf(alarm.message);
+    const { reading } = readingOf(alarm.message);
     const detail = [
       action,
       reading === "" ? "" : texts.alarmReading.replace("{value}", () => reading),
-      simulated ? texts.simulatedData : "",
       alarm.acknowledged && alarm.acknowledged_by ? by(alarm.acknowledged_by) : "",
     ].filter((part) => part !== "").join(" \u00b7 ");
     return {

@@ -23,6 +23,7 @@ export function Updates({ language, texts, session }: { language: Language; text
   const [status, setStatus] = useState<UpdateStatus | null>(null);
   const [message, setMessage] = useState<keyof Texts | null>(null);
   const [busy, setBusy] = useState(false);
+  useSimulatedSource(status?.simulated === true);
   // What was read with one token is not shown after it is gone.
   useEffect(() => {
     if (token === null) setStatus(null);

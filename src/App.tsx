@@ -14,6 +14,7 @@ import { LANGUAGES, pickLanguage, type Language } from "./locales/index";
 import { loadLanguage, loadMenuFolded, saveLanguage, saveMenuFolded } from "./theme/store";
 import { About } from "./views/About";
 import { Alarms } from "./views/Alarms";
+import { readingOf } from "./views/alarmFormat";
 import { Automation } from "./views/Automation";
 import { Accounts } from "./views/Accounts";
 import { Chain } from "./views/Chain";
@@ -31,6 +32,7 @@ import { NodeOrders } from "./views/NodeOrders";
 import { Network } from "./views/Network";
 import { Notices } from "./views/Notices";
 import { ThemePicker } from "./theme/ThemePicker";
+import { SimulatedMark, useAnySimulated } from "./simulated";
 import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
 import { Pairing } from "./views/Pairing";
@@ -164,7 +166,9 @@ export function App() {
   }, [readWith, language]);
 
   const online = nodes.filter((node) => node.online).length;
-  const simulated = chain.simulated || redundancy.simulated || automation.state?.simulated === true;
+  const reported = useAnySimulated();
+  const simulated = reported || chain.simulated || chain.nodes.some((node) => node.simulated === true) || redundancy.simulated ||
+    automation.state?.simulated === true || alarms.active.some((alarm) => readingOf(alarm.message).simulated);
   const warnings = useAlerts(readWith, !gate);
   // Signing in comes first: until then only what needs no server is offered.
   const areas: readonly Area[] = gate ? GATE_AREAS : AREAS;
@@ -197,7 +201,6 @@ export function App() {
               <button type="button" className="nx-chip" data-testid="alarm-count" data-state={alarms.active.length > 0 ? "warn" : undefined} onClick={() => setArea("alarms")}>
                 {nav.alarmsCount}: {alarmsState === "ready" ? alarms.active.length : "\u2014"}
               </button>
-              {simulated ? <span className="nx-chip" data-state="sim">{nav.simulated}</span> : null}
             </>
           )}
         </div>
@@ -277,7 +280,8 @@ export function App() {
           {gate ? null : <NodeOrders nodes={nodes} session={session} language={language} />}
         </div>
       </main>
-      <StatusBar language={language} linked={!gate && nodesState === "ready"} simulated={simulated}>
+      <SimulatedMark shown={!gate && simulated} label={nav.simulated} />
+      <StatusBar language={language} linked={!gate && nodesState === "ready"}>
         {session === null ? null : <span className="nx-statusbar-user" data-testid="user">{session.name}</span>}
       </StatusBar>
     </div>

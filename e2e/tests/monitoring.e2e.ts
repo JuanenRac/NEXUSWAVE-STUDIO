@@ -68,7 +68,7 @@ test("an alarm of the monitoring service is shown, acknowledged, cleared and kep
   const panel = page.getByRole("region", { name: "Alarms" });
   const alarm = panel.getByRole("listitem").filter({ hasText: "Silence on the audio" }).first();
   await expect(alarm).toContainText("Reading: level_dbfs -70", slow);
-  await expect(alarm).toContainText("Simulated values");
+  await expect(page.getByTestId("simulated-mark")).toHaveCount(1);
   await alarm.getByRole("button", { name: "Acknowledge" }).click();
   await expect(alarm).toContainText("by boss", slow);
 

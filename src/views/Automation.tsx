@@ -64,7 +64,6 @@ export function Automation({ data, state, session, language, texts }: Props) {
     const profile = wanted.profile ?? now.profile;
     return (
       <>
-        {now.simulated ? <p role="note">{texts.simulatedData}</p> : null}
         <p role="note">{t.selectionOnly}</p>
         <Facts items={[
           { icon: "source", label: t.source, value: nameOf(schedule.sources, now.source) },

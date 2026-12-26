@@ -20,7 +20,7 @@ test.afterAll(async () => {
   await stack?.stop();
 });
 
-test("the readings of a node are charted over time and marked as simulated", async ({ page }) => {
+test("the readings of a node are charted over time and said once to be simulated", async ({ page }) => {
   await page.goto(stack.url);
   await openArea(page, "accounts");
   const form = page.locator("form", { has: page.locator('input[name="name"]') });
@@ -33,7 +33,8 @@ test("the readings of a node are charted over time and marked as simulated", asy
   const history = page.getByRole("region", { name: "History", exact: true });
   await history.getByTestId("history-node").selectOption("ip-mpx-sim", slow);
   const level = history.locator("figure", { hasText: "Audio chain: Level (dBFS)" });
-  await expect(level.getByText("Simulated", { exact: true })).toBeVisible(slow);
+  await expect(page.getByTestId("simulated-mark")).toBeVisible(slow);
+  await expect(page.getByTestId("simulated-mark")).toHaveCount(1);
   await expect(level.locator(".nx-chart-line")).toHaveAttribute("d", /^M.+L/, slow);
   await history.getByTestId("history-span").selectOption("15min");
   await expect(level).toBeVisible(slow);

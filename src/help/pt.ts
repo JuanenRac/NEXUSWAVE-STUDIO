@@ -13,23 +13,23 @@ const help: HelpText = {
       "No topo, «{t.language}» e «{theme.theme}» mudam o idioma e as cores. Este navegador memoriza ambos.",
       "Se o servidor perguntar quem está a ler, inicie sessão em «{acc.accounts}», ou abra «{t.haveReadToken}» e escreva o token de leitura. A sessão ou o token só se mantêm enquanto esta página estiver aberta: depois de recarregar, indique-os de novo. Sem HTTPS seguem sem cifra.",
       "Os nós, a cadeia de áudio, os alarmes, as cadeias e a automatização são pedidos de novo a cada {refresh} segundos.",
-      "Os valores marcados como simulados não foram medidos em equipamento real. Este software não foi validado em equipamento real.",
+      "Enquanto o canto disser Dados simulados, os valores não foram medidos em equipamento real. Este software não foi validado em equipamento real.",
     ],
     history: [
       "As leituras que o servidor guardou de cada nó ao longo do tempo, um gráfico por leitura: telemetria (MPX, fonte, processamento) e o estado da sua cadeia de áudio. Escolha o nó e o intervalo. Apenas mostra.",
       "A linha é a média e a faixa sombreada vai da leitura mais baixa à mais alta de cada passo. Uma falha significa que não chegou nada. Aponte para um gráfico para ler um momento.",
-      "Um gráfico marcado como simulado contém valores que não foram medidos em equipamento real. O servidor define durante quanto tempo guarda as leituras; um nó só as envia se estiver configurado para isso. \"{history.csv}\" guarda os pontos apresentados.",
+      "O servidor define durante quanto tempo guarda as leituras; um nó só as envia se estiver configurado para isso. \"{history.csv}\" guarda os pontos apresentados.",
     ],
     glance: [
       "As leituras que importam, de todas as secções, num só lugar: nós, alarmes ativos, o nível, o desvio do relógio, os pacotes perdidos, o limitador de picos e o RDS de cada nó da cadeia, a via em uso e a fonte e o perfil da automação.",
-      "Um travessão significa que nada comunicou esse valor. Um valor marcado como simulado não foi medido num equipamento real.",
+      "Um travessão significa que nada comunicou esse valor.",
     ],
     nodes: [
       "Lista cada nó que o servidor comunica, com «{t.online}» ou «{t.offline}».",
       "«{t.noNodes}» significa que o servidor responde, mas nenhum nó lhe enviou nada. «{t.noServer}» significa que a consola não chega ao servidor.",
     ],
     alarms: [
-      "Cada alarme ativo mostra o título, o que fazer, a gravidade, o nó e desde quando. Se o alarme trouxer uma leitura ou estiver marcado como simulado, isso também é mostrado, tal como quem o reconheceu.",
+      "Cada alarme ativo mostra o título, o que fazer, a gravidade, o nó e desde quando. Se o alarme trouxer uma leitura, ela também é mostrada, tal como quem o reconheceu.",
       "«{t.acknowledge}» é proposto a um operador, técnico ou administrador com sessão iniciada. Regista que o alarme foi visto; não o resolve.",
       "«{t.alarmHistory}» lista os últimos 20 acontecimentos: ativado, reconhecido e resolvido, por quem, e durante quanto tempo o alarme esteve ativo.",
       "«Idioma das mensagens de alarme noutros ecrãs» define o idioma em que o servidor as escreve para os ecrãs e aplicações que não escolhem um. «Como os nós as escrevem» é a definição de fábrica. Esta consola pede sempre o seu próprio idioma.",
@@ -38,7 +38,7 @@ const help: HelpText = {
       "Por cada nó da cadeia de áudio: nível em dBFS, desvio do relógio em ppm, pacotes RTP recebidos, perdidos e reordenados, limitador de picos e PI e PS do RDS.",
       "O limitador de picos está em «{t.limiterActive}» quando está a reduzir picos, em «{t.limiterIdle}» quando está ligado mas não é preciso, ou em «{t.limiterOff}».",
       "Esta secção apenas mostra. Aqui nada se ajusta.",
-      "Os medidores de nível mostram o pico e o RMS da entrada, e o desvio, o piloto e o RDS do sinal composto, quando o nó os envia: zonas verde, âmbar e vermelha e pico retido. Um nó sem leituras diz isso, e os valores calculados são marcados como simulados.",
+      "Os medidores de nível mostram o pico e o RMS da entrada, e o desvio, o piloto e o RDS do sinal composto, quando o nó os envia: zonas verde, âmbar e vermelha e pico retido. Um nó sem leituras diz isso.",
     ],
     network: [
       "As leituras de rede dos nós que reproduzem áudio da rede: o erro face ao tempo comum de reprodução e, com dois caminhos, qual traz pacotes, os que faltaram em cada um e a diferença entre ambos. Um valor em falta não se aplica.",
@@ -67,15 +67,15 @@ const help: HelpText = {
     silence: [
       "Mostra o que está no ar (fonte, perfil e motivo) e se a comutação por silêncio está ligada. Está desligada até um técnico ou administrador a ligar. Apenas escolhe uma fonte; nunca liga a RF.",
       "Com a comutação ligada, quando a fonte programada fica abaixo do nível durante o tempo indicado, é escolhida a fonte de reserva, e volta após o mesmo tempo de som. Uma fonte escolhida à mão é respeitada. «{auto.save}» envia as definições ao servidor.",
-      "Precisa da automatização do servidor. Hoje os seus níveis vêm apenas da simulação e aparecem marcados como simulados.",
+      "Precisa da automatização do servidor. Hoje os seus níveis vêm apenas da simulação.",
     ],
     emission: [
       "Uma linha por cada período com a mesma fonte, perfil e motivo: início, fim, duração e, se foi escolhido à mão, quem o fez. Escolha o intervalo; «{air.csv}» guarda as linhas mostradas.",
-      "«{air.interrupted}» significa que o servidor parou durante o período: o seu fim é a última escrita. Os períodos simulados dizem-no; não são registo de uma emissão real.",
+      "«{air.interrupted}» significa que o servidor parou durante o período: o seu fim é a última escrita. Os períodos simulados não são registo de uma emissão real.",
     ],
     silences: [
       "Uma linha por cada silêncio comunicado por um nó: nó, início, fim e duração, os mais recentes primeiro. «{air.csv}» guarda-os.",
-      "«{quiet.record}» vem ligado de fábrica; um técnico ou administrador pode desligá-lo. Os silêncios de um nó simulado têm a marca «{air.simulated}», e «{air.interrupted}» significa que o fim é apenas o último momento conhecido.",
+      "«{quiet.record}» vem ligado de fábrica; um técnico ou administrador pode desligá-lo. «{air.interrupted}» significa que o fim é apenas o último momento conhecido.",
     ],
     warnings: [
       "Cada alarme e teste que o servidor enviou: tipo, nó, início, fim, quem e como terminou. O registo diz o que o servidor enviou e o que o nó recusou, não o que está no ar.",
@@ -86,7 +86,7 @@ const help: HelpText = {
       "Um tempo menor apaga as leituras mais antigas, após confirmação. 0 desativa o histórico.",
     ],
     transmitter: [
-      "Escolha o nó de um transmissor para ver o que comunica: potência de saída, valor pedido, o seu máximo, frequência, encravamento, silêncio e avaria. Os valores marcados como simulados são inventados pelo nó: nada é medido.",
+      "Escolha o nó de um transmissor para ver o que comunica: potência de saída, valor pedido, o seu máximo, frequência, encravamento, silêncio e avaria. Os valores de um nó simulado são inventados por ele: nada é medido.",
       "Para experimentar, na porta série do nó: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. O máximo do nó prevalece (300 é só um exemplo).",
       "Um técnico ou administrador envia uma potência com «{tx.send}» e vê por baixo a resposta do nó. Uma avaria, o encravamento aberto ou o silêncio retêm a potência em 0 W. Nada aqui liga a RF; só foi experimentado com um nó simulado.",
     ],

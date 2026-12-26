@@ -1,6 +1,6 @@
 // NEXUSWAVE-STUDIO - the level meters of one node of the chain: the broadcast level meter of the input and the gauges of
 // the composite signal. Only what the node reports is drawn: with nothing, or with readings that stopped coming, they are
-// dark and the card says so; computed values are marked as simulated.
+// dark and the card says so; a simulated reading is said by the mark in the corner.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 import { useEffect, useState } from "react";
@@ -25,7 +25,7 @@ function useFresh(updatedMs: number): boolean {
   return fresh;
 }
 
-export function NodeMeters({ node, simulated, connected, language }: { node: ChainNode; simulated: boolean; connected: boolean; language: Language }) {
+export function NodeMeters({ node, connected, language }: { node: ChainNode; connected: boolean; language: Language }) {
   const t = METER_TEXTS[language];
   const fresh = useFresh(node.updated_ms) && connected;
   const meters = fresh ? node.meters : undefined;
@@ -35,7 +35,6 @@ export function NodeMeters({ node, simulated, connected, language }: { node: Cha
   const note = node.meters === undefined ? t.noData : !fresh ? t.stale : node.meters.input === undefined ? `${t.input}: ${t.noData}` : null;
   const clipped = (input?.clipped_samples ?? 0) + (mpx?.clipped_samples ?? 0) > 0;
   const stamp = node.updated_ms;
-  const computed = simulated && meters !== undefined;
   const channel = (name: string, short: string, side: { peak_dbfs: number; rms_dbfs: number } | undefined) =>
     ({ name: `${t.input} ${name}`, short, peak: side?.peak_dbfs ?? null, rms: side?.rms_dbfs ?? null, clip: (input?.clipped_samples ?? 0) > 0 });
   return (
@@ -46,16 +45,16 @@ export function NodeMeters({ node, simulated, connected, language }: { node: Cha
         {clipped ? <span className="nx-chip nx-meter-clip">{t.clip}</span> : null}
         {note === null ? null : <span className="nx-meter-note" role="status">{note}</span>}
       </div>
-      <LevelMeter stamp={stamp} decimals={1} simulated={computed} silent={input?.silence === true}
+      <LevelMeter stamp={stamp} decimals={1} silent={input?.silence === true}
         words={{ noData: t.noData, silence: t.silence, simulated: t.simulated, clip: t.clip }}
         channels={[channel(t.left, "L", input?.left), channel(t.right, "R", input?.right)]} />
       {node.meters?.mpx === undefined ? null : (
         <>
           <div className="nx-meters-head"><p>{t.composite}</p></div>
           <div className="nx-gauges">
-            <Gauge label={t.deviation} unit="kHz" scale={DEVIATION_SCALE} stamp={stamp} simulated={computed} value={mpx?.deviation_khz ?? null} />
-            <Gauge label={t.pilot} unit="%" scale={PILOT_SCALE} stamp={stamp} simulated={computed} value={mpx?.pilot_percent ?? null} />
-            <Gauge label="RDS" unit="%" scale={RDS_SCALE} stamp={stamp} simulated={computed} value={mpx?.rds_percent ?? null} />
+            <Gauge label={t.deviation} unit="kHz" scale={DEVIATION_SCALE} stamp={stamp} value={mpx?.deviation_khz ?? null} />
+            <Gauge label={t.pilot} unit="%" scale={PILOT_SCALE} stamp={stamp} value={mpx?.pilot_percent ?? null} />
+            <Gauge label="RDS" unit="%" scale={RDS_SCALE} stamp={stamp} value={mpx?.rds_percent ?? null} />
           </div>
         </>
       )}

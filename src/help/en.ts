@@ -14,23 +14,23 @@ const help: HelpText = {
       "At the top, \"{t.language}\" and \"{theme.theme}\" change the language and the colours. Both are remembered in this browser.",
       "If the server asks who is reading, sign in under \"{acc.accounts}\", or open \"{t.haveReadToken}\" and type the read token. A session or a token is kept only while this page is open: after a reload, give it again. Without HTTPS it travels unencrypted.",
       "Nodes, audio chain, alarms, chains and automation are asked for again every {refresh} seconds.",
-      "Values marked as simulated were not measured on real equipment. This software has not been validated on real equipment.",
+      "While the corner says Simulated data, the values were not measured on real equipment. This software has not been validated on real equipment.",
     ],
     history: [
       "The readings the server has kept of each node over time, one chart per reading: telemetry (MPX, source, processing) and the status of its audio chain. Choose the node and the time range. It only shows.",
       "The line is the mean and the shaded band goes from the lowest to the highest reading of each step. A hole means that nothing arrived. Point at a chart to read one moment.",
-      "A chart marked as simulated holds values that were not measured on real equipment. The server says how long it keeps readings; a node sends them only when it is set to. \"{history.csv}\" saves the points shown.",
+      "The server says how long it keeps readings; a node sends them only when it is set to. \"{history.csv}\" saves the points shown.",
     ],
     glance: [
       "The readings that matter, from every section, in one place: nodes, active alarms, the level, clock drift, lost packets, peak limiter and RDS of each node of the chain, the leg in use and the automation source and profile.",
-      "A dash means that nothing has reported that value. A value marked as simulated was not measured on real equipment.",
+      "A dash means that nothing has reported that value.",
     ],
     nodes: [
       "Lists each node the server reports, with \"{t.online}\" or \"{t.offline}\".",
       "\"{t.noNodes}\" means the server answers but no node has sent anything to it. \"{t.noServer}\" means the console cannot reach the server.",
     ],
     alarms: [
-      "Each active alarm shows its title, what to do, how serious it is, the node and since when. If the alarm carries a reading or is marked as simulated, that is shown too, and who acknowledged it.",
+      "Each active alarm shows its title, what to do, how serious it is, the node and since when. If the alarm carries a reading, that is shown too, and who acknowledged it.",
       "\"{t.acknowledge}\" is offered to a signed in operator, technician or administrator. It records that the alarm was seen; it does not clear it.",
       "\"{t.alarmHistory}\" lists the last 20 events: raised, acknowledged and cleared, by whom, and for how long the alarm was active.",
       "\"Language of the alarm messages on other screens\" sets the language the server writes them in for screens and apps that do not choose one. \"As the nodes write them\" is how it leaves the factory. This console always asks for its own language.",
@@ -39,7 +39,7 @@ const help: HelpText = {
       "For each node of the audio chain: level in dBFS, clock drift in ppm, RTP packets received, lost and reordered, peak limiter and RDS PI and PS.",
       "The peak limiter is \"{t.limiterActive}\" when it is reducing peaks, \"{t.limiterIdle}\" when it is on but not needed, or \"{t.limiterOff}\".",
       "This section only shows. Nothing is set here.",
-      "The level meters show peak and RMS of the input, and deviation, pilot and RDS of the composite, when the node reports them: green, amber and red zones and a held peak. A node without readings says so, and computed values are marked as simulated.",
+      "The level meters show peak and RMS of the input, and deviation, pilot and RDS of the composite, when the node reports them: green, amber and red zones and a held peak. A node without readings says so.",
     ],
     network: [
       "The network readings of the nodes that play audio from the network: the error against the common playout time and, with two paths, which one brings packets, the packets each one missed and the difference between them. A missing figure does not apply.",
@@ -68,15 +68,15 @@ const help: HelpText = {
     silence: [
       "Shows what is on air (source, profile and why) and whether the silence switch is on. It is off until a technician or administrator switches it on. It only selects a source; it never switches RF on.",
       "With the switch on, when the source of the schedule stays below the level for the time given, the reserve source is selected, and it goes back after that much sound again. A source chosen by hand is not overruled. \"{auto.save}\" sends the settings to the server.",
-      "It needs the automation of the server. Today its levels come from the simulation only, and are marked as simulated.",
+      "It needs the automation of the server. Today its levels come from the simulation only.",
     ],
     emission: [
       "One line for each period with the same source, profile and reason: start, end, duration and, for a choice by hand, who made it. Choose the time range; \"{air.csv}\" saves the lines shown.",
-      "\"{air.interrupted}\" means the server stopped during the period: its end is the last time it was written. Simulated periods say so; they are no record of a real broadcast.",
+      "\"{air.interrupted}\" means the server stopped during the period: its end is the last time it was written. Simulated periods are no record of a real broadcast.",
     ],
     silences: [
       "One line for each silence a node reports: node, start, end and duration, newest first. \"{air.csv}\" saves them.",
-      "\"{quiet.record}\" is on from the factory; a technician or administrator can switch it off. Silences of a simulated node are marked \"{air.simulated}\", and \"{air.interrupted}\" means the end is only the last time it was known.",
+      "\"{quiet.record}\" is on from the factory; a technician or administrator can switch it off. \"{air.interrupted}\" means the end is only the last time it was known.",
     ],
     warnings: [
       "Every alarm and test the server sent: kind, node, start, end, who, and how it ended. The log says what the server sent and what the node refused, not what is on air.",
@@ -87,7 +87,7 @@ const help: HelpText = {
       "A shorter time deletes the older readings, after asking. 0 switches the history off.",
     ],
     transmitter: [
-      "Choose the node of a transmitter to see what it reports: output power, setpoint, its maximum, frequency, interlock, mute and fault. Values marked as simulated are made up by the node: nothing is measured.",
+      "Choose the node of a transmitter to see what it reports: output power, setpoint, its maximum, frequency, interlock, mute and fault. The values of a simulated node are made up by it: nothing is measured.",
       "To try it, on the serial port of the node: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. The maximum of the node wins over anything asked (300 is only an example).",
       "A technician or administrator sends a power with \"{tx.send}\" and sees the answer of the node below. A fault, an open interlock or mute hold the power at 0 W. Nothing here switches RF on; it has only been tried with a simulated node.",
     ],

@@ -13,23 +13,23 @@ const help: HelpText = {
       "Arriba, «{t.language}» y «{theme.theme}» cambian el idioma y los colores. Los dos se recuerdan en este navegador.",
       "Si el servidor pide saber quién lee, inicia sesión en «{acc.accounts}», o abre «{t.haveReadToken}» y escribe el token de lectura. La sesión o el token solo duran mientras esta página está abierta: al recargar hay que darlos otra vez. Sin HTTPS viajan sin cifrar.",
       "Los nodos, la cadena de audio, las alarmas, las cadenas y la automatización se vuelven a pedir cada {refresh} segundos.",
-      "Los valores marcados como simulados no se han medido en equipos reales. Este software no se ha validado en equipos reales.",
+      "Mientras la esquina diga Datos simulados, los valores no se han medido en equipos reales. Este software no se ha validado en equipos reales.",
     ],
     history: [
       "Las lecturas que el servidor ha guardado de cada nodo a lo largo del tiempo, una gráfica por lectura: telemetría (MPX, fuente, procesado) y el estado de su cadena de audio. Elija el nodo y el intervalo. Solo muestra.",
       "La línea es la media y la banda sombreada va de la lectura más baja a la más alta de cada tramo. Un hueco significa que no llegó nada. Señale una gráfica para leer un momento.",
-      "Una gráfica marcada como simulada contiene valores que no se midieron en equipos reales. El servidor decide cuánto tiempo guarda las lecturas; un nodo solo las envía si está configurado para ello. \"{history.csv}\" guarda los puntos mostrados.",
+      "El servidor decide cuánto tiempo guarda las lecturas; un nodo solo las envía si está configurado para ello. \"{history.csv}\" guarda los puntos mostrados.",
     ],
     glance: [
       "Las lecturas que importan, de todas las secciones, en un solo sitio: nodos, alarmas activas, el nivel, la deriva del reloj, los paquetes perdidos, el limitador de picos y el RDS de cada nodo de la cadena, la vía en uso y la fuente y el perfil de la automatización.",
-      "Un guion significa que nada ha informado de ese valor. Un valor marcado como simulado no se ha medido en un equipo real.",
+      "Un guion significa que nada ha informado de ese valor.",
     ],
     nodes: [
       "Lista cada nodo que informa el servidor, con «{t.online}» u «{t.offline}».",
       "«{t.noNodes}» significa que el servidor responde pero ningún nodo le ha enviado nada. «{t.noServer}» significa que la consola no llega al servidor.",
     ],
     alarms: [
-      "Cada alarma activa muestra su título, qué hacer, su gravedad, el nodo y desde cuándo. Si la alarma trae una lectura o está marcada como simulada, también se muestra, igual que quién la reconoció.",
+      "Cada alarma activa muestra su título, qué hacer, su gravedad, el nodo y desde cuándo. Si la alarma trae una lectura, también se muestra, igual que quién la reconoció.",
       "«{t.acknowledge}» se ofrece a un operador, técnico o administrador con sesión iniciada. Deja constancia de que la alarma se ha visto; no la borra.",
       "«{t.alarmHistory}» lista los últimos 20 sucesos: activada, reconocida y resuelta, por quién, y cuánto tiempo estuvo activa la alarma.",
       "«Idioma de los mensajes de alarma en otras pantallas» fija el idioma en que el servidor los escribe para las pantallas y apps que no eligen uno. «Como los escriben los nodos» es como sale de fábrica. Esta consola pide siempre su propio idioma.",
@@ -38,7 +38,7 @@ const help: HelpText = {
       "Por cada nodo de la cadena de audio: nivel en dBFS, deriva del reloj en ppm, paquetes RTP recibidos, perdidos y desordenados, limitador de picos y PI y PS de RDS.",
       "El limitador de picos está en «{t.limiterActive}» cuando está reduciendo picos, en «{t.limiterIdle}» cuando está encendido pero no hace falta, o en «{t.limiterOff}».",
       "Este apartado solo muestra. Aquí no se ajusta nada.",
-      "Los vúmetros muestran el pico y el RMS de la entrada, y la desviación, el piloto y el RDS de la señal compuesta, cuando el nodo los envía: zonas verde, ámbar y roja y el pico retenido. Un nodo sin lecturas lo dice, y los valores calculados van marcados como simulados.",
+      "Los vúmetros muestran el pico y el RMS de la entrada, y la desviación, el piloto y el RDS de la señal compuesta, cuando el nodo los envía: zonas verde, ámbar y roja y el pico retenido. Un nodo sin lecturas lo dice.",
     ],
     network: [
       "Las lecturas de red de los nodos que reproducen audio de la red: el error respecto al tiempo común de reproducción y, con dos caminos, cuál trae paquetes, los que ha perdido cada uno y la diferencia entre ambos. Una cifra que falta no se aplica.",
@@ -67,15 +67,15 @@ const help: HelpText = {
     silence: [
       "Muestra lo que está en el aire (fuente, perfil y motivo) y si la conmutación por silencio está activada. Está apagada hasta que un técnico o administrador la activa. Solo elige una fuente; nunca activa la RF.",
       "Con la conmutación activada, cuando la fuente programada se queda por debajo del nivel durante el tiempo indicado, se elige la fuente de reserva, y vuelve tras ese tiempo de sonido. Una fuente elegida a mano se respeta. «{auto.save}» envía los ajustes al servidor.",
-      "Necesita la automatización del servidor. Hoy sus niveles salen solo de la simulación, y aparecen marcados como simulados.",
+      "Necesita la automatización del servidor. Hoy sus niveles salen solo de la simulación.",
     ],
     emission: [
       "Una línea por cada periodo con la misma fuente, perfil y motivo: inicio, fin, duración y, si se eligió a mano, quién lo hizo. Elige el intervalo; «{air.csv}» guarda las líneas mostradas.",
-      "«{air.interrupted}» significa que el servidor se paró durante el periodo: su fin es la última vez que se escribió. Los periodos simulados lo dicen; no son registro de una emisión real.",
+      "«{air.interrupted}» significa que el servidor se paró durante el periodo: su fin es la última vez que se escribió. Los periodos simulados no son registro de una emisión real.",
     ],
     silences: [
       "Una línea por cada silencio que informa un nodo: nodo, inicio, fin y duración, lo más reciente primero. «{air.csv}» las guarda.",
-      "«{quiet.record}» viene activado; un técnico o administrador puede apagarlo. Los silencios de un nodo simulado llevan «{air.simulated}», y «{air.interrupted}» significa que el fin es solo la última vez que se supo de él.",
+      "«{quiet.record}» viene activado; un técnico o administrador puede apagarlo. «{air.interrupted}» significa que el fin es solo la última vez que se supo de él.",
     ],
     warnings: [
       "Cada alerta y prueba que envió el servidor: tipo, nodo, inicio, fin, quién y cómo terminó. El registro dice lo que envió el servidor y lo que rechazó el nodo, no lo que está en antena.",
@@ -86,7 +86,7 @@ const help: HelpText = {
       "Un tiempo menor borra las lecturas más antiguas, previa confirmación. 0 desactiva el histórico.",
     ],
     transmitter: [
-      "Elige el nodo de un transmisor para ver lo que informa: potencia de salida, consigna, su máximo, frecuencia, enclavamiento, silencio y avería. Los valores marcados como simulados los inventa el nodo: no se mide nada.",
+      "Elige el nodo de un transmisor para ver lo que informa: potencia de salida, consigna, su máximo, frecuencia, enclavamiento, silencio y avería. Los valores de un nodo simulado los inventa él: no se mide nada.",
       "Para probarlo, en el puerto serie del nodo: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. El máximo del nodo manda sobre lo pedido (300 es solo un ejemplo).",
       "Un técnico o administrador envía una potencia con «{tx.send}» y ve debajo la respuesta del nodo. Una avería, el enclavamiento abierto o el silencio retienen la potencia a 0 W. Aquí nada enciende la RF; solo se ha probado con un nodo simulado.",
     ],

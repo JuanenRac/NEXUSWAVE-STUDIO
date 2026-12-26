@@ -32,7 +32,7 @@ export function Hero({ language, label, value, tone, share }: { language: Langua
   );
 }
 
-export function StatusBar({ language, linked, simulated, children }: { language: Language; linked: boolean; simulated: boolean; children?: ReactNode }) {
+export function StatusBar({ language, linked, children }: { language: Language; linked: boolean; children?: ReactNode }) {
   const t = SHELL_TEXTS[language];
   const [version, setVersion] = useState<string | null>(null);
   const [now, setNow] = useState(() => new Date());
@@ -60,7 +60,6 @@ export function StatusBar({ language, linked, simulated, children }: { language:
       <span className="nx-statusbar-host">{window.location.host}</span>
       <span className="nx-statusbar-link" data-linked={linked}>{linked ? t.linked : t.unlinked}</span>
       {version === null ? null : <span>{t.version} <strong>{version}</strong></span>}
-      {simulated ? <span className="nx-statusbar-sim">{t.simulation}</span> : null}
       <span className="nx-statusbar-space" />
       {children}
       <time>{now.toLocaleTimeString(language)}</time>

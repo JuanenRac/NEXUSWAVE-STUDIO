@@ -45,9 +45,6 @@ export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainSta
   const waiting = alarms.active.filter((alarm) => !alarm.acknowledged).length;
   const selection = automation.state;
   const schedule = automation.schedule;
-  const chainMark = chain.simulated ? t.simulatedShort : undefined;
-  const legMark = redundancy.simulated ? t.simulatedShort : undefined;
-  const autoMark = selection?.simulated ? t.simulatedShort : undefined;
   return (
     <Panel id="glance" title={t.glance}>
       <PanelHelp topic="glance" language={language} />
@@ -64,10 +61,10 @@ export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainSta
         {redundancy.chains.length === 0 ? (
           <Tile icon="branch" label={ops.active} value={DASH} />
         ) : redundancy.chains.map((item) => (
-          <Tile key={item.chain_id} icon="branch" label={`${ops.active} (${item.chain_id})`} value={ops[LEG_TEXT[item.active]]} simulated={legMark} onOpen={() => onOpen("chain")} />
+          <Tile key={item.chain_id} icon="branch" label={`${ops.active} (${item.chain_id})`} value={ops[LEG_TEXT[item.active]]} onOpen={() => onOpen("chain")} />
         ))}
-        <Tile icon="source" label={auto.source} value={selection === null || schedule === null ? DASH : nameOf(schedule.sources, selection.source)} simulated={autoMark} onOpen={() => onOpen("automation")} />
-        <Tile icon="profile" label={auto.profile} value={selection === null || schedule === null ? DASH : nameOf(schedule.profiles, selection.profile)} simulated={autoMark} onOpen={() => onOpen("automation")} />
+        <Tile icon="source" label={auto.source} value={selection === null || schedule === null ? DASH : nameOf(schedule.sources, selection.source)} onOpen={() => onOpen("automation")} />
+        <Tile icon="profile" label={auto.profile} value={selection === null || schedule === null ? DASH : nameOf(schedule.profiles, selection.profile)} onOpen={() => onOpen("automation")} />
       </div>
       {chain.nodes.length === 0 ? <p className="nx-empty">{t.noReadings}</p> : (
         <div className="nx-readings">
@@ -76,14 +73,14 @@ export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainSta
             return (
               <article key={node.node_id} className="nx-reading">
                 <h3>{node.node_id}</h3>
-                <NodeMeters node={node} simulated={node.simulated ?? chain.simulated} connected={chainState === "ready"} language={language} />
+                <NodeMeters node={node} connected={chainState === "ready"} language={language} />
                 <div className="nx-tiles">
-                  <Tile icon="speaker" label={texts.level} value={formatLevel(node)} simulated={chainMark} />
-                  <Tile icon="clock" label={texts.clockDrift} value={formatDrift(node)} simulated={chainMark} />
-                  <Tile icon="network" label={texts.rtpLost} value={`${lossPercent(node)} %`} note={String(node.rtp.lost)} simulated={chainMark} />
-                  <Tile icon="processing" label={texts.limiter} value={texts[LIMITER_TEXT[limiter]]} level={limiter === "active" ? "warn" : undefined} simulated={chainMark} />
-                  <Tile icon="version" label={texts.rdsPi} value={node.rds.pi} simulated={chainMark} />
-                  <Tile icon="rds" label={texts.rdsPs} value={node.rds.ps === "" ? DASH : node.rds.ps} simulated={chainMark} />
+                  <Tile icon="speaker" label={texts.level} value={formatLevel(node)} />
+                  <Tile icon="clock" label={texts.clockDrift} value={formatDrift(node)} />
+                  <Tile icon="network" label={texts.rtpLost} value={`${lossPercent(node)} %`} note={String(node.rtp.lost)} />
+                  <Tile icon="processing" label={texts.limiter} value={texts[LIMITER_TEXT[limiter]]} level={limiter === "active" ? "warn" : undefined} />
+                  <Tile icon="version" label={texts.rdsPi} value={node.rds.pi} />
+                  <Tile icon="rds" label={texts.rdsPs} value={node.rds.ps === "" ? DASH : node.rds.ps} />
                 </div>
               </article>
             );

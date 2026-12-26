@@ -28,7 +28,7 @@ test("checking, installing and going back, with the confirmations", async ({ pag
   await openArea(page, "updates");
   const updates = page.locator("section", { has: page.getByRole("heading", { name: "Updates", exact: true }) });
   await updates.getByRole("button", { name: "Show" }).click();
-  await expect(updates.getByText("Simulated machine: nothing real is changed.")).toBeVisible();
+  await expect(updates.getByText("Nothing real is changed on this machine.")).toBeVisible();
   // A signed in administrator is not asked for the token.
   await expect(updates.getByLabel("Administrator token")).toHaveCount(0);
   // The page asks for the state of a job every few seconds.
