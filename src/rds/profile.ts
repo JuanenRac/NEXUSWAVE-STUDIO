@@ -1,4 +1,4 @@
-// NEXUSWAVE-STUDIO - the four profiles of the RDS editor, each person's choice, and the saved station settings (presets).
+// NEXUSWAVE-STUDIO - the profiles of the RDS editor, each person's choice, and the saved station settings (presets).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // A profile only chooses what is shown. What a lower profile hides is kept, saved and sent; who may send is a permission.
@@ -8,7 +8,14 @@ import { DEFAULTS, type Form, type Key } from "./config";
 export const PROFILES = ["basic", "intermediate", "advanced", "complete"] as const;
 export type Profile = (typeof PROFILES)[number];
 
-export const atLeast = (chosen: Profile, needed: Profile): boolean => PROFILES.indexOf(chosen) >= PROFILES.indexOf(needed);
+// The RDS editor has one more: what "complete" shows and the RDS2 part, which the other four hide.
+// Choosing it grants nothing and switches nothing on. The power timetable keeps the four above.
+export const RDS_PROFILES = [...PROFILES, "rds2"] as const;
+export type RdsProfile = (typeof RDS_PROFILES)[number];
+/** The additional carriers of RDS2, in kHz. */
+export const RDS2_CARRIERS_KHZ = [66.5, 71.25, 76] as const;
+
+export const atLeast = (chosen: RdsProfile, needed: RdsProfile): boolean => RDS_PROFILES.indexOf(chosen) >= RDS_PROFILES.indexOf(needed);
 
 const BASIC: Key[] = ["pi", "ps", "ps_mode", "radiotext", "pty", "tp", "ta"];
 const INTERMEDIATE: Key[] = ["af", "clock", "clock_offset", "music", "scroll_text", "scroll_step", "scroll_repeat"];
@@ -18,7 +25,7 @@ export const profileOf = (key: Key): Profile =>
   BASIC.includes(key) ? "basic" : INTERMEDIATE.includes(key) ? "intermediate" : key.startsWith("uecp") ? "complete" : "advanced";
 
 /** How many settings that are in use are not shown with this profile. */
-export function hiddenInUse(form: Form, chosen: Profile): number {
+export function hiddenInUse(form: Form, chosen: RdsProfile): number {
   const keys = (Object.keys(DEFAULTS) as Key[]).filter((key) => !atLeast(chosen, profileOf(key)) && form.fields[key] !== DEFAULTS[key]);
   return keys.length + (atLeast(chosen, "advanced") ? 0 : form.networks.length + form.slots.length) +
     (atLeast(chosen, "complete") ? 0 : form.freeGroups.length + form.oda.length);
@@ -48,9 +55,10 @@ export const browserStorage = (): Storage | undefined => {
 };
 
 const isProfile = (value: unknown): value is Profile => (PROFILES as readonly unknown[]).includes(value);
+const isRdsProfile = (value: unknown): value is RdsProfile => (RDS_PROFILES as readonly unknown[]).includes(value);
 const profileKey = (user: string): string => `nexuswave.rds.profile.${user}`;
-export const loadProfile = (user: string, storage = browserStorage()): Profile => read(storage, profileKey(user), "basic", isProfile);
-export const saveProfile = (user: string, profile: Profile, storage = browserStorage()): void => write(storage, profileKey(user), profile);
+export const loadProfile = (user: string, storage = browserStorage()): RdsProfile => read(storage, profileKey(user), "basic", isRdsProfile);
+export const saveProfile = (user: string, profile: RdsProfile, storage = browserStorage()): void => write(storage, profileKey(user), profile);
 
 export interface Preset {
   name: string;

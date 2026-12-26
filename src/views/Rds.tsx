@@ -25,7 +25,7 @@ import { RdsGroups } from "./RdsGroups";
 import { RdsTimetable } from "./RdsTimetable";
 import { inputText } from "../rds/inputText";
 import { liveText } from "../rds/liveText";
-import { atLeast, hiddenInUse, loadPresets, loadProfile, PROFILES, profileOf, removePreset, savePreset, saveProfile, type Profile } from "../rds/profile";
+import { atLeast, hiddenInUse, loadPresets, loadProfile, profileOf, RDS2_CARRIERS_KHZ, RDS_PROFILES, removePreset, savePreset, saveProfile, type RdsProfile } from "../rds/profile";
 import { ALIGNMENTS, messageFrames, presentationOf, PRESENTATIONS, repeatOf, secondsOf, type Alignment, type Presentation } from "../rds/psModes";
 import { LanguageCodeSelect } from "./LanguageCodeSelect";
 import { CharMeter } from "../visual/CharMeter";
@@ -65,7 +65,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
   const warned = alerts?.active.some((warning) => warning.node_id === nodeId) === true;
   const x = inputText(language);
   const user = session?.name ?? "";
-  const [profile, setProfile] = useState<Profile>(() => loadProfile(user));
+  const [profile, setProfile] = useState<RdsProfile>(() => loadProfile(user));
   const [presets, setPresets] = useState(() => loadPresets(user));
   const [presetName, setPresetName] = useState("");
   const [presentation, setPresentation] = useState<Presentation>("static");
@@ -76,9 +76,9 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
     setProfile(loadProfile(user));
     setPresets(loadPresets(user));
   }, [user]);
-  const shows = (needed: Profile) => atLeast(profile, needed);
+  const shows = (needed: RdsProfile) => atLeast(profile, needed);
   const hidden = hiddenInUse(form, profile);
-  const chooseProfile = (next: Profile) => {
+  const chooseProfile = (next: RdsProfile) => {
     setProfile(next);
     saveProfile(user, next);
   };
@@ -195,10 +195,10 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
           {refusedLine !== null ? <p role="alert">{t.refused} {refusedLine}</p> : null}
           <fieldset className="nx-rds-profile">
             {legend("profile", p("profile"))}
-            {PROFILES.map((name) => (
+            {RDS_PROFILES.map((name) => (
               <label key={name} className="nx-check">
                 <input type="radio" name="rds-profile" checked={profile === name} onChange={() => chooseProfile(name)} />
-                {p(name)}
+                {name === "rds2" ? "RDS2" : p(name)}
               </label>
             ))}
             <p className="nx-rds-hint">{p("profileHint")}</p>
@@ -400,6 +400,18 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
               <RdsAlertFields language={language} form={form} set={set} change={change} />
               <RdsAlertSwitches language={language} alerts={alerts} session={session} onChange={onAlerts} />
             </>
+          ) : null}
+          {shows("rds2") ? (
+            <fieldset disabled className="nx-rds-rds2">
+              <legend>{p("rds2Title")}</legend>
+              <p className="nx-rds-hint">{p("rds2Off")}</p>
+              {RDS2_CARRIERS_KHZ.map((khz) => (
+                <label key={khz} className="nx-check">
+                  <input type="checkbox" checked={false} readOnly />
+                  {khz} kHz
+                </label>
+              ))}
+            </fieldset>
           ) : null}
           {shows("complete") ? (
             <fieldset disabled>

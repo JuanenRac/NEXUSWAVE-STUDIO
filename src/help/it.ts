@@ -95,7 +95,7 @@ const help: HelpText = {
       "Con «{tx.sendOn}» spento (di fabbrica) nulla raggiunge il nodo, e «{tx.muteOn}» lo tiene a 0 W. Guasto, interblocco e silenziamento precedono l’orario e il motivo è mostrato. Solo un amministratore o un tecnico può salvare. La RF non si accende mai. Un nodo senza rapporti da 3 minuti non trattiene più nulla e l’orario riprende da solo. Una potenza sopra il massimo del nodo viene limitata a quel valore, con un avviso.",
     ],
     rds: [
-      "Il profilo (Base, Intermedio, Avanzato, Completo) sceglie cosa mostrare ed è ricordato per ogni persona in questo browser. Da Avanzato, il server gestisce i testi dal vivo di un nodo: nomi e RadioText a turno, fonti dati, fasce orarie e messaggi a orario, ognuno con il proprio interruttore, tutto spento finché non lo attivi.",
+      "Il profilo (Base, Intermedio, Avanzato, Completo, RDS2) sceglie cosa mostrare ed è ricordato per ogni persona in questo browser. Da Avanzato, il server gestisce i testi dal vivo di un nodo: nomi e RadioText a turno, fonti dati, fasce orarie e messaggi a orario, ognuno con il proprio interruttore, tutto spento finché non lo attivi. RDS2 mostra ciò che mostra Completo e la parte RDS2, spenta; non accende nulla.",
       "L'editor lavora in questo browser e non richiede l'accesso per modificare. «{rds.open}» legge un file .rds e «{rds.save}» scarica le impostazioni come station-PI.rds.",
       "Contiene il codice PI (quattro cifre esadecimali), il nome del programma (fino a 8 caratteri, fisso o scorrevole), RadioText (fino a 64), il tipo di programma, gli indicatori di traffico e altri, le frequenze alternative, l'ora e fino a 8 altre reti (EON).",
       "Il codice lingua si sceglie dall'elenco di ETSI TS 101 756, con ricerca per nome o codice.",
