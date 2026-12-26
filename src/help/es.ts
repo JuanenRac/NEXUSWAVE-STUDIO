@@ -39,6 +39,10 @@ const help: HelpText = {
       "Este apartado solo muestra. Aquí no se ajusta nada.",
       "Los vúmetros muestran el pico y el RMS de la entrada, y la desviación, el piloto y el RDS de la señal compuesta, cuando el nodo los envía: zonas verde, ámbar y roja y el pico retenido. Un nodo sin lecturas lo dice, y los valores calculados van marcados como simulados.",
     ],
+    network: [
+      "Las lecturas de red de los nodos que reproducen audio de la red: el error respecto al tiempo común de reproducción y, con dos caminos, cuál trae paquetes, los que ha perdido cada uno y la diferencia entre ambos. Una cifra que falta no se aplica.",
+      "\"{net.alarm}\" levanta un aviso en las alarmas mientras un camino calla. El audio sigue por el otro.",
+    ],
     redundancy: [
       "Muestra qué rama está elegida, principal o de reserva, si la elección es automática o a mano, el último cambio y el estado de cada rama con sus motivos.",
       "Un operador, técnico o administrador con sesión iniciada tiene «{ops.useMain}» y «{ops.useBackup}». «{ops.release}» aparece mientras hay una rama elegida a mano, y «{ops.unlock}» mientras la cadena está bloqueada.",
@@ -121,6 +125,11 @@ const help: HelpText = {
       "Dos interruptores, apagados de fábrica, que solo cambia un administrador: \"{pair.pairing}\" y \"{pair.discovery}\". Ninguno da acceso a nadie: la persona sigue iniciando sesión.",
       "\"{pair.make}\" enseña un QR que vale una vez, durante cinco minutos. Lleva la dirección, la huella del certificado y un código de un solo uso; ni contraseña ni token. En la app, elige escanear el código en la pantalla de inicio de sesión.",
       "Con el descubrimiento encendido la app puede listar los servidores de la red local. Una respuesta en la red no prueba quién la envió: compara la huella que enseña la app con \"{pair.fingerprint}\" de aquí antes de usarla.",
+    ],
+    notices: [
+      "Los informes programados del servicio de monitorización pueden llegar por correo y Telegram. Solo un administrador configura los canales, y ambos vienen apagados de fábrica.",
+      "La contraseña y el token del bot se escriben aquí y no vuelven a mostrarse. Al cambiar el servidor de correo, el puerto, la protección o el usuario, escribe de nuevo la contraseña.",
+      "\"{note.test}\" envía un mensaje corto con los ajustes guardados.",
     ],
     system: [
       "Para un administrador o técnico con sesión iniciada, o con el token de administrador.",

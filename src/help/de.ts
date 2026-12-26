@@ -39,6 +39,10 @@ const help: HelpText = {
       "Dieser Abschnitt zeigt nur an. Hier wird nichts eingestellt.",
       "Die Pegelanzeigen zeigen Spitze und Effektivwert des Eingangs sowie Hub, Pilotton und RDS des Multiplexsignals, wenn der Knoten sie meldet: grüne, gelbe und rote Bereiche und gehaltene Spitze. Ein Knoten ohne Messwerte sagt das, und berechnete Werte sind als simuliert gekennzeichnet.",
     ],
+    network: [
+      "Die Netzwerkwerte der Knoten, die Ton aus dem Netz wiedergeben: die Abweichung von der gemeinsamen Wiedergabezeit und bei zwei Pfaden, welcher Pakete bringt, welche jedem fehlen und die Differenz. Ein fehlender Wert gilt nicht.",
+      "\"{net.alarm}\" erzeugt eine Warnung in den Alarmen, solange ein Pfad stumm ist. Der Ton läuft über den anderen weiter.",
+    ],
     redundancy: [
       "Zeigt, welcher Zweig gewählt ist, Haupt oder Reserve, ob die Wahl automatisch oder von Hand ist, die letzte Umschaltung und den Zustand jedes Zweigs mit Gründen.",
       "Angemeldete Bediener, Techniker und Administratoren haben „{ops.useMain}“ und „{ops.useBackup}“. „{ops.release}“ erscheint, solange ein Zweig von Hand gewählt ist, „{ops.unlock}“, solange die Kette gesperrt ist.",
@@ -121,6 +125,11 @@ const help: HelpText = {
       "Zwei Schalter, ab Werk aus, die nur ein Administrator ändert: \"{pair.pairing}\" und \"{pair.discovery}\". Keiner gibt jemandem Zugriff: Die Person meldet sich weiterhin an.",
       "\"{pair.make}\" zeigt einen QR-Code, der einmal und fünf Minuten lang gilt. Er enthält die Adresse, den Fingerabdruck des Zertifikats und einen Einmalcode; kein Kennwort und kein Token. In der App auf dem Anmeldebildschirm das Scannen wählen.",
       "Solange die Suche an ist, kann die App die Server im lokalen Netz auflisten. Eine Antwort im Netz beweist nicht, wer sie gesendet hat: Vergleichen Sie vor der Nutzung den Fingerabdruck in der App mit \"{pair.fingerprint}\" hier.",
+    ],
+    notices: [
+      "Die geplanten Berichte des Überwachungsdienstes können per E-Mail und Telegram ankommen. Nur ein Administrator richtet die Kanäle ein; beide sind ab Werk aus.",
+      "Passwort und Bot-Token werden hier eingegeben und nie wieder angezeigt. Wenn sich Mailserver, Port, Schutz oder Benutzer ändern, das Passwort erneut eingeben.",
+      "\"{note.test}\" sendet eine kurze Nachricht mit den gespeicherten Einstellungen.",
     ],
     system: [
       "Für angemeldete Administratoren und Techniker oder mit dem Administrator-Token.",

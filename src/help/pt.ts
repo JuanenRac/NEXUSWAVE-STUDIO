@@ -39,6 +39,10 @@ const help: HelpText = {
       "Esta secção apenas mostra. Aqui nada se ajusta.",
       "Os medidores de nível mostram o pico e o RMS da entrada, e o desvio, o piloto e o RDS do sinal composto, quando o nó os envia: zonas verde, âmbar e vermelha e pico retido. Um nó sem leituras diz isso, e os valores calculados são marcados como simulados.",
     ],
+    network: [
+      "As leituras de rede dos nós que reproduzem áudio da rede: o erro face ao tempo comum de reprodução e, com dois caminhos, qual traz pacotes, os que faltaram em cada um e a diferença entre ambos. Um valor em falta não se aplica.",
+      "\"{net.alarm}\" levanta um aviso nos alarmes enquanto um caminho está sem dados. O áudio continua pelo outro.",
+    ],
     redundancy: [
       "Mostra qual o ramo escolhido, principal ou de reserva, se a escolha é automática ou manual, a última comutação e o estado de cada ramo com os motivos.",
       "Um operador, técnico ou administrador com sessão iniciada tem «{ops.useMain}» e «{ops.useBackup}». «{ops.release}» aparece enquanto houver um ramo escolhido à mão, e «{ops.unlock}» enquanto a cadeia estiver bloqueada.",
@@ -121,6 +125,11 @@ const help: HelpText = {
       "Dois interruptores, desligados de fábrica, que só um administrador altera: \"{pair.pairing}\" e \"{pair.discovery}\". Nenhum dá acesso a alguém: a pessoa continua a iniciar sessão.",
       "\"{pair.make}\" mostra um QR que serve uma vez, durante cinco minutos. Contém o endereço, a impressão digital do certificado e um código de utilização única; nem palavra-passe nem token. Na aplicação, escolha ler o código no ecrã de início de sessão.",
       "Com a descoberta ligada, a aplicação pode listar os servidores da rede local. Uma resposta na rede não prova quem a enviou: compare a impressão digital mostrada pela aplicação com \"{pair.fingerprint}\" aqui antes de a usar.",
+    ],
+    notices: [
+      "Os relatórios programados do serviço de monitorização podem chegar por e-mail e Telegram. Só um administrador configura os canais, e ambos vêm desligados de fábrica.",
+      "A palavra-passe e o token do bot escrevem-se aqui e não voltam a ser mostrados. Ao mudar o servidor de correio, a porta, a proteção ou o utilizador, escreva de novo a palavra-passe.",
+      "\"{note.test}\" envia uma mensagem curta com as definições guardadas.",
     ],
     system: [
       "Para um administrador ou técnico com sessão iniciada, ou com o token de administrador.",

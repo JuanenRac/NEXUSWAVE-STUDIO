@@ -12,6 +12,8 @@ import { RETENTION_TEXTS } from "../views/retentionText";
 import { HISTORY_TEXTS } from "../views/historyText";
 import { NAV_TEXTS } from "../views/navText";
 import { OPERATION_TEXTS } from "../views/operationText";
+import { NETWORK_TEXTS } from "../views/networkText";
+import { NOTICE_TEXTS } from "../views/noticeText";
 import { PAIRING_TEXTS } from "../views/pairingText";
 import { powerTexts } from "../views/powerText";
 import { silenceTexts } from "../views/silenceText";
@@ -46,6 +48,8 @@ function fill(language: Language, text: string): string {
     air: EMISSION_TEXTS[language],
     keep: RETENTION_TEXTS[language],
     pair: PAIRING_TEXTS[language],
+    net: NETWORK_TEXTS[language],
+    note: NOTICE_TEXTS[language],
     power: powerTexts(language),
     tx: transmitterTexts(language),
     quiet: silenceTexts(language),
@@ -84,6 +88,8 @@ const TITLES: Record<Exclude<Topic, "start">, string> = {
   accounts: "{acc.accounts}",
   updates: "{t.updates}",
   pairing: "{pair.title}",
+  network: "{net.title}",
+  notices: "{note.title}",
   system: "{sys.system}",
   help: "{sys.help}",
 };

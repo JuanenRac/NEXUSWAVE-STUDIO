@@ -33,7 +33,7 @@ export function cleanToken(value: string): string | null {
   return /^[\x21-\x7e]+$/.test(token) ? token : null;
 }
 
-function readRequest(token: string | null): RequestInit {
+export function readRequest(token: string | null): RequestInit {
   const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
   return token === null ? { signal } : { signal, headers: { authorization: `Bearer ${token}` } };
 }

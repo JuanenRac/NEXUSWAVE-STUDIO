@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Network paths: a panel with the playout time error and the two paths of each node (packets missed, difference), a warning while a path is silent and its switch; the history names the six readings.
+- Reports by e-mail and Telegram: an administrator sets up the two channels of the server, both off from the factory, and sends a test; the password and the token have the eye and are never shown again.
+- The alarms of the scheduled reports (`report_attention`, `report_failed`) and of one network path down have their title and action in the eight languages.
 - Every password and token field has an eye that shows what is typed and hides it again; a test stops a secret field without one.
 - RDS language identification code: chosen among all the codes of ETSI TS 101 756, with a search by name or code, instead of typed in hexadecimal. The languages of the screen stay eight.
 - Screenshots of the README taken again from the current console: the sign-in screen, the new frame and level meters, emission, transmitter, system and help. All values in them are simulated.

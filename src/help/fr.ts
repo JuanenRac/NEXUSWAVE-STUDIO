@@ -39,6 +39,10 @@ const help: HelpText = {
       "Cette section ne fait qu'afficher. Rien ne s'y règle.",
       "Les vumètres montrent la crête et la valeur efficace de l'entrée, ainsi que l'excursion, le pilote et le RDS du signal composite, quand le nœud les envoie : zones verte, orange et rouge et crête maintenue. Un nœud sans lecture le dit, et les valeurs calculées sont marquées comme simulées.",
     ],
+    network: [
+      "Les mesures réseau des nœuds qui lisent l'audio du réseau : l'écart avec l'instant commun de restitution et, avec deux chemins, lequel apporte des paquets, ceux manqués sur chacun et l'écart entre eux. Un chiffre absent ne s'applique pas.",
+      "\"{net.alarm}\" signale une alerte dans les alarmes tant qu'un chemin est muet. L'audio continue par l'autre.",
+    ],
     redundancy: [
       "Montre la branche choisie, principale ou de secours, si le choix est automatique ou manuel, la dernière bascule et l'état de chaque branche avec ses raisons.",
       "Un opérateur, technicien ou administrateur connecté dispose de « {ops.useMain} » et « {ops.useBackup} ». « {ops.release} » apparaît tant qu'une branche est choisie à la main, et « {ops.unlock} » tant que la chaîne est verrouillée.",
@@ -121,6 +125,11 @@ const help: HelpText = {
       "Deux interrupteurs, désactivés d'usine, que seul un administrateur change : \"{pair.pairing}\" et \"{pair.discovery}\". Aucun ne donne accès à qui que ce soit : la personne se connecte toujours.",
       "\"{pair.make}\" affiche un code QR qui sert une fois, pendant cinq minutes. Il contient l'adresse, l'empreinte du certificat et un code à usage unique ; ni mot de passe ni jeton. Dans l'application, choisissez de scanner le code sur l'écran de connexion.",
       "Tant que la découverte est active, l'application peut lister les serveurs du réseau local. Une réponse sur un réseau ne prouve pas qui l'a envoyée : comparez l'empreinte affichée dans l'application avec \"{pair.fingerprint}\" ici avant de l'utiliser.",
+    ],
+    notices: [
+      "Les rapports programmés du service de supervision peuvent arriver par e-mail et Telegram. Seul un administrateur règle les canaux, et les deux sont désactivés d'usine.",
+      "Le mot de passe et le jeton du bot sont saisis ici et ne sont plus jamais affichés. Si le serveur de messagerie, le port, la protection ou l'utilisateur change, saisissez de nouveau le mot de passe.",
+      "\"{note.test}\" envoie un court message avec les réglages enregistrés.",
     ],
     system: [
       "Pour un administrateur ou technicien connecté, ou avec le jeton d'administrateur.",
