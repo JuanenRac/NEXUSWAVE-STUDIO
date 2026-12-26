@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.9] - Network and notice panels and clearer pages
+
 - Alarms: the console asks the server for the messages of the nodes in the language of the screen, and takes its title and action for a code the catalogue does not have yet (emergency warning, network audio stopped, network path A or B).
 - Alarms: an administrator or technician chooses the language of the alarm messages on screens and apps that choose none; "as the nodes write them" from the factory. Eight languages.
 - Overview: the nodes are cards with their state, when each was last heard, its last message and its active alarms; the ones that are offline or in alarm come first.
