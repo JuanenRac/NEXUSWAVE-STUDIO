@@ -225,3 +225,24 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-secret > input { flex: 1; min-width: 0; padding-right: 2.75rem; }
 .nx-secret > button.nx-secret-eye { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); display: inline-flex; width: auto; min-width: 0; min-height: 0; margin: 0; padding: 0.3rem 0.45rem; border: 0; background: transparent; box-shadow: none; color: var(--nx-muted); }
 .nx-secret > button.nx-secret-eye:hover, .nx-secret > button.nx-secret-eye[aria-pressed="true"] { color: var(--nx-text); }
+
+/* Cards of the nodes, legs of the main and backup chain, groups of readings and the figures of the server. */
+.nx-panel ul.nx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.nx-panel li.nx-card { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; min-width: 0; padding: 0.65rem 0.8rem; background: var(--nx-bg); border: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); border-left: 3px solid var(--nx-ok); border-radius: 10px; }
+.nx-panel li.nx-card[data-state="warn"] { border-left: 6px double var(--nx-warn); }
+.nx-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; }
+.nx-card-name { font-weight: 700; overflow-wrap: anywhere; }
+.nx-card dl { margin: 0; font-size: 0.86rem; }
+.nx-card-note { margin: 0; font-size: 0.82rem; color: var(--nx-muted); }
+.nx-legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.nx-leg { min-width: 0; padding: 0.55rem 0.75rem; border: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); border-left: 3px solid var(--nx-line); border-radius: 10px; }
+.nx-leg[data-active] { border-color: var(--nx-accent); box-shadow: inset 0 0 0 1px var(--nx-accent); }
+.nx-leg[data-health="ok"] { border-left-color: var(--nx-ok); }
+.nx-leg[data-health="degraded"] { border-left: 6px dashed var(--nx-warn); }
+.nx-leg[data-health="failed"] { border-left: 8px double var(--nx-error); }
+.nx-leg h4 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; margin: 0 0 0.3rem; }
+.nx-leg p { margin: 0; }
+.nx-leg ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.nx-panel .nx-leg li { border: 0; padding: 0.05rem 0; }
+.nx-group { margin: 0.7rem 0 0.35rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nx-muted); }
+.nx-system meter { width: 100%; height: 0.6rem; }

@@ -10,7 +10,8 @@ import { SYSTEM_TEXTS } from "./systemText";
 
 export function About({ language }: { language: Language }) {
   const texts = SYSTEM_TEXTS[language];
-  const [open, setOpen] = useState(false);
+  // The area is the help itself: it is open on arrival and can be closed.
+  const [open, setOpen] = useState(true);
   const [query, setQuery] = useState("");
   const help = HELP_TEXTS[language];
   const searching = query.trim() !== "";

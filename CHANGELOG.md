@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Overview: the nodes are cards with their state, when each was last heard, its last message and its active alarms; the ones that are offline or in alarm come first.
+- Main and backup chain: the two legs side by side with the one in use marked and the health of each; reasons are said in the eight languages instead of as codes, also in the chain history.
+- Audio chain: the readings of each node are grouped in audio, network and RDS, with lost packets and an acting limiter standing out.
+- System: the panel is open on arrival for who may read it; the figures are tiles with the part of memory and disk used and a warm board marked, and the log is filtered by level and words.
+- Alarm history: filtered by node and severity, all of it reachable and downloaded as CSV; the older form of the simulated mark is read too.
+- Help and about is open when its area is chosen.
+- Live RDS: the station language is chosen by its own name among 26, the main European ones included (with a server that offers them).
 - Network paths: a panel with the playout time error and the two paths of each node (packets missed, difference), a warning while a path is silent and its switch; the history names the six readings.
 - Reports by e-mail and Telegram: an administrator sets up the two channels of the server, both off from the factory, and sends a test; the password and the token have the eye and are never shown again.
 - The alarms of the scheduled reports (`report_attention`, `report_failed`) and of one network path down have their title and action in the eight languages.

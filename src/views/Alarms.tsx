@@ -11,10 +11,8 @@ import { STATE_TEXT, type LoadState } from "../loadState";
 import { AlarmList } from "../ui/components/AlarmList";
 import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
-import { duration, lastedMs, readingOf } from "./alarmFormat";
-
-const KIND_TEXT = { raised: "alarmRaised", acknowledged: "alarmAcknowledged", cleared: "alarmCleared" } as const;
-export const HISTORY_SHOWN = 20;
+import { readingOf } from "./alarmFormat";
+import { AlarmHistory } from "./AlarmHistory";
 
 interface Props {
   alarms: AlarmsData;
@@ -35,10 +33,6 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
     void acknowledgeAlarm(alarm, token).catch(() => setFailed(true));
   };
   const by = (name: string): string => texts.alarmBy.replace("{name}", () => name);
-  const lasted = (index: number): string => {
-    const ms = lastedMs(alarms.history, index);
-    return ms === null ? "" : ` - ${texts.alarmLasted.replace("{time}", () => duration(ms))}`;
-  };
   const shown = alarms.active.map((alarm) => {
     const { title, action } = alarmText(alarm.code, language);
     const { reading, simulated } = readingOf(alarm.message);
@@ -73,20 +67,7 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
           )}
         />
       )}
-      {alarms.history.length === 0 ? null : (
-        <details>
-          <summary>{texts.alarmHistory}</summary>
-          <ul>
-            {alarms.history.slice(0, HISTORY_SHOWN).map((entry, index) => (
-              <li key={index}>
-                {time(entry.at_ms)} - {entry.node_id} - {alarmText(entry.code, language).title} - {texts[KIND_TEXT[entry.kind]]}
-                {entry.actor === undefined ? "" : ` ${by(entry.actor)}`}
-                {lasted(index)}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      {alarms.history.length === 0 ? null : <AlarmHistory history={alarms.history} language={language} texts={texts} />}
     </Panel>
   );
 }

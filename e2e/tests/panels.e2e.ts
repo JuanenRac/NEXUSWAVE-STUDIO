@@ -77,8 +77,7 @@ test("the system panel shows the server and its log, and help says the version",
   await signIn(page);
   await openArea(page, "system");
   const system = page.getByRole("region", { name: "System", exact: true });
-  await system.getByRole("button", { name: "Show", exact: true }).click();
-  // A signed in administrator is not asked for the token.
+  // It is open on arrival for whoever may read it. A signed in administrator is not asked for the token.
   await expect(system.getByLabel("Administrator token")).toHaveCount(0);
   await expect(system.getByText("Server version")).toBeVisible();
   await system.getByRole("button", { name: "Show the log" }).click();
@@ -86,7 +85,6 @@ test("the system panel shows the server and its log, and help says the version",
 
   await openArea(page, "help");
   const help = page.getByRole("region", { name: "Help and about" });
-  await help.getByRole("button", { name: "Show" }).click();
   await expect(help.getByText(/^Studio version: \d/)).toBeVisible();
 
   // The search of the help leaves the topics that have the words, open.

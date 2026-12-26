@@ -1,16 +1,17 @@
 // NEXUSWAVE-STUDIO - how the reading and the duration of an alarm are shown.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
-import type { HistoryEntry } from "../api/alarms";
+import type { HistoryEntry, Severity } from "../api/alarms";
 
-/** NEXUSWAVE-MONITORING ends the message of an alarm of simulated readings with this mark. */
+/** A message of simulated readings ends with this mark (NEXUSWAVE-CORE). Older servers wrote it in round brackets. */
 export const SIMULATED_MARK = "[simulated]";
+const OLD_SIMULATED_MARK = "(simulated)";
 
 /** The reading a message holds, without the mark, and whether it had it. */
 export function readingOf(message: string | undefined): { reading: string; simulated: boolean } {
   const text = (message ?? "").trim();
-  const simulated = text.endsWith(SIMULATED_MARK);
-  return { reading: simulated ? text.slice(0, -SIMULATED_MARK.length).trim() : text, simulated };
+  const mark = [SIMULATED_MARK, OLD_SIMULATED_MARK].find((item) => text.endsWith(item));
+  return { reading: mark === undefined ? text : text.slice(0, -mark.length).trim(), simulated: mark !== undefined };
 }
 
 /** "8 s", "2 min 5 s" or "3 h 20 min": the unit symbols are the same in the eight languages. */
@@ -34,4 +35,28 @@ export function lastedMs(history: readonly HistoryEntry[], index: number): numbe
     if (entry.kind === "raised") began = entry.at_ms;
   }
   return began === null ? null : end.at_ms - began;
+}
+
+/** The entries of the history of one node and severity, with the place each has in the whole list. An empty filter takes all. */
+export function filterHistory(history: readonly HistoryEntry[], node: string, severity: Severity | ""): { entry: HistoryEntry; index: number }[] {
+  return history
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ entry }) => (node === "" || entry.node_id === node) && (severity === "" || entry.severity === severity));
+}
+
+/** A spreadsheet must not take a name that someone wrote for a formula. */
+const cell = (value: string): string => {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+};
+
+/** The history as CSV, with times in UTC and how long each cleared alarm lasted, in seconds. */
+export function historyCsv(history: readonly HistoryEntry[], rows: readonly { entry: HistoryEntry; index: number }[]): string {
+  const lines = ["time_utc,node_id,code,severity,change,by,active_s"];
+  for (const { entry, index } of rows) {
+    const lasted = lastedMs(history, index);
+    lines.push([new Date(entry.at_ms).toISOString(), entry.node_id, entry.code, entry.severity, entry.kind, entry.actor ?? "",
+      lasted === null ? "" : String(Math.round(lasted / 1000))].map(cell).join(","));
+  }
+  return `${lines.join("\r\n")}\r\n`;
 }

@@ -10,24 +10,25 @@ import type { Language } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { duration, megabytes, SYSTEM_TEXTS, systemFailure, type SystemTexts } from "./systemText";
 import { SecretInput } from "./SecretInput";
+import { CONSOLE_TEXTS } from "./consoleText";
+import { saveFile } from "./saveFile";
+import { filterLog, HOT_C, LOG_LEVELS, usedShare, type Share } from "./systemFormat";
+import { Tile } from "./Tile";
 
-/** Hands a text to the browser as a file, without sending it anywhere. */
-function save(name: string, content: string): void {
-  const address = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
-  const link = document.createElement("a");
-  link.href = address;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(address);
-}
+const LOG_TEXT = { info: "logInfo", warn: "logWarn", error: "logError" } as const;
 
-export function System({ language, session }: { language: Language; session: Session | null }) {
+export function System({ active, language, session }: { active: boolean; language: Language; session: Session | null }) {
   const texts = SYSTEM_TEXTS[language];
-  const [open, setOpen] = useState(false);
+  const c = CONSOLE_TEXTS[language];
+  const [chosen, setOpen] = useState<boolean | null>(null);
+  const [level, setLevel] = useState("");
+  const [search, setSearch] = useState("");
   // Memory only, like the other tokens.
   const [typed, setTyped] = useState<string | null>(null);
   const account = session !== null && (session.role === "admin" || session.role === "technician") ? session.token : null;
   const token = account ?? typed;
+  // Whoever may read it sees it on arrival; closing it is remembered while the page lasts.
+  const open = chosen ?? (active && account !== null);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [lines, setLines] = useState<string[] | null>(null);
   const [message, setMessage] = useState<keyof SystemTexts | null>(null);
@@ -75,19 +76,22 @@ export function System({ language, session }: { language: Language; session: Ses
     });
   };
 
-  const rows: [string, string | null][] =
-    summary === null
-      ? []
-      : [
-          [texts.version, summary.version],
-          [texts.uptime, summary.uptimeS === null ? null : duration(summary.uptimeS)],
-          [texts.memory, summary.memoryFree === null || summary.memoryTotal === null ? null : `${megabytes(summary.memoryFree)} / ${megabytes(summary.memoryTotal)}`],
-          [texts.disk, summary.diskFree === null || summary.diskTotal === null ? null : `${megabytes(summary.diskFree)} / ${megabytes(summary.diskTotal)}`],
-          [texts.temperature, summary.temperatureC === null ? null : `${summary.temperatureC.toFixed(1)} °C`],
-          [texts.storage, summary.storage],
-          [texts.mqtt, summary.mqtt],
-          [texts.updates, summary.updates],
-        ];
+  const memory = summary === null ? null : usedShare(summary.memoryTotal, summary.memoryFree);
+  const disk = summary === null ? null : usedShare(summary.diskTotal, summary.diskFree);
+  const amounts = (free: number | null, total: number | null): string => (free === null || total === null ? "\u2014" : `${megabytes(free)} / ${megabytes(total)}`);
+  const used = (label: string, value: string, share: Share | null) => (
+    <div className="nx-tile" data-level={share?.high ? "warn" : undefined}>
+      <span className="nx-tile-name">{label}</span>
+      <span className="nx-tile-value">{value}</span>
+      {share === null ? null : (
+        <>
+          <meter min={0} max={100} high={89} optimum={0} value={share.percent} aria-label={`${label}: ${c.used}`} />
+          <span className="nx-tile-note">{c.used}: {share.percent} %</span>
+        </>
+      )}
+    </div>
+  );
+  const shownLines = lines === null ? null : filterLog(lines, level, search);
 
   return (
     <DisclosurePanel id="system" title={texts.system} open={open} onToggle={() => setOpen(!open)} showText={texts.show} hideText={texts.hide}>
@@ -106,27 +110,41 @@ export function System({ language, session }: { language: Language; session: Ses
               {account === null ? <button type="button" onClick={() => setTyped(null)}>{texts.forget}</button> : null}{" "}
               <button type="button" onClick={load}>{texts.refresh}</button>{" "}
               <button type="button" onClick={() => run(async () => setLines(await api!.logs()))}>{texts.showLogs}</button>{" "}
-              <button type="button" onClick={() => run(async () => save("nexuswave-diagnostics.json", await api!.diagnostics()))}>{texts.diagnostics}</button>{" "}
+              <button type="button" onClick={() => run(async () => saveFile("nexuswave-diagnostics.json", await api!.diagnostics()))}>{texts.diagnostics}</button>{" "}
               {summary?.restart ? <button type="button" onClick={restart}>{texts.restart}</button> : null}
             </p>
           )}
           {message !== null ? <p role="alert">{texts[message]}</p> : null}
-          {rows.length > 0 ? (
-            <ul>
-              {rows.map(([label, value]) => (
-                <li key={label}>
-                  <span>{label}</span> <span>{value ?? "\u2014"}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {summary === null ? null : (
+            <div className="nx-tiles nx-system">
+              <Tile label={texts.version} value={summary.version ?? "\u2014"} />
+              <Tile label={texts.uptime} value={summary.uptimeS === null ? "\u2014" : duration(summary.uptimeS)} />
+              {used(texts.memory, amounts(summary.memoryFree, summary.memoryTotal), memory)}
+              {used(texts.disk, amounts(summary.diskFree, summary.diskTotal), disk)}
+              <Tile label={texts.temperature} value={summary.temperatureC === null ? "\u2014" : `${summary.temperatureC.toFixed(1)} \u00b0C`}
+                level={summary.temperatureC === null ? undefined : summary.temperatureC >= HOT_C ? "warn" : "ok"} />
+              <Tile label={texts.storage} value={summary.storage ?? "\u2014"} />
+              <Tile label={texts.mqtt} value={summary.mqtt ?? "\u2014"} />
+              <Tile label={texts.updates} value={summary.updates ?? "\u2014"} />
+            </div>
+          )}
           {summary !== null && !summary.restart ? <p>{texts.restartOff}</p> : null}
           {token !== null ? <p>{texts.diagnosticsNote}</p> : null}
-          {lines !== null ? (
+          {lines !== null && shownLines !== null ? (
             <>
               <h3>{texts.logs}</h3>
-              <pre className="nx-log" tabIndex={0}>{lines.join("\n")}</pre>
-              <button type="button" onClick={() => save("nexuswave-server.log", `${lines.join("\n")}\n`)}>{texts.saveLogs}</button>
+              <div className="nx-history-filters">
+                <label>
+                  {c.level}
+                  <select value={level} onChange={(event) => setLevel(event.target.value)}>
+                    <option value="">{c.allLevels}</option>
+                    {LOG_LEVELS.map((item) => <option key={item} value={item}>{c[LOG_TEXT[item]]}</option>)}
+                  </select>
+                </label>
+                <label>{c.search} <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+              </div>
+              {shownLines.length === 0 ? <p className="nx-empty">{c.noMatch}</p> : <pre className="nx-log" tabIndex={0}>{shownLines.join("\n")}</pre>}
+              <button type="button" onClick={() => saveFile("nexuswave-server.log", `${lines.join("\n")}\n`)}>{texts.saveLogs}</button>
             </>
           ) : null}
         </>

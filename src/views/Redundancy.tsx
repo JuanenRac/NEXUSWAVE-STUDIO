@@ -11,6 +11,8 @@ import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
 import { EVENT_TEXT, HEALTH_TEXT, LEG_TEXT, LOCK_TEXT, orderFailure } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
+import { CONSOLE_TEXTS } from "./consoleText";
+import { describeReason, reasonText } from "./reasonText";
 
 export const HISTORY_SHOWN = 20;
 
@@ -24,6 +26,7 @@ interface Props {
 
 export function Redundancy({ data, state, session, language, texts }: Props) {
   const t = OPERATION_TEXTS[language];
+  const c = CONSOLE_TEXTS[language];
   const [problem, setProblem] = useState<unknown>(null);
   // An observer reads; the server refuses its orders, so the controls are not offered.
   const operator = session !== null && session.role !== "observer" ? session : null;
@@ -54,16 +57,23 @@ export function Redundancy({ data, state, session, language, texts }: Props) {
             <dd>{time(chain.last_switch_ms)}</dd>
           </>
         )}
-        {chain.legs.map((leg) => (
-          <div key={leg.leg}>
-            <dt>{t.health}: {t[LEG_TEXT[leg.leg]]}</dt>
-            <dd>
-              {t[HEALTH_TEXT[leg.health]]} - {leg.usable ? t.usable : t.notUsable}
-              {leg.reasons.length === 0 ? "" : ` (${leg.reasons.join(", ")})`}
-            </dd>
-          </div>
-        ))}
       </dl>
+      <div className="nx-legs">
+        {chain.legs.map((leg) => (
+          <section key={leg.leg} className="nx-leg" data-health={leg.health} data-active={leg.leg === chain.active || undefined} aria-label={t[LEG_TEXT[leg.leg]]}>
+            <h4>
+              {t[LEG_TEXT[leg.leg]]}
+              {leg.leg === chain.active ? <span className="nx-chip" data-state="ok">{c.inUse}</span> : null}
+            </h4>
+            <p className="nx-leg-health">{t.health}: {t[HEALTH_TEXT[leg.health]]} - {leg.usable ? t.usable : t.notUsable}</p>
+            {leg.reasons.length === 0 ? null : (
+              <ul aria-label={c.reasons}>
+                {leg.reasons.map((reason) => <li key={reason}>{reasonText(reason, language)}</li>)}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
       {operator === null ? null : (
         <p>
           {LEGS.map((leg) => (
@@ -82,7 +92,7 @@ export function Redundancy({ data, state, session, language, texts }: Props) {
             {[...chain.events].reverse().slice(0, HISTORY_SHOWN).map((event) => (
               <li key={event.sequence}>
                 {time(event.time_ms)} - {t[EVENT_TEXT[event.kind]]}
-                {event.leg === undefined ? "" : ` - ${t[LEG_TEXT[event.leg]]}`} - {event.reason}{event.by === undefined ? "" : ` - ${event.by}`}
+                {event.leg === undefined ? "" : ` - ${t[LEG_TEXT[event.leg]]}`} - {describeReason(event.reason, language)}{event.by === undefined ? "" : ` - ${event.by}`}
               </li>
             ))}
           </ul>
