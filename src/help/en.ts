@@ -40,6 +40,10 @@ const help: HelpText = {
       "This section only shows. Nothing is set here.",
       "The level meters show peak and RMS of the input, and deviation, pilot and RDS of the composite, when the node reports them: green, amber and red zones and a held peak. A node without readings says so, and computed values are marked as simulated.",
     ],
+    network: [
+      "The network readings of the nodes that play audio from the network: the error against the common playout time and, with two paths, which one brings packets, the packets each one missed and the difference between them. A missing figure does not apply.",
+      "\"{net.alarm}\" raises a warning in the alarms while a path is silent. The audio goes on by the other one.",
+    ],
     redundancy: [
       "Shows which leg is selected, main or backup, whether the choice is automatic or by hand, the last switch and the health of each leg with its reasons.",
       "A signed in operator, technician or administrator has \"{ops.useMain}\" and \"{ops.useBackup}\". \"{ops.release}\" appears while a leg is chosen by hand, and \"{ops.unlock}\" while the chain is locked.",
@@ -122,6 +126,11 @@ const help: HelpText = {
       "Two switches, off from the factory, changed only by an administrator: \"{pair.pairing}\" and \"{pair.discovery}\". Neither gives anyone access: the person still signs in.",
       "\"{pair.make}\" shows a QR that works once, for five minutes. It holds the address, the certificate fingerprint and a one-use code; no password and no token. In the app, choose to scan the code on the sign-in screen.",
       "While discovery is on the app can list the servers of the local network. An answer on a network proves nothing about who sent it: compare the fingerprint shown in the app with \"{pair.fingerprint}\" here before using it.",
+    ],
+    notices: [
+      "The scheduled reports of the monitoring service can reach e-mail and Telegram. Only an administrator sets the channels up, and both are off from the factory.",
+      "The password and the bot token are written here and never shown again. When the mail server, port, protection or user changes, write the password again.",
+      "\"{note.test}\" sends a short message with the saved settings.",
     ],
     system: [
       "For a signed in administrator or technician, or with the administrator token.",

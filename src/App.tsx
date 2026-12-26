@@ -28,6 +28,8 @@ import { NAV_TEXTS } from "./views/navText";
 import { AreaIcon, areaName, AREAS, GATE_AREAS, Sidebar, type Area } from "./views/Sidebar";
 import { Hero, SignInBrand, StatusBar } from "./views/Frame";
 import { NodeOrders } from "./views/NodeOrders";
+import { Network } from "./views/Network";
+import { Notices } from "./views/Notices";
 import { ThemePicker } from "./theme/ThemePicker";
 import { LanguagePicker } from "./ui/components/LanguagePicker";
 import { Overview } from "./views/Overview";
@@ -223,6 +225,7 @@ export function App() {
         </div>
         <div key="chain" className="nx-area" hidden={area !== "chain"}>
           {gate ? null : <Chain chain={chain} state={chainState} language={language} texts={texts} />}
+          {gate ? null : <Network active={area === "chain"} token={readWith} session={session} language={language} />}
           {gate ? null : <Redundancy data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
         </div>
         <div key="automation" className="nx-area" hidden={area !== "automation"}>
@@ -258,6 +261,7 @@ export function App() {
         <div key="system" className="nx-area" hidden={area !== "system"}>
           {gate ? null : <Retention active={area === "system"} token={readWith} session={session} language={language} texts={texts} />}
           {gate ? null : <Pairing active={area === "system"} session={session} language={language} />}
+          {gate ? null : <Notices active={area === "system"} session={session} language={language} />}
           {gate ? null : <System language={language} session={session} />}
         </div>
         <div key="help" className="nx-area" hidden={area !== "help"}>

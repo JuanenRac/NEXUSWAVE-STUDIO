@@ -39,6 +39,10 @@ const help: HelpText = {
       "Questa sezione mostra soltanto. Qui non si regola nulla.",
       "Gli indicatori di livello mostrano picco e RMS dell'ingresso, e deviazione, pilota e RDS del segnale composito, quando il nodo li invia: zone verde, ambra e rossa e picco mantenuto. Un nodo senza letture lo dice, e i valori calcolati sono segnati come simulati.",
     ],
+    network: [
+      "Le letture di rete dei nodi che riproducono audio dalla rete: l'errore rispetto al tempo comune di riproduzione e, con due percorsi, quale porta pacchetti, quelli mancati su ciascuno e la differenza tra loro. Un valore assente non si applica.",
+      "\"{net.alarm}\" genera un avviso negli allarmi finché un percorso è muto. L'audio continua sull'altro.",
+    ],
     redundancy: [
       "Mostra quale ramo è scelto, principale o di riserva, se la scelta è automatica o manuale, l'ultima commutazione e lo stato di ogni ramo con i motivi.",
       "Un operatore, tecnico o amministratore che ha effettuato l'accesso ha «{ops.useMain}» e «{ops.useBackup}». «{ops.release}» compare mentre un ramo è scelto a mano, e «{ops.unlock}» mentre la catena è bloccata.",
@@ -121,6 +125,11 @@ const help: HelpText = {
       "Due interruttori, spenti di fabbrica, che cambia solo un amministratore: \"{pair.pairing}\" e \"{pair.discovery}\". Nessuno dà accesso a qualcuno: la persona deve comunque accedere.",
       "\"{pair.make}\" mostra un QR che vale una volta, per cinque minuti. Contiene l'indirizzo, l'impronta del certificato e un codice monouso; né password né token. Nell'app, scegli di scansionare il codice nella schermata di accesso.",
       "Con il rilevamento attivo l'app può elencare i server della rete locale. Una risposta in rete non prova chi l'ha inviata: confronta l'impronta mostrata dall'app con \"{pair.fingerprint}\" qui prima di usarla.",
+    ],
+    notices: [
+      "I rapporti programmati del servizio di monitoraggio possono arrivare per e-mail e Telegram. Solo un amministratore configura i canali, ed entrambi sono spenti di fabbrica.",
+      "La password e il token del bot si scrivono qui e non vengono più mostrati. Se cambiano server di posta, porta, protezione o utente, riscrivere la password.",
+      "\"{note.test}\" invia un breve messaggio con le impostazioni salvate.",
     ],
     system: [
       "Per un amministratore o tecnico che ha effettuato l'accesso, o con il token di amministratore.",
