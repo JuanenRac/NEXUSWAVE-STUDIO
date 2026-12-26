@@ -46,7 +46,7 @@ export function NodeMeters({ node, connected, language }: { node: ChainNode; con
         {note === null ? null : <span className="nx-meter-note" role="status">{note}</span>}
       </div>
       <LevelMeter stamp={stamp} decimals={1} silent={input?.silence === true}
-        words={{ noData: t.noData, silence: t.silence, simulated: t.simulated, clip: t.clip }}
+        words={{ noData: t.noData, silence: t.silence, simulated: "", clip: t.clip }}
         channels={[channel(t.left, "L", input?.left), channel(t.right, "R", input?.right)]} />
       {node.meters?.mpx === undefined ? null : (
         <>

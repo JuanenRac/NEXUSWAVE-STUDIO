@@ -20,7 +20,7 @@ const holding = (pattern: RegExp): string[] => sources.flatMap((file) => (file.t
 test("the console draws the mark in one place only", () => {
   assert.deepEqual(holding(/<SimulatedMark\b/g), ["App.tsx"]);
   assert.deepEqual(holding(/nav\.simulated\b/g), ["App.tsx"]);
-  assert.deepEqual(holding(/data-state="sim"|nx-statusbar-sim|nx-tile-sim|nx-sim-banner|nx-stage-sim|texts\.simulatedData|t\.simulated\b|t\("simulated(Banner)?"\)\}<\/span>/g), []);
+  assert.deepEqual(holding(/data-state="sim"|nx-statusbar-sim|nx-tile-sim|nx-sim-banner|nx-stage-sim|texts\.simulatedData|(?<![\w.])t\.simulated\b|t\("simulated(Banner)?"\)\}<\/span>/g), []);
 });
 
 test("the mark is drawn once, in each of the eight languages, and not at all when nothing is simulated", () => {

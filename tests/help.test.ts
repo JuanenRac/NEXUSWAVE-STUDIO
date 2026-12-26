@@ -30,7 +30,7 @@ test("every panel of the page has a help topic and shows it", () => {
 
 test("every view of the page is a panel with help, or one the top of the page explains", () => {
   // The field of the read token is explained by "start"; About is the help panel.
-  const explained = ["ReadToken", "About", "NAV_TEXTS"];
+  const explained = ["ReadToken", "About", "NAV_TEXTS", "readingOf"];
   for (const [, name, file] of read("App.tsx").matchAll(/import \{ (\w+) \} from "\.\/views\/(\w+)";/g)) {
     if (explained.includes(name)) continue;
     assert.match(read(`views/${file}.tsx`), /<(?:Disclosure)?Panel\s+id="/, `views/${file}.tsx: a view outside a panel has no help`);

@@ -1,6 +1,7 @@
 // NEXUSWAVE-STUDIO - updating the server and Studio (administrator).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
+import { useSimulatedSource } from "../simulated";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiError, cleanToken } from "../api/client";
 import { COMPONENTS, signatureHeader, UpdateApi, type Component, type UpdateStatus } from "../api/update";
