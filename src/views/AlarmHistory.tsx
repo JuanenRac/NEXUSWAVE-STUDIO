@@ -6,6 +6,8 @@ import { alarmText } from "../alarms/catalogue";
 import { SEVERITIES, type HistoryEntry, type Severity } from "../api/alarms";
 import type { Language, Texts } from "../locales/index";
 import { Icon } from "../visual/Icon";
+import { Donut } from "../visual/Donut";
+import { Bar } from "../visual/parts";
 import { duration,filterHistory, historyCsv, lastedMs } from "./alarmFormat";
 import { CONSOLE_TEXTS } from "./consoleText";
 import { saveFile } from "./saveFile";
@@ -50,6 +52,24 @@ export function AlarmHistory({ history, language, texts }: { history: readonly H
         <button type="button" disabled={found.length === 0} onClick={() => saveFile("nexuswave-alarm-history.csv", historyCsv(history, found), "text/csv")}>
           {t.downloadHistory}
         </button>
+      </div>
+      <div className="nx-charts-row">
+        <Donut label={t.severity} chosen={severity} onPick={(key) => setSeverity(severity === key ? "" : (key as Severity))}
+          parts={SEVERITIES.map((item) => ({ key: item, label: texts[SEVERITY_TEXT[item]], tone: item === "critical" ? "error" : item === "warning" ? "warn" : "ok", value: filterHistory(history, chosen, item).length }))} />
+        <div className="nx-nodebars" role="group" aria-label={texts.nodes}>
+          {nodes.map((id) => {
+            const count = filterHistory(history, id, severity).length;
+            return (
+              <div key={id}>
+                <button type="button" aria-pressed={chosen === id} onClick={() => setNode(chosen === id ? "" : id)}>
+                  <span>{id}</span>
+                  <Bar share={count / Math.max(1, history.length)} />
+                  <strong>{count}</strong>
+                </button>
+              </div>
+            );
+          })}
+        </div>
       </div>
       {found.length === 0 ? <p className="nx-empty">{t.noMatch}</p> : null}
       <ul className="nx-events">

@@ -6,6 +6,7 @@ import type { Session } from "../api/accounts";
 import { ApiError } from "../api/client";
 import { cleanOrigin, fetchPairing, makePairingCode, pairingText, savePairing, type PairingCode, type PairingSettings } from "../api/pairing";
 import { PanelHelp } from "../help/PanelHelp";
+import { Locked } from "../visual/Locked";
 import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { PAIRING_TEXTS } from "./pairingText";
@@ -84,7 +85,7 @@ export function Pairing({ active, session, language }: { active: boolean; sessio
   return (
     <Panel id="pairing" title={t.title}>
       <PanelHelp topic="pairing" language={language} />
-      {reader === null ? <p>{t.signIn}</p> : problem !== null ? <p role="alert">{t[problem]}</p> : data === null ? <p className="nx-empty">{"\u2026"}</p> : (
+      {reader === null ? <Locked>{t.signIn}</Locked> : problem !== null ? <p role="alert">{t[problem]}</p> : data === null ? <p className="nx-empty">{"\u2026"}</p> : (
         <>
           <p>
             <label>
@@ -101,7 +102,7 @@ export function Pairing({ active, session, language }: { active: boolean; sessio
             <dd data-testid="pairing-fingerprint">{data.cert_fingerprint ?? t.noFingerprint}</dd>
           </dl>
           {data.kept ? null : <p role="note">{t.memoryOnly}</p>}
-          {admin === null ? <p>{t.adminOnly}</p> : data.pairing ? (
+          {admin === null ? <Locked>{t.adminOnly}</Locked> : data.pairing ? (
             <form onSubmit={make}>
               <label>
                 {t.address}

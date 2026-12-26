@@ -5,7 +5,7 @@
 import { useState } from "react";
 import type { Session } from "../api/accounts";
 import {
-  releaseOverride, saveSchedule, selectByHand,
+  DAYS, releaseOverride, saveSchedule, selectByHand,
   type Automation as Data, type Entry, type Event, type Reason, type Schedule,
 } from "../api/automation";
 import { PanelHelp } from "../help/PanelHelp";
@@ -20,6 +20,7 @@ import { Icon } from "../visual/Icon";
 import { Facts } from "../visual/parts";
 import { VISUAL_TEXTS } from "../visual/text";
 import { Week } from "../visual/Week";
+import { DayClock } from "../visual/DayClock";
 
 export const HISTORY_SHOWN = 20;
 
@@ -71,6 +72,9 @@ export function Automation({ data, state, session, language, texts }: Props) {
           { icon: now.reason === "silence" ? "mute" : "info", label: t.reason, value: t[REASON_TEXT[now.reason]], tone: now.reason === "silence" ? "warn" : undefined },
           { icon: "clock", label: t.serverTime, value: `${now.local_time} (${now.time_zone})` },
         ]} />
+        <DayClock label={t.calendar} centre={nameOf(schedule.sources, now.source)} now={/\d\d:\d\d$/.exec(now.local_time)?.[0] ?? null}
+          slots={(week(schedule).find(({ day }) => day === DAYS[(new Date(`${now.local_time.slice(0, 10)}T00:00:00Z`).getUTCDay() + 6) % 7])?.entries ?? [])
+            .map((entry) => ({ from: entry.start, to: entry.end, key: nameOf(schedule.sources, entry.source), text: line(entry, schedule) }))} />
         {operator === null ? null : (
           <fieldset>
             <legend>{t.override}</legend>

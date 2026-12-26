@@ -10,6 +10,8 @@ import { DisclosurePanel } from "../ui/components/Panel";
 import { ACCOUNT_TEXTS, accountFailure, type AccountText } from "./accountText";
 import { QrCode } from "./QrCode";
 import { SecretInput } from "./SecretInput";
+import { Donut } from "../visual/Donut";
+import { Icon } from "../visual/Icon";
 
 interface Props {
   language: Language;
@@ -126,7 +128,7 @@ export function Accounts({ language, session, onSession, required = false }: Pro
 
   const password = (name: string, label: string) => (
     <label>
-      {label} <SecretInput name={name} autoComplete="off" required minLength={PASSWORD_MIN} />
+      {label} <SecretInput name={name} autoComplete="off" required minLength={PASSWORD_MIN} meter={PASSWORD_MIN} />
     </label>
   );
   const roleSelect = (value: Role, change?: (role: Role) => void) => (
@@ -238,10 +240,16 @@ export function Accounts({ language, session, onSession, required = false }: Pro
             <>
               <h3>{t.users}</h3>
               <button type="button" disabled={busy} onClick={() => void run(reload)}>{t.refresh}</button>
+              {accounts === null || accounts.length === 0 ? null : (
+                <Donut label={t.role} parts={ROLES.map((role, index) => ({ key: role, label: t[role], colour: index, value: accounts.filter((account) => account.role === role).length }))} />
+              )}
               <ul>
                 {(accounts ?? []).map((account) => (
                   <li key={account.name}>
-                    <span>{account.name}{account.totp ? ` (${t.secondFactor})` : ""}</span>
+                    <span className="nx-account-name">
+                      <span className="nx-account-badge" data-colour={ROLES.indexOf(account.role)}><Icon name={account.totp ? "shield" : "user"} size={20} /></span>
+                      {account.name}{account.totp ? ` (${t.secondFactor})` : ""}
+                    </span>
                     <span>
                       {roleSelect(account.role, (role) => act(() => api.change(account.name, { role })))}{" "}
                       {account.totp ? <button type="button" disabled={busy} onClick={() => act(() => api.change(account.name, { reset_2fa: true }))}>{t.resetSecondFactor}</button> : null}{" "}

@@ -13,6 +13,7 @@ import { DisclosurePanel } from "../ui/components/Panel";
 import { codeText, failureText } from "./updateText";
 import { SecretInput } from "./SecretInput";
 import { Icon } from "../visual/Icon";
+import { Steps } from "../visual/Steps";
 
 export function Updates({ language, texts, session }: { language: Language; texts: Texts; session: Session | null }) {
   const [open, setOpen] = useState(false);
@@ -120,6 +121,12 @@ export function Updates({ language, texts, session }: { language: Language; text
       {!open ? null : (
         <>
           <PanelHelp topic="updates" language={language} />
+          {status?.enabled ? (
+            <Steps steps={([["update", texts.upCheck], ["shield", texts.upUpload], ["power", texts.upInstall]] as const).map(([icon, label], index) => {
+              const at = job?.state === "done" ? 3 : job !== null || status.plan !== null ? 2 : 0;
+              return { icon, label, state: job !== null && job.state !== "running" && job.state !== "done" && index === 2 ? "error" : index < at ? "done" : index === at ? "now" : "todo" };
+            })} />
+          ) : null}
           {token === null ? (
             <form onSubmit={useToken} autoComplete="off">
               <label>

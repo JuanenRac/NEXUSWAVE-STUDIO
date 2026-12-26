@@ -19,6 +19,9 @@ import { Tile } from "./Tile";
 import type { IconName } from "../visual/Icon";
 import { ratio } from "../visual/model";
 import { Lamp, Ring } from "../visual/parts";
+import { FmDial } from "../visual/FmDial";
+import { Locked } from "../visual/Locked";
+import { NodePick } from "../visual/NodePick";
 import type { Power } from "../usePower";
 import { useSimulatedSource } from "../simulated";
 
@@ -138,6 +141,7 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
     return (
       <>
         {report.stale ? <p role="alert">{t("stale")}</p> : null}
+        <FmDial label={t("frequency")} needle={figures.frequency_mhz} />
         <div className="nx-rings">
           <Ring share={ratio(report.power_w, report.max_w)} value={inWatts(report.power_w)} label={t("output")} tone={report.fault ? "error" : "ok"} />
           <Ring share={ratio(report.setpoint_w, report.max_w)} value={inWatts(report.setpoint_w)} label={t("setpoint")} />
@@ -175,6 +179,7 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
     <Panel id="transmitter" title={t("title")}>
       <PanelHelp topic="transmitter" language={language} />
       <p role="note">{t("noRf")}</p>
+      <NodePick nodes={nodes} value={node} onChange={power.choose} />
       <label className="nx-node-choice">
         {t("title")}
         <select value={node} onChange={(event) => power.choose(event.target.value)}>
@@ -195,7 +200,7 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
         <p>{t("setupAfter")}</p>
         {commands(AFTER)}
       </details>
-      {status === null || !canOrder(status) ? null : editor === null ? <p>{t("signIn")}</p> : (
+      {status === null || !canOrder(status) ? null : editor === null ? <Locked>{t("signIn")}</Locked> : (
         <fieldset data-danger="true">
           <legend>{t("byHand")}</legend>
           {timetable ? <p role="note">{t("byTimetable")}</p> : null}
