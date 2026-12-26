@@ -80,6 +80,7 @@ const help: HelpText = {
     ],
     warnings: [
       "Every alarm and test the server sent: kind, node, start, end, who, and how it ended. The log says what the server sent and what the node refused, not what is on air.",
+      "A warning started at the node (its panel or another program) is listed too, with \"the node itself\" as who started it; it ends when the node clears its alarm.",
     ],
     retention: [
       "How long the server keeps the readings shown under \"{history.title}\". It starts at 24 hours. A technician or administrator can change it, up to what fits in the free disk space and the memory of the server.",

@@ -39,6 +39,8 @@ export function WarningLog({ active, token, language, texts }: { active: boolean
   }, [active, token, language]);
 
   const moment = (ms: number): string => new Date(ms).toLocaleString(language);
+  // A warning held by a node has the node as its author.
+  const who = (warning: Warning, name: string): string => (name === warning.node_id ? t("atNode") : name);
   return (
     <Panel id="warnings" title={t("logTitle")}>
       <PanelHelp topic="warnings" language={language} />
@@ -58,8 +60,8 @@ export function WarningLog({ active, token, language, texts }: { active: boolean
                   <td>{warning.node_id}</td>
                   <td>{moment(warning.start_ms)}</td>
                   <td>{warning.end_ms === undefined ? <strong>{t("ongoing")}</strong> : moment(warning.end_ms)}</td>
-                  <td>{warning.by}</td>
-                  <td>{warning.end_reason === undefined ? "" : `${t(warning.end_reason)}${warning.ended_by === undefined ? "" : ` (${warning.ended_by})`}`}</td>
+                  <td>{who(warning, warning.by)}</td>
+                  <td>{warning.end_reason === undefined ? "" : `${t(warning.end_reason)}${warning.ended_by === undefined ? "" : ` (${who(warning, warning.ended_by)})`}`}</td>
                 </tr>
               ))}
             </tbody>

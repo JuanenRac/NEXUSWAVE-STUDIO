@@ -65,6 +65,7 @@ const T = {
   ongoing: ["On", "Activa", "Aktiv", "Active", "Attivo", "実行中", "进行中", "Ativo"],
   simulated: ["Simulated", "Simulado", "Simuliert", "Simulé", "Simulato", "シミュレーション", "模拟", "Simulado"],
   node: ["Node", "Nodo", "Knoten", "Nœud", "Nodo", "ノード", "节点", "Nó"],
+  atNode: ["the node itself", "el propio nodo", "der Knoten selbst", "le nœud lui-même", "il nodo stesso", "ノード自体", "节点本身", "o próprio nó"],
 } satisfies Record<string, Row>;
 
 export type AlertTextKey = keyof typeof T;

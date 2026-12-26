@@ -79,6 +79,7 @@ const help: HelpText = {
     ],
     warnings: [
       "Chaque alerte et test envoyé par le serveur : type, nœud, début, fin, qui et comment il s’est terminé. Le journal dit ce que le serveur a envoyé et ce que le nœud a refusé, pas ce qui est à l’antenne.",
+      "Une alerte lancée sur le nœud (son panneau ou un autre programme) figure aussi, avec « le nœud lui-même » comme auteur ; elle se termine quand le nœud lève son alarme.",
     ],
     retention: [
       "Combien de temps le serveur conserve les mesures affichées dans « {history.title} ». 24 heures au départ. Un technicien ou administrateur peut le changer, dans la limite de l'espace disque libre et de la mémoire du serveur.",
