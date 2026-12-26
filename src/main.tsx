@@ -10,9 +10,12 @@ import "./design.css";
 import "./shell.css";
 import "./instruments/instruments.css";
 import "./visual/visual.css";
+import "./visual/rich.css";
+import { Splash } from "./visual/Splash";
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>
+    <Splash />
     <App />
   </StrictMode>,
 );

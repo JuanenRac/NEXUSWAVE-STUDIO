@@ -9,6 +9,7 @@ import { ApiError } from "../api/client";
 import { fetchEmission, type EmissionLog } from "../api/emission";
 import { refreshInterval } from "../config";
 import { PanelHelp } from "../help/PanelHelp";
+import { Locked } from "../visual/Locked";
 import type { Language, Texts } from "../locales/index";
 import { failureState, STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
@@ -24,6 +25,9 @@ import { Icon, type IconName } from "../visual/Icon";
 import { Cards, Strip } from "../visual/Periods";
 import { VISUAL_TEXTS } from "../visual/text";
 import { useSimulatedSource } from "../simulated";
+import { Donut } from "../visual/Donut";
+import { SourceSwitch } from "../visual/SourceSwitch";
+import { paletteOf, segments, shares } from "../visual/model";
 
 export const SPANS = [
   { id: "1h", label: "1 h", ms: 3_600_000 },
@@ -160,6 +164,7 @@ export function Emission({ automation, state, active, token, session, language, 
         {now === null || schedule === null ? (state === "ready" ? <p className="nx-empty">{auto.off}</p> : null) : (
           <>
             <p role="note">{auto.selectionOnly}</p>
+            <SourceSwitch label={t.onAir} sources={schedule.sources} on={now.source} reserve={schedule.silence.fallback_source} armed={schedule.silence.enabled} />
             <div className="nx-tiles">
               {tile("tx", t.onAir, nameOf(schedule.sources, now.source), open === undefined ? undefined : `${t.since} ${moment(open.start_ms)}`,
                 now.reason === "silence" ? "warn" : "ok")}
@@ -167,7 +172,7 @@ export function Emission({ automation, state, active, token, session, language, 
               {tile("info", auto.reason, auto[REASON_TEXT[now.reason]])}
               {tile("mute", t.switchState, schedule.silence.enabled ? t.switchOn : t.switchOff, `${auto.fallback}: ${nameOf(schedule.sources, schedule.silence.fallback_source)}`)}
             </div>
-            {editor === null ? <p>{t.signIn}</p> : <SilenceForm schedule={schedule} token={editor.token} t={t} auto={auto} />}
+            {editor === null ? <Locked>{t.signIn}</Locked> : <SilenceForm schedule={schedule} token={editor.token} t={t} auto={auto} />}
           </>
         )}
       </Panel>
@@ -188,6 +193,8 @@ export function Emission({ automation, state, active, token, session, language, 
               <>
               <Strip label={t.log} shareLabel={v.share} items={log.entries} from={from(log.entries)} to={Date.now()}
                 name={(entry) => entry.source_name} describe={(entry) => `${moment(entry.start_ms)} - ${entry.source_name} / ${entry.profile_name}`} />
+              <Donut label={v.share} centre="%" parts={shares(segments(log.entries, from(log.entries), Date.now()), (entry) => entry.source_name)
+                .map((share) => ({ key: share.name, label: share.name, value: share.percent, colour: paletteOf(share.name) }))} />
               <Cards label={v.listView} more={CONSOLE_TEXTS[language].showMore} items={log.entries} render={(entry) => (
                 <li key={entry.sequence} className="nx-event" data-tone={entry.reason === "silence" ? "warn" : entry.end_ms === undefined ? "ok" : undefined}>
                   <Icon name={entry.reason === "silence" ? "mute" : entry.reason === "manual" ? "user" : entry.reason === "schedule" ? "calendar" : "source"} size={22} />

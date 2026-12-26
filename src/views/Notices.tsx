@@ -6,6 +6,7 @@ import type { Session } from "../api/accounts";
 import { ApiError } from "../api/client";
 import { entries, fetchNotices, saveNotices, SECURITY, testNotice, type Channel, type Notices as Data } from "../api/notices";
 import { PanelHelp } from "../help/PanelHelp";
+import { Locked } from "../visual/Locked";
 import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { NOTICE_TEXTS, type NoticeTexts } from "./noticeText";
@@ -83,9 +84,10 @@ export function Notices({ active, session, language }: { active: boolean; sessio
   return (
     <Panel id="notices" title={t.title}>
       <PanelHelp topic="notices" language={language} />
-      {token === null ? <p>{t.signIn}</p> : problem !== null ? <p role="alert">{t[problem]}</p> : data === null ? <p className="nx-empty">{"\u2026"}</p> : (
+      {token === null ? <Locked>{t.signIn}</Locked> : problem !== null ? <p role="alert">{t[problem]}</p> : data === null ? <p className="nx-empty">{"\u2026"}</p> : (
         <>
           {data.kept ? null : <p role="note">{t.memoryOnly}</p>}
+          <div className="nx-channels">
           <form onSubmit={save("email", "password")}>
             <fieldset>
               <legend><Icon name="mail" />{t.email}</legend>
@@ -116,6 +118,7 @@ export function Notices({ active, session, language }: { active: boolean; sessio
               {foot("telegram")}
             </fieldset>
           </form>
+          </div>
         </>
       )}
     </Panel>

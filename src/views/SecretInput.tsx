@@ -4,6 +4,7 @@
 
 import { useState, type InputHTMLAttributes } from "react";
 import type { Language } from "../locales/index";
+import { Bar } from "../visual/parts";
 
 export const SECRET_WORDS: Record<Language, { show: string; hide: string }> = {
   en: { show: "Show what is typed", hide: "Hide what is typed" },
@@ -28,15 +29,19 @@ function Eye({ off }: { off: boolean }) {
   );
 }
 
-export function SecretInput(input: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+export function SecretInput({ meter, ...input }: Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { /** The least length asked for: a bar shows how much of it is typed. */ meter?: number }) {
   const [seen, setSeen] = useState(false);
+  const [length, setLength] = useState(0);
   const label = seen ? words().hide : words().show;
   return (
     <span className="nx-secret">
-      <input spellCheck={false} {...input} type={seen ? "text" : "password"} />
+      <input spellCheck={false} {...input} type={seen ? "text" : "password"}
+        onInput={meter === undefined ? input.onInput : (event) => { setLength(event.currentTarget.value.length); input.onInput?.(event); }}
+        onBlur={meter === undefined ? input.onBlur : (event) => { setLength(event.currentTarget.value.length); input.onBlur?.(event); }} />
       <button type="button" className="nx-secret-eye" aria-label={label} title={label} aria-pressed={seen} onClick={() => setSeen(!seen)}>
         <Eye off={seen} />
       </button>
+      {meter === undefined || length === 0 ? null : <span className="nx-secret-meter" data-tone={length < meter ? "warn" : "ok"}><Bar share={length / (meter * 1.5)} tone={length < meter ? "warn" : "ok"} /></span>}
     </span>
   );
 }

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- The console opens with the animated NEXUSWAVE logo; a press or a key removes it at once, and it stands still for who asks for less motion.
+- More drawing and less plain text: rings cut in parts (accounts by role, shares of the emission log, active alarms and their history, with a press to filter), a clock of the day in automation, the sources and the antenna in emission, the FM band as a dial (transmitter frequency, and the alternative frequencies of the RDS editor, added and removed by pressing), steps in the RDS editor and in updates, nodes and orders as cards, meters of the characters used and of the length of a new password.
+- On and off are drawn as switches, profiles as cards with their level, notes as slim strips and what needs a sign in as a shield with a lock. Nothing was removed: the lists and fields are still there.
 - Simulated data is now said once, by one discreet mark in a corner that every section shows. The badges, the banner of the transmitter, the notes and the suffixes that repeated it on cards, charts, lists and drawings are gone. Exports keep their column of simulated values. Eight languages and tests.
 
 ## [0.1.0] - Visual pages with signal path, gauges and network maps

@@ -28,8 +28,14 @@ import { liveText } from "../rds/liveText";
 import { atLeast, hiddenInUse, loadPresets, loadProfile, PROFILES, profileOf, removePreset, savePreset, saveProfile, type Profile } from "../rds/profile";
 import { ALIGNMENTS, messageFrames, presentationOf, PRESENTATIONS, repeatOf, secondsOf, type Alignment, type Presentation } from "../rds/psModes";
 import { LanguageCodeSelect } from "./LanguageCodeSelect";
+import { CharMeter } from "../visual/CharMeter";
+import { FmDial } from "../visual/FmDial";
+import { Icon, type IconName } from "../visual/Icon";
+import { Steps } from "../visual/Steps";
 
 const UNSUPPORTED = ["levels"];
+/** The texts whose room is counted in characters, which a meter shows. */
+const COUNTED: readonly Key[] = ["ps", "ptyn", "radiotext", "scroll_text", "rtplus_title", "rtplus_artist"];
 const FLAGS = ["tp", "ta", "music", "stereo", "artificial_head", "compressed", "dynamic_pty", "clock"] as const;
 /** Half hours from -12:00 to +14:00. */
 const OFFSETS = Array.from({ length: 53 }, (_, index) => index - 24);
@@ -130,6 +136,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
           onChange={(event) => set(key, capitals.includes(key) ? event.target.value.toUpperCase() : event.target.value)}
         />
       </label>
+      {maxLength === undefined || !COUNTED.includes(key) ? null : <CharMeter used={[...fields[key]].length} max={maxLength} />}
       {hint === undefined ? null : <small id={`rds-hint-${key}`}>{hint}</small>}
     </div>
   );
@@ -166,19 +173,28 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
     }
   };
 
+  const legend = (icon: IconName, name: string) => <legend><Icon name={icon} size={18} />{name}</legend>;
+  const sent = sentText !== null && sentText === serialize(form);
+  const frequencies = fields.af.split(",").map((part) => part.trim()).filter((part) => part !== "");
   return (
     <DisclosurePanel id="rds" title={t.title} open={open} onToggle={() => setOpen(!open)} showText={t.show} hideText={t.hide}>
       {open ? (
         <div className="nx-rds">
           <PanelHelp topic="rds" language={language} />
           <p>{t.note}</p>
+          <Steps steps={[
+            { icon: "list", label: t.open, state: "done" },
+            { icon: "ok", label: t.cardStation, state: problems.length === 0 ? "done" : "error" },
+            { icon: "disk", label: t.save, state: problems.length === 0 ? "now" : "todo" },
+            { icon: "send", label: t.sendRds, state: sent ? "done" : "todo" },
+          ]} />
           <label>
             {t.open}
             <input type="file" accept=".rds,text/plain" onChange={(event) => void load(event)} />
           </label>
           {refusedLine !== null ? <p role="alert">{t.refused} {refusedLine}</p> : null}
           <fieldset className="nx-rds-profile">
-            <legend>{p("profile")}</legend>
+            {legend("profile", p("profile"))}
             {PROFILES.map((name) => (
               <label key={name} className="nx-check">
                 <input type="radio" name="rds-profile" checked={profile === name} onChange={() => chooseProfile(name)} />
@@ -189,7 +205,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
             {hidden > 0 ? <p role="note">{hidden} {p("kept")}</p> : null}
           </fieldset>
           <fieldset>
-            <legend>{p("presets")}</legend>
+            {legend("disk", p("presets"))}
             <p className="nx-rds-hint">{p("presetsHint")}</p>
             <label>
               {p("name")}
@@ -211,7 +227,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
           <div className="nx-rds-layout">
           <div className="nx-rds-form">
           <fieldset>
-            <legend>{t.cardStation}</legend>
+            {legend("tx", t.cardStation)}
             {text("pi", 4)}
             {shows("intermediate") ? (
               <label>
@@ -274,7 +290,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
             {fields.pty === "31" ? <p role="note">{t.alarmWarning}</p> : null}
           </fieldset>
           <fieldset>
-            <legend>{t.cardText}</legend>
+            {legend("rds", t.cardText)}
             {text("radiotext", 64)}
             {shows("advanced") ? (
               <label className="nx-check">
@@ -286,14 +302,14 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
           {shows("advanced") ? (
           <>
           <fieldset>
-            <legend>{t.cardPlus}</legend>
+            {legend("list", t.cardPlus)}
             <p className="nx-rds-hint">{t.plusHint}</p>
             {text("rtplus_title", 64)}
             {text("rtplus_artist", 64)}
           </fieldset>
           <p className="nx-rds-hint">{t.optionalNote}</p>
           <fieldset>
-            <legend>{t.cardCodes}</legend>
+            {legend("version", t.cardCodes)}
             {text("long_ps", 32, t.longPsHint)}
             {text("ecc", 2, t.eccHint)}
             <LanguageCodeSelect label={t.lic} value={fields.lic} screen={language} hint={t.licHint} onChange={(value) => set("lic", value)} />
@@ -301,7 +317,7 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
           </>
           ) : null}
           <fieldset>
-            <legend>{t.cardOptions}</legend>
+            {legend("clock", t.cardOptions)}
             {FLAGS.filter((key) => shows(profileOf(key))).map((key) => (
               <label key={key} className="nx-check">
                 <input type="checkbox" checked={fields[key] === "1"} onChange={(event) => set(key, event.target.checked ? "1" : "0")} />
@@ -321,14 +337,17 @@ export function Rds({ language, nodes, session, alerts, onAlerts }: {
           </fieldset>
           {shows("intermediate") ? (
           <fieldset>
-            <legend>{t.cardFrequencies}</legend>
+            {legend("wave", t.cardFrequencies)}
             {text("af")}
+            <FmDial label={t.cardFrequencies} marks={frequencies.map(Number).filter((mhz) => mhz >= 87.6 && mhz <= 107.9)}
+              onAdd={(mhz) => { if (frequencies.length < 25 && !frequencies.some((part) => Number(part) === mhz)) set("af", [...frequencies, String(mhz)].join(",")); }}
+              onRemove={(mhz) => set("af", frequencies.filter((part) => Number(part) !== mhz).join(","))} />
           </fieldset>
           ) : null}
           {shows("advanced") ? (
           <>
           <fieldset>
-            <legend>{t.cardSequence}</legend>
+            {legend("update", t.cardSequence)}
             {text("sequence", undefined, t.sequenceHint)}
           </fieldset>
 

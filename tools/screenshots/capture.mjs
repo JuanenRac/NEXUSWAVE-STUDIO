@@ -64,6 +64,7 @@ async function signIn() {
     const context = await browser.newContext({ viewport: { width: 1100, height: 760 }, colorScheme: "dark", locale: "en-GB" });
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4174/");
+    await page.getByTestId("splash").waitFor({ state: "detached" });
     await page.locator('.nx-shell[data-gate]').waitFor();
     await whole(page, "sign-in.png");
     await context.close();
@@ -127,6 +128,7 @@ async function pages() {
   const context = await browser.newContext({ viewport: { width: 1100, height: 700 }, colorScheme: "dark", locale: "en-GB" });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/");
+  await page.getByTestId("splash").waitFor({ state: "detached" });
   await page.getByRole("heading", { name: "ip-mpx-sim" }).waitFor();
 
   const theme = page.locator("header select").nth(1);
@@ -246,6 +248,7 @@ try {
     const context = await browser.newContext({ viewport: { width: shot.width, height: 700 }, colorScheme: shot.scheme, locale: "en-GB", deviceScaleFactor: shot.width < 500 ? 2 : 1 });
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/");
+    await page.getByTestId("splash").waitFor({ state: "detached" });
     // The console is dark until a theme is chosen.
     if (shot.scheme === "light") await page.locator("header select").nth(1).selectOption("nexuswave-light");
     await page.getByRole("heading", { name: "ip-mpx-sim" }).waitFor();

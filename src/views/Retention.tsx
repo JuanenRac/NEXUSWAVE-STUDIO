@@ -6,6 +6,7 @@ import type { Session } from "../api/accounts";
 import { ApiError } from "../api/client";
 import { fetchRetention, saveRetention, type Retention as Data } from "../api/retention";
 import { PanelHelp } from "../help/PanelHelp";
+import { Locked } from "../visual/Locked";
 import type { Language, Texts } from "../locales/index";
 import { failureState, STATE_TEXT } from "../loadState";
 import { Panel } from "../ui/components/Panel";
@@ -82,7 +83,7 @@ export function Retention({ active, token, session, language, texts }: { active:
             { icon: "memory", label: t.free, value: data.disk_free_bytes === null ? "\u2014" : size(data.disk_free_bytes) },
           ]} />
           {data.kept ? null : <p role="note">{t.memoryOnly}</p>}
-          {editor === null ? <p>{t.signIn}</p> : (
+          {editor === null ? <Locked>{t.signIn}</Locked> : (
             <form onSubmit={submit}>
               <fieldset>
                 <legend>{t.change}</legend>

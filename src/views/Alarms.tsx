@@ -15,6 +15,7 @@ import { readingOf } from "./alarmFormat";
 import { AlarmHistory } from "./AlarmHistory";
 import { AlarmLanguage } from "./AlarmLanguage";
 import { Tile } from "./Tile";
+import { Donut } from "../visual/Donut";
 
 interface Props {
   alarms: AlarmsData;
@@ -60,6 +61,10 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
       <AlarmLanguage token={session === null ? null : session.token} editor={session !== null && (session.role === "admin" || session.role === "technician")} language={language} />
       {state === "ready" ? null : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {failed ? <p role="alert">{texts.acknowledgeFailed}</p> : null}
+      {state !== "ready" || alarms.active.length === 0 ? null : (
+        <Donut label={texts.alarms} parts={([["critical", "error", texts.severityCritical], ["warning", "warn", texts.severityWarning], ["info", "ok", texts.severityInfo]] as const)
+          .map(([severity, tone, label]) => ({ key: severity, tone, label, value: alarms.active.filter((alarm) => alarm.severity === severity).length }))} />
+      )}
       {state !== "ready" ? null : (
         <div className="nx-tiles nx-tiles-big">
           {([["critical", "critical", texts.severityCritical], ["warning", "warn", texts.severityWarning], ["info", "info", texts.severityInfo]] as const).map(([severity, icon, label]) => {

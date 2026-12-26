@@ -3,6 +3,8 @@
 
 import { psFrames, radiotextParts, type Form } from "../rds/config";
 import type { RdsTexts } from "../rds/text";
+import { Donut } from "../visual/Donut";
+import { paletteOf } from "../visual/model";
 
 const DASH = "\u2014";
 
@@ -40,6 +42,9 @@ export function RdsPreview({ form, frame = 0, texts: t, typeName, used, missing 
       <ol className="nx-rds-groups">
         {groups.map((group, index) => <li key={index}>{group}</li>)}
       </ol>
+      {f.sequence === "" ? null : (
+        <Donut label={t.previewGroups} parts={[...new Set(groups)].map((group) => ({ key: group, label: group, colour: paletteOf(group), value: groups.filter((other) => other === group).length }))} />
+      )}
       {missing.length === 0 ? null : <p className="nx-rds-missing" role="status">{t.notInSequence} {missing.join(", ")}</p>}
     </aside>
   );
