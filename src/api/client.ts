@@ -41,6 +41,8 @@ export function readRequest(token: string | null): RequestInit {
 export interface NodeState {
   node_id: string;
   last_message: string;
+  /** When the server last heard it. */
+  last_seen_ms?: number;
   online: boolean;
 }
 

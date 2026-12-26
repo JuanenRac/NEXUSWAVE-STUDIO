@@ -16,6 +16,7 @@ import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } fro
 import { NAV_TEXTS } from "./navText";
 import { LEG_TEXT } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
+import { Tile } from "./Tile";
 
 const DASH = "\u2014";
 
@@ -30,17 +31,6 @@ interface Props {
   automation: AutomationData;
   language: Language;
   texts: Texts;
-}
-
-function Tile({ label, value, note, level, simulated }: { label: string; value: string; note?: string; level?: "ok" | "warn"; simulated?: string }) {
-  return (
-    <div className="nx-tile" data-level={level}>
-      <span className="nx-tile-name">{label}</span>
-      <span className="nx-tile-value">{value}</span>
-      {note === undefined ? null : <span className="nx-tile-note">{note}</span>}
-      {simulated === undefined ? null : <span className="nx-tile-sim">{simulated}</span>}
-    </div>
-  );
 }
 
 export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainState, redundancy, automation, language, texts }: Props) {

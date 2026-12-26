@@ -215,7 +215,7 @@ export function App() {
         <div key="status" className="nx-area" hidden={area !== "status"}>
           {gate ? null : <Hero language={language} label={nav.nodesOnline} value={nodesState === "ready" ? `${online} / ${nodes.length}` : "\u2014"} tone={nodesState === "ready" && online === nodes.length && nodes.length > 0 ? "ok" : "warn"} />}
           {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} chainState={chainState} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
-          {gate ? null : <Overview nodes={nodes} state={nodesState} language={language} texts={texts} />}
+          {gate ? null : <Overview nodes={nodes} state={nodesState} alarms={alarms.active} onAlarms={() => setArea("alarms")} language={language} texts={texts} />}
         </div>
         <div key="history" className="nx-area" hidden={area !== "history"}>
           {gate ? null : <History active={area === "history"} token={readWith} language={language} texts={texts} />}
@@ -262,7 +262,7 @@ export function App() {
           {gate ? null : <Retention active={area === "system"} token={readWith} session={session} language={language} texts={texts} />}
           {gate ? null : <Pairing active={area === "system"} session={session} language={language} />}
           {gate ? null : <Notices active={area === "system"} session={session} language={language} />}
-          {gate ? null : <System language={language} session={session} />}
+          {gate ? null : <System active={area === "system"} language={language} session={session} />}
         </div>
         <div key="help" className="nx-area" hidden={area !== "help"}>
           <About language={language} />

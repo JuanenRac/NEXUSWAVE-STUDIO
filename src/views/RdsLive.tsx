@@ -9,7 +9,7 @@ import { liveText } from "../rds/liveText";
 import { RowList, type Field, type ListTexts, type Row } from "./RowList";
 
 const SOURCE_TYPES = ["mqtt", "http", "webhook", "icy", "file"];
-const LANGUAGES = ["en", "es", "de", "fr", "it", "ja", "zh", "pt-PT"];
+import stationLanguages from "../rds/stationLanguages.json";
 // A Sunday, to name the days in the language of the page.
 const weekdays = (language: Language): string[] =>
   Array.from({ length: 7 }, (_, day) => new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : language, { weekday: "short", timeZone: "UTC" }).format(Date.UTC(2026, 0, 4 + day)));
@@ -144,7 +144,7 @@ export function RdsLive({ language, nodes, token, settings }: { language: Langua
             <label>
               {t("language")}
               <select value={draft.language} onChange={(event) => change({ language: event.target.value })}>
-                {LANGUAGES.map((code) => <option key={code} value={code}>{code}</option>)}
+                {stationLanguages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
               </select>
             </label>
             <label>
