@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - Visual pages with signal path, gauges and network maps
+
 - Path of the signal: a drawing from the audio input through processing, RDS and MPX to the transmitter, on the overview and on the audio chain page; choosing a stage opens its readings, and what is simulated is marked.
 - Menu: each page has its icon on a tinted square, the alarms show how many are active, and on a phone the menu is a grid of icons.
 - Overview and nodes: cards with an icon and a state colour, a ring gauge of the nodes online, and tiles that open their section.
