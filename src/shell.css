@@ -26,7 +26,7 @@
 .nx-statusbar-host { padding: 0.15rem 0.6rem; border: 1px solid color-mix(in srgb, var(--nx-line) 70%, transparent); border-radius: 5px; }
 .nx-statusbar-link::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.4rem; border-radius: 50%; background: var(--nx-ok); box-shadow: 0 0 8px var(--nx-ok); }
 .nx-statusbar-link[data-linked="false"]::before { background: var(--nx-error); box-shadow: 0 0 8px var(--nx-error); }
-.nx-statusbar-sim { border: 1px dashed var(--nx-warn); border-radius: 5px; padding: 0 0.5rem; color: var(--nx-warn); }
+.nx-sim-mark { position: fixed; right: 0.75rem; bottom: 2.75rem; z-index: 20; margin: 0; max-width: calc(100vw - 1.5rem); box-sizing: border-box; padding: 0.1rem 0.6rem; font-size: 0.75rem; border: 1px dashed var(--nx-warn); border-radius: 5px; background: var(--nx-bg); color: var(--nx-warn); pointer-events: none; }
 .nx-statusbar-space { flex: 1 1 auto; }
 
 .nx-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; padding: 0.9rem 1.2rem; border: 1px solid color-mix(in srgb, var(--nx-accent) 60%, transparent); border-radius: 16px; background: linear-gradient(105deg, color-mix(in srgb, var(--nx-accent) 24%, var(--nx-panel)), var(--nx-panel) 55%); }

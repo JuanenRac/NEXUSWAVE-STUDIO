@@ -18,14 +18,13 @@ export function Chain({ chain, state, language, texts }: { chain: ChainStatus; s
   return (
     <Panel id="chain" title={texts.chain} busy={state === "loading"}>
       <PanelHelp topic="chain" language={language} />
-      {chain.simulated ? <p role="note">{texts.simulatedData}</p> : null}
       {state === "ready" ? (chain.nodes.length === 0 ? <p>{texts.noChain}</p> : null) : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {chain.nodes.map((node) => {
         const limiter = limiterState(node);
         return (
           <article key={node.node_id} className="nx-chain-node">
             <h3><Icon name="node" />{node.node_id}</h3>
-            <NodeMeters node={node} simulated={node.simulated ?? chain.simulated} connected={state === "ready"} language={language} />
+            <NodeMeters node={node} connected={state === "ready"} language={language} />
             <h4 className="nx-group"><Icon name="input" size={15} />{c.audio}</h4>
             <div className="nx-tiles">
               <Tile icon="speaker" label={texts.level} value={formatLevel(node)} />

@@ -8,7 +8,6 @@ import { fetchHistory } from "../api/history";
 import type { Language, Texts } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } from "../views/chainFormat";
-import { HISTORY_TEXTS } from "../views/historyText";
 import { METER_TEXTS } from "../views/meterText";
 import { latestFigures } from "../views/transmitterFormat";
 import { transmitterText } from "../views/transmitterText";
@@ -16,6 +15,7 @@ import { Icon, type IconName } from "./Icon";
 import { inputPeak, pathNode, ratio, STAGES, stageTone, MAX_DEVIATION_KHZ, type StageId, type Tone, type TxReading } from "./model";
 import { Facts, Ring, type Fact } from "./parts";
 import { VISUAL_TEXTS } from "./text";
+import { useSimulatedSource } from "../simulated";
 
 const DASH = "\u2014";
 /** Older points are not of now. */
@@ -73,7 +73,7 @@ export function SignalPath({ chain, nodes, token, active, language, texts, id, o
   const [stage, setStage] = useState<StageId | null>(null);
   const node = pathNode(chain.nodes, chosen);
   const radio = useTransmitter(nodes, token, active);
-  const simulated = node?.simulated ?? chain.simulated;
+  useSimulatedSource(radio?.simulated === true);
   const mpx = node?.meters?.mpx;
 
   const name: Record<StageId, string> = { input: t.input, processing: t.processing, rds: "RDS", mpx: "MPX", tx: t.transmitter };
@@ -137,7 +137,6 @@ export function SignalPath({ chain, nodes, token, active, language, texts, id, o
   };
 
   const target = { input: "chain", processing: "chain", rds: "rds", mpx: "chain", tx: "transmitter" } as const;
-  const marked = (one: StageId): boolean => (one === "tx" ? radio?.simulated === true : node !== null && simulated);
 
   return (
     <Panel id={id} title={t.signalPath}>
@@ -157,13 +156,12 @@ export function SignalPath({ chain, nodes, token, active, language, texts, id, o
             <Fragment key={one}>
               {index === 0 ? null : <li className="nx-link" aria-hidden="true" data-flow={tone !== "off" || undefined} />}
               <li>
-                <button type="button" className="nx-stage" data-tone={tone} data-simulated={marked(one) || undefined} aria-pressed={stage === one}
+                <button type="button" className="nx-stage" data-tone={tone} aria-pressed={stage === one}
                   onClick={() => setStage(stage === one ? null : one)}>
                   <span className="nx-stage-icon"><Icon name={icon[one]} size={28} /></span>
                   <span className="nx-stage-name">{name[one]}</span>
                   <span className="nx-stage-value">{reading(one)}</span>
                   <span className="nx-stage-state">{word[tone]}</span>
-                  {marked(one) ? <span className="nx-stage-sim">{HISTORY_TEXTS[language].simulated}</span> : null}
                 </button>
               </li>
             </Fragment>

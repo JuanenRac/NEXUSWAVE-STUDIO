@@ -13,23 +13,23 @@ const help: HelpText = {
       "Oben ändern „{t.language}“ und „{theme.theme}“ die Sprache und die Farben. Beides merkt sich dieser Browser.",
       "Fragt der Server, wer liest, melden Sie sich unter „{acc.accounts}“ an oder öffnen Sie „{t.haveReadToken}“ und geben Sie das Lese-Token ein. Sitzung und Token bleiben nur, solange diese Seite offen ist: nach dem Neuladen erneut eingeben. Ohne HTTPS werden sie unverschlüsselt übertragen.",
       "Knoten, Audiokette, Alarme, Ketten und Automatik werden alle {refresh} Sekunden neu abgefragt.",
-      "Als simuliert markierte Werte wurden nicht an echten Geräten gemessen. Diese Software wurde nicht an echten Geräten validiert.",
+      "Solange in der Ecke Simulierte Daten steht, wurden die Werte nicht an echten Geräten gemessen. Diese Software wurde nicht an echten Geräten validiert.",
     ],
     history: [
       "Die Messwerte, die der Server von jedem Knoten über die Zeit gespeichert hat, ein Diagramm je Messwert: Telemetrie (MPX, Quelle, Verarbeitung) und der Zustand seiner Audiokette. Knoten und Zeitraum wählen. Es wird nur angezeigt.",
       "Die Linie ist der Mittelwert, das schattierte Band reicht vom niedrigsten bis zum höchsten Wert jedes Schritts. Eine Lücke bedeutet, dass nichts ankam. Auf ein Diagramm zeigen, um einen Zeitpunkt abzulesen.",
-      "Ein als simuliert markiertes Diagramm enthält Werte, die nicht an echten Geräten gemessen wurden. Wie lange Messwerte bleiben, legt der Server fest; ein Knoten sendet sie nur, wenn er dafür eingestellt ist. \"{history.csv}\" speichert die angezeigten Punkte.",
+      "Wie lange Messwerte bleiben, legt der Server fest; ein Knoten sendet sie nur, wenn er dafür eingestellt ist. \"{history.csv}\" speichert die angezeigten Punkte.",
     ],
     glance: [
       "Die wichtigen Messwerte aller Bereiche an einer Stelle: Knoten, aktive Alarme, Pegel, Taktabweichung, verlorene Pakete, Spitzenbegrenzer und RDS jedes Knotens der Kette, der benutzte Zweig sowie Quelle und Profil der Automatik.",
-      "Ein Strich bedeutet, dass nichts diesen Wert gemeldet hat. Ein als simuliert markierter Wert wurde nicht an echtem Gerät gemessen.",
+      "Ein Strich bedeutet, dass nichts diesen Wert gemeldet hat.",
     ],
     nodes: [
       "Listet jeden Knoten, den der Server meldet, mit „{t.online}“ oder „{t.offline}“.",
       "„{t.noNodes}“ heißt, der Server antwortet, aber noch kein Knoten hat ihm etwas gesendet. „{t.noServer}“ heißt, die Konsole erreicht den Server nicht.",
     ],
     alarms: [
-      "Jeder aktive Alarm zeigt Titel, was zu tun ist, Schweregrad, Knoten und seit wann. Trägt der Alarm einen Messwert oder ist er als simuliert markiert, wird auch das gezeigt, ebenso wer ihn bestätigt hat.",
+      "Jeder aktive Alarm zeigt Titel, was zu tun ist, Schweregrad, Knoten und seit wann. Trägt der Alarm einen Messwert, wird auch der gezeigt, ebenso wer ihn bestätigt hat.",
       "„{t.acknowledge}“ wird angemeldeten Bedienern, Technikern und Administratoren angeboten. Es hält fest, dass der Alarm gesehen wurde; er wird dadurch nicht aufgehoben.",
       "„{t.alarmHistory}“ listet die letzten 20 Ereignisse: ausgelöst, bestätigt und aufgehoben, von wem, und wie lange der Alarm aktiv war.",
       "„Sprache der Alarmmeldungen auf anderen Bildschirmen“ legt fest, in welcher Sprache der Server sie für Bildschirme und Apps schreibt, die keine wählen. „Wie die Knoten sie schreiben“ ist der Auslieferungszustand. Diese Konsole fragt immer ihre eigene Sprache an.",
@@ -38,7 +38,7 @@ const help: HelpText = {
       "Je Knoten der Audiokette: Pegel in dBFS, Taktabweichung in ppm, empfangene, verlorene und vertauschte RTP-Pakete, Spitzenbegrenzer sowie RDS PI und PS.",
       "Der Spitzenbegrenzer steht auf „{t.limiterActive}“, wenn er Spitzen verringert, auf „{t.limiterIdle}“, wenn er eingeschaltet ist, aber nicht gebraucht wird, oder auf „{t.limiterOff}“.",
       "Dieser Abschnitt zeigt nur an. Hier wird nichts eingestellt.",
-      "Die Pegelanzeigen zeigen Spitze und Effektivwert des Eingangs sowie Hub, Pilotton und RDS des Multiplexsignals, wenn der Knoten sie meldet: grüne, gelbe und rote Bereiche und gehaltene Spitze. Ein Knoten ohne Messwerte sagt das, und berechnete Werte sind als simuliert gekennzeichnet.",
+      "Die Pegelanzeigen zeigen Spitze und Effektivwert des Eingangs sowie Hub, Pilotton und RDS des Multiplexsignals, wenn der Knoten sie meldet: grüne, gelbe und rote Bereiche und gehaltene Spitze. Ein Knoten ohne Messwerte sagt das.",
     ],
     network: [
       "Die Netzwerkwerte der Knoten, die Ton aus dem Netz wiedergeben: die Abweichung von der gemeinsamen Wiedergabezeit und bei zwei Pfaden, welcher Pakete bringt, welche jedem fehlen und die Differenz. Ein fehlender Wert gilt nicht.",
@@ -67,15 +67,15 @@ const help: HelpText = {
     silence: [
       "Zeigt, was auf Sendung ist (Quelle, Profil und Grund) und ob die Umschaltung bei Stille an ist. Sie ist aus, bis ein Techniker oder Administrator sie einschaltet. Sie wählt nur eine Quelle; HF wird nie eingeschaltet.",
       "Ist sie an und bleibt die Quelle des Zeitplans die angegebene Zeit unter dem Pegel, wird die Reservequelle gewählt; nach ebenso langem Ton geht es zurück. Eine von Hand gewählte Quelle bleibt. „{auto.save}“ sendet die Einstellungen an den Server.",
-      "Dafür ist die Automatik des Servers nötig. Heute kommen ihre Pegel nur aus der Simulation und sind als simuliert gekennzeichnet.",
+      "Dafür ist die Automatik des Servers nötig. Heute kommen ihre Pegel nur aus der Simulation.",
     ],
     emission: [
       "Eine Zeile je Abschnitt mit derselben Quelle, demselben Profil und Grund: Beginn, Ende, Dauer und bei Wahl von Hand, wer gewählt hat. Zeitraum wählen; „{air.csv}“ speichert die gezeigten Zeilen.",
-      "„{air.interrupted}“ heißt, der Server stand während des Abschnitts: Sein Ende ist der letzte Schreibzeitpunkt. Simulierte Abschnitte sind gekennzeichnet und kein Nachweis einer echten Sendung.",
+      "„{air.interrupted}“ heißt, der Server stand während des Abschnitts: Sein Ende ist der letzte Schreibzeitpunkt. Simulierte Abschnitte sind kein Nachweis einer echten Sendung.",
     ],
     silences: [
       "Eine Zeile je von einem Knoten gemeldeter Stille: Knoten, Beginn, Ende und Dauer, neueste zuerst. „{air.csv}“ speichert sie.",
-      "„{quiet.record}“ ist ab Werk ein; Techniker oder Administrator können es ausschalten. Stille eines simulierten Knotens ist mit „{air.simulated}“ markiert, „{air.interrupted}“ heißt: das Ende ist nur der letzte bekannte Zeitpunkt.",
+      "„{quiet.record}“ ist ab Werk ein; Techniker oder Administrator können es ausschalten. „{air.interrupted}“ heißt: das Ende ist nur der letzte bekannte Zeitpunkt.",
     ],
     warnings: [
       "Jeder vom Server gesendete Alarm und Test: Art, Knoten, Beginn, Ende, wer und wie beendet. Das Protokoll sagt, was der Server gesendet und der Knoten abgelehnt hat, nicht was auf Sendung ist.",
@@ -86,7 +86,7 @@ const help: HelpText = {
       "Eine kürzere Zeit löscht nach Rückfrage die älteren Messwerte. 0 schaltet den Verlauf ab.",
     ],
     transmitter: [
-      "Den Knoten eines Senders wählen, um seine Meldungen zu sehen: Ausgangsleistung, Sollwert, sein Maximum, Frequenz, Verriegelung, Stummschaltung und Störung. Als simuliert markierte Werte erfindet der Knoten: nichts wird gemessen.",
+      "Den Knoten eines Senders wählen, um seine Meldungen zu sehen: Ausgangsleistung, Sollwert, sein Maximum, Frequenz, Verriegelung, Stummschaltung und Störung. Die Werte eines simulierten Knotens erfindet er selbst: nichts wird gemessen.",
       "Zum Ausprobieren an der seriellen Schnittstelle des Knotens: set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. Das Maximum des Knotens hat Vorrang (300 ist nur ein Beispiel).",
       "Techniker oder Administrator senden mit „{tx.send}“ eine Leistung und sehen darunter die Antwort des Knotens. Störung, offene Verriegelung oder Stummschaltung halten die Leistung bei 0 W. Hier wird keine HF eingeschaltet; nur mit simuliertem Knoten erprobt.",
     ],

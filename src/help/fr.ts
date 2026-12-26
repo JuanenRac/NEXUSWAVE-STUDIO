@@ -13,23 +13,23 @@ const help: HelpText = {
       "En haut, « {t.language} » et « {theme.theme} » changent la langue et les couleurs. Ce navigateur retient les deux.",
       "Si le serveur demande qui lit, connectez-vous dans « {acc.accounts} », ou ouvrez « {t.haveReadToken} » et saisissez le jeton de lecture. La session ou le jeton ne durent que tant que cette page est ouverte : après un rechargement, redonnez-les. Sans HTTPS, ils circulent en clair.",
       "Les nœuds, la chaîne audio, les alarmes, les chaînes et l'automatisation sont redemandés toutes les {refresh} secondes.",
-      "Les valeurs marquées comme simulées n'ont pas été mesurées sur du matériel réel. Ce logiciel n'a pas été validé sur du matériel réel.",
+      "Tant que le coin indique Données simulées, les valeurs n'ont pas été mesurées sur du matériel réel. Ce logiciel n'a pas été validé sur du matériel réel.",
     ],
     history: [
       "Les mesures que le serveur a conservées de chaque nœud au fil du temps, un graphique par mesure : télémétrie (MPX, source, traitement) et état de sa chaîne audio. Choisissez le nœud et la période. Affichage seul.",
       "La ligne est la moyenne et la bande ombrée va de la mesure la plus basse à la plus haute de chaque pas. Un trou signifie que rien n'est arrivé. Pointez un graphique pour lire un instant.",
-      "Un graphique marqué comme simulé contient des valeurs qui n'ont pas été mesurées sur un équipement réel. Le serveur fixe la durée de conservation ; un nœud n'envoie ses mesures que s'il est réglé pour cela. \"{history.csv}\" enregistre les points affichés.",
+      "Le serveur fixe la durée de conservation ; un nœud n'envoie ses mesures que s'il est réglé pour cela. \"{history.csv}\" enregistre les points affichés.",
     ],
     glance: [
       "Les mesures qui comptent, de toutes les sections, au même endroit : nœuds, alarmes actives, niveau, dérive d'horloge, paquets perdus, limiteur de crêtes et RDS de chaque nœud de la chaîne, la voie utilisée ainsi que la source et le profil de l'automatisation.",
-      "Un tiret signifie que rien n'a signalé cette valeur. Une valeur marquée comme simulée n'a pas été mesurée sur un équipement réel.",
+      "Un tiret signifie que rien n'a signalé cette valeur.",
     ],
     nodes: [
       "Liste chaque nœud signalé par le serveur, avec « {t.online} » ou « {t.offline} ».",
       "« {t.noNodes} » signifie que le serveur répond mais qu'aucun nœud ne lui a rien envoyé. « {t.noServer} » signifie que la console n'atteint pas le serveur.",
     ],
     alarms: [
-      "Chaque alarme active montre son titre, que faire, sa gravité, le nœud et depuis quand. Si l'alarme porte une mesure ou est marquée comme simulée, c'est affiché aussi, ainsi que la personne qui l'a acquittée.",
+      "Chaque alarme active montre son titre, que faire, sa gravité, le nœud et depuis quand. Si l'alarme porte une mesure, elle est affichée aussi, ainsi que la personne qui l'a acquittée.",
       "« {t.acknowledge} » est proposé à un opérateur, technicien ou administrateur connecté. Cela note que l'alarme a été vue ; elle n'est pas levée pour autant.",
       "« {t.alarmHistory} » liste les 20 derniers évènements : déclenchée, acquittée et levée, par qui, et combien de temps l'alarme est restée active.",
       "« Langue des messages d’alarme sur les autres écrans » fixe la langue dans laquelle le serveur les écrit pour les écrans et applications qui n’en choisissent pas. « Tels que les nœuds les écrivent » est le réglage d’usine. Cette console demande toujours sa propre langue.",
@@ -38,7 +38,7 @@ const help: HelpText = {
       "Pour chaque nœud de la chaîne audio : niveau en dBFS, dérive d'horloge en ppm, paquets RTP reçus, perdus et réordonnés, limiteur de crêtes et PI et PS du RDS.",
       "Le limiteur de crêtes est sur « {t.limiterActive} » quand il réduit les crêtes, sur « {t.limiterIdle} » quand il est en service sans être nécessaire, ou sur « {t.limiterOff} ».",
       "Cette section ne fait qu'afficher. Rien ne s'y règle.",
-      "Les vumètres montrent la crête et la valeur efficace de l'entrée, ainsi que l'excursion, le pilote et le RDS du signal composite, quand le nœud les envoie : zones verte, orange et rouge et crête maintenue. Un nœud sans lecture le dit, et les valeurs calculées sont marquées comme simulées.",
+      "Les vumètres montrent la crête et la valeur efficace de l'entrée, ainsi que l'excursion, le pilote et le RDS du signal composite, quand le nœud les envoie : zones verte, orange et rouge et crête maintenue. Un nœud sans lecture le dit.",
     ],
     network: [
       "Les mesures réseau des nœuds qui lisent l'audio du réseau : l'écart avec l'instant commun de restitution et, avec deux chemins, lequel apporte des paquets, ceux manqués sur chacun et l'écart entre eux. Un chiffre absent ne s'applique pas.",
@@ -67,15 +67,15 @@ const help: HelpText = {
     silence: [
       "Montre ce qui est à l'antenne (source, profil et motif) et si la bascule sur silence est activée. Elle est coupée tant qu'un technicien ou administrateur ne l'active pas. Elle choisit seulement une source ; elle n'active jamais la RF.",
       "Activée, quand la source programmée reste sous le niveau pendant la durée indiquée, la source de secours est choisie, et l'on revient après autant de son. Une source choisie à la main est respectée. « {auto.save} » envoie les réglages au serveur.",
-      "Elle a besoin de l'automatisation du serveur. Aujourd'hui ses niveaux viennent seulement de la simulation, et sont signalés comme simulés.",
+      "Elle a besoin de l'automatisation du serveur. Aujourd'hui ses niveaux viennent seulement de la simulation.",
     ],
     emission: [
       "Une ligne par période ayant la même source, le même profil et le même motif : début, fin, durée et, pour un choix manuel, qui l'a fait. Choisissez l'intervalle ; « {air.csv} » enregistre les lignes affichées.",
-      "« {air.interrupted} » signifie que le serveur s'est arrêté pendant la période : sa fin est la dernière écriture. Les périodes simulées le disent ; elles ne prouvent aucune diffusion réelle.",
+      "« {air.interrupted} » signifie que le serveur s'est arrêté pendant la période : sa fin est la dernière écriture. Les périodes simulées ne prouvent aucune diffusion réelle.",
     ],
     silences: [
       "Une ligne par silence signalé par un nœud : nœud, début, fin et durée, les plus récents d’abord. « {air.csv} » les enregistre.",
-      "« {quiet.record} » est activé d’usine ; un technicien ou un administrateur peut le couper. Les silences d’un nœud simulé portent « {air.simulated} », et « {air.interrupted} » signifie que la fin n’est que le dernier instant connu.",
+      "« {quiet.record} » est activé d’usine ; un technicien ou un administrateur peut le couper. « {air.interrupted} » signifie que la fin n’est que le dernier instant connu.",
     ],
     warnings: [
       "Chaque alerte et test envoyé par le serveur : type, nœud, début, fin, qui et comment il s’est terminé. Le journal dit ce que le serveur a envoyé et ce que le nœud a refusé, pas ce qui est à l’antenne.",
@@ -86,7 +86,7 @@ const help: HelpText = {
       "Une durée plus courte supprime les mesures les plus anciennes, après confirmation. 0 désactive l'historique.",
     ],
     transmitter: [
-      "Choisissez le nœud d’un émetteur pour voir ce qu’il signale : puissance de sortie, consigne, son maximum, fréquence, verrouillage, sourdine et défaut. Les valeurs marquées simulées sont inventées par le nœud : rien n’est mesuré.",
+      "Choisissez le nœud d’un émetteur pour voir ce qu’il signale : puissance de sortie, consigne, son maximum, fréquence, verrouillage, sourdine et défaut. Les valeurs d’un nœud simulé sont inventées par lui : rien n’est mesuré.",
       "Pour l’essayer, sur le port série du nœud : set power_control 1, set max_power_w 300, reboot, sim normal, mqtt readings 2000. Le maximum du nœud l’emporte (300 n’est qu’un exemple).",
       "Un technicien ou un administrateur envoie une puissance avec « {tx.send} » et voit la réponse du nœud dessous. Un défaut, un verrouillage ouvert ou la sourdine maintiennent la puissance à 0 W. Rien ici n’active la RF ; essayé uniquement avec un nœud simulé.",
     ],

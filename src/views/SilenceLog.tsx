@@ -17,6 +17,7 @@ import { CONSOLE_TEXTS } from "./consoleText";
 import { Icon } from "../visual/Icon";
 import { Cards, Strip } from "../visual/Periods";
 import { VISUAL_TEXTS } from "../visual/text";
+import { useSimulatedSource } from "../simulated";
 
 const DASH = "\u2014";
 const SHOWN = 100;
@@ -84,6 +85,7 @@ export function SilenceLog({ active, token, session, language, texts }: Props) {
       () => setProblem(t("notSaved")),
     );
   };
+  useSimulatedSource(silences?.some((entry) => entry.simulated) === true);
   const moment = (ms: number): string => new Date(ms).toLocaleString(language);
 
   return (
@@ -110,7 +112,6 @@ export function SilenceLog({ active, token, session, language, texts }: Props) {
                 <strong>{entry.node_id}</strong>
                 <span className="nx-event-time">{moment(entry.start_ms)}</span>
                 <span className="nx-event-time">{entry.end_ms === undefined ? t("ongoing") : clock(entry.end_ms - entry.start_ms)}</span>
-                {entry.simulated ? <span className="nx-chip" data-state="sim">{air.simulated}</span> : null}
                 {entry.interrupted ? <span className="nx-chip" data-state="warn">{air.interrupted}</span> : null}
               </li>
             )} />
@@ -129,7 +130,6 @@ export function SilenceLog({ active, token, session, language, texts }: Props) {
                       <td>{entry.end_ms === undefined ? <strong>{t("ongoing")}</strong> : moment(entry.end_ms)}</td>
                       <td>{entry.end_ms === undefined ? DASH : clock(entry.end_ms - entry.start_ms)}</td>
                       <td>
-                        {entry.simulated ? <span className="nx-chip" data-state="sim">{air.simulated}</span> : null}
                         {entry.interrupted ? <span className="nx-chip" data-state="warn">{air.interrupted}</span> : null}
                       </td>
                     </tr>

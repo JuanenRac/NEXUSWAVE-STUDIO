@@ -1,4 +1,4 @@
-// NEXUSWAVE-STUDIO - browser test: the level meters of the simulated chain of the server move, are marked as simulated and
+// NEXUSWAVE-STUDIO - browser test: the level meters of the simulated chain of the server move, say once that they are simulated and
 // say there is no data when the server stops answering.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import { expect, test } from "@playwright/test";
@@ -19,7 +19,7 @@ test.afterAll(async () => {
   await stack?.stop();
 });
 
-test("the meters of each node move with the readings and are marked as simulated", async ({ page }) => {
+test("the meters of each node move with the readings and say once that they are simulated", async ({ page }) => {
   await page.goto(stack.url);
   await openArea(page, "accounts");
   await page.locator('input[name="name"]').fill("boss");
@@ -27,7 +27,9 @@ test("the meters of each node move with the readings and are marked as simulated
   await page.locator('form:has(input[name="name"]) button[type="submit"]').click();
   await openArea(page, "chain");
   const meters = page.getByRole("region", { name: "Audio chain" }).getByRole("group", { name: "Level meters: ip-mpx-sim" });
-  await expect(meters.getByText("SIMULATED").first()).toBeVisible();
+  await expect(page.getByTestId("simulated-mark")).toHaveText("Simulated data");
+  await expect(page.getByTestId("simulated-mark")).toHaveCount(1);
+  await expect(page.getByText("Simulated", { exact: true })).toHaveCount(0);
   await expect(meters).toHaveAttribute("data-state", "live");
   const left = meters.getByRole("meter", { name: "Input Left" });
   await expect(left).toHaveAttribute("aria-valuetext", /-\d+\.\d dBFS$/);

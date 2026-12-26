@@ -77,7 +77,7 @@ test("what the node reports is shown as simulated, holds the power and answers a
   const readings = node.getByTestId("transmitter-readings");
   await expect(readings).toContainText("300 W", slow);
   await expect(readings).toContainText("98 MHz", slow);
-  await expect(node.getByText("SIMULATED: these values", { exact: false })).toBeVisible();
+  await expect(page.getByTestId("simulated-mark")).toHaveCount(1);
   await expect(node.getByText("the interlock is open", { exact: false })).toBeVisible();
   // This server has no MQTT broker: nothing is sent and the screen says so.
   await node.getByLabel("Power (W)").fill("0");

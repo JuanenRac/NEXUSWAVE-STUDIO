@@ -6,10 +6,12 @@ import type { Session } from "../api/accounts";
 import { endWarning, type Alerts } from "../api/warnings";
 import type { Language } from "../locales/index";
 import { alertText } from "./alertText";
+import { useSimulatedSource } from "../simulated";
 
 export function WarningBanner({ alerts, session, language, onChange }: { alerts: Alerts | null; session: Session | null; language: Language; onChange: () => void }) {
   const t = alertText(language);
   const [failed, setFailed] = useState(false);
+  useSimulatedSource(alerts?.active.some((warning) => warning.simulated) === true);
   if (alerts === null || alerts.active.length === 0) return null;
   const token = session !== null && session.role !== "observer" ? session.token : null;
   const end = (nodeId: string) => {
@@ -26,7 +28,6 @@ export function WarningBanner({ alerts, session, language, onChange }: { alerts:
           {` — ${t("since")} ${moment(warning.start_ms)}, ${t("by")} ${warning.by}, `}
           {warning.max_s === 0 ? t("noLimit") : `${t("endsAt")} ${moment(warning.start_ms + warning.max_s * 1000)}`}
           {warning.answered ? "" : ` (${t("noAnswer")})`}
-          {warning.simulated ? <span className="nx-chip" data-state="sim">{t("simulated")}</span> : null}
           {token === null ? null : <button type="button" onClick={() => end(warning.node_id)}>{t("end")}</button>}
         </p>
       ))}

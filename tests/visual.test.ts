@@ -101,7 +101,7 @@ test("a path without a figure is a dash and a silent one says so", () => {
   const nodes: NetworkNode[] = [{ node_id: "ip-mpx-sim", updated_ms: 1, simulated: true, path_down: true, metrics: { path_a_up: 1, path_b_up: 0 } }];
   const html = renderToStaticMarkup(createElement(PathMap, { nodes, texts: NETWORK_TEXTS.en, source: "Audio input" }));
   assert.match(html, /data-tone="ok"[^]*receiving[^]*data-tone="error"[^]*silent/);
-  assert.match(html, /\(Simulated\)/);
+  assert.doesNotMatch(html, /Simulated/);
   assert.match(html, /<dd>\u2014<\/dd>/);
 });
 

@@ -51,8 +51,6 @@ body { font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 .nx-tile[data-level="ok"] { border-left-color: var(--nx-ok); }
 .nx-tile-name, .nx-tile-note { font-size: 0.78rem; color: var(--nx-muted); }
 .nx-tile-value { font-size: 1.35rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.nx-tile-sim { font-size: 0.72rem; color: var(--nx-warn); }
-.nx-tile-sim::before { content: "\25B3  "; }
 .nx-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
 .nx-reading { min-width: 0; padding: 0.6rem 0.75rem 0.75rem; border: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); border-top: 3px solid var(--nx-accent); border-radius: 12px; }
 .nx-reading h3 { margin: 0 0 0.5rem; }
@@ -62,7 +60,6 @@ body { font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 .nx-history-filters label { display: inline-flex; flex-direction: column; gap: 0.2rem; }
 .nx-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 0.75rem; }
 .nx-chart { min-width: 0; margin: 0; padding: 0.6rem 0.75rem; border: 1px solid color-mix(in srgb, var(--nx-line) 55%, transparent); border-radius: 12px; }
-.nx-chart[data-simulated] { border: 1px dashed var(--nx-warn); }
 .nx-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; font-weight: 700; margin-bottom: 0.4rem; }
 .nx-chart figcaption .nx-chip { font-weight: 400; }
 .nx-chart-plot { display: flex; gap: 0.4rem; }
@@ -199,7 +196,6 @@ legend { padding: 0 0.4rem; font-weight: 700; }
 .nx-power-slot { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* The transmitter node: what is simulated or held stands out, and the serial commands are easy to read. */
-.nx-sim-banner { padding: 0.55rem 0.8rem; border: 1px dashed var(--nx-warn); border-radius: 10px; color: var(--nx-warn); font-weight: 700; }
 .nx-hold { padding: 0.55rem 0.8rem; border: 2px solid var(--nx-warn); border-left-width: 8px; border-radius: 10px; }
 .nx-node-choice { display: inline-flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.5rem; }
 .nx-setup-box { margin: 0.75rem 0; }

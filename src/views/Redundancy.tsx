@@ -99,7 +99,6 @@ export function Redundancy({ data, state, session, language, texts }: Props) {
   return (
     <Panel id="redundancy" title={t.title} busy={state === "loading"}>
       <PanelHelp topic="redundancy" language={language} />
-      {data.simulated ? <p role="note">{texts.simulatedData}</p> : null}
       <p role="note">{t.selectionOnly}</p>
       {state === "ready" ? (data.chains.length === 0 ? <p>{t.none}</p> : null) : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {problem === null ? null : <p role="alert">{orderFailure(problem, t)}</p>}

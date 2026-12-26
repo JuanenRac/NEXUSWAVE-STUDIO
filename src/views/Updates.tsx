@@ -1,6 +1,7 @@
 // NEXUSWAVE-STUDIO - updating the server and Studio (administrator).
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
+import { useSimulatedSource } from "../simulated";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiError, cleanToken } from "../api/client";
 import { COMPONENTS, signatureHeader, UpdateApi, type Component, type UpdateStatus } from "../api/update";
@@ -23,6 +24,7 @@ export function Updates({ language, texts, session }: { language: Language; text
   const [status, setStatus] = useState<UpdateStatus | null>(null);
   const [message, setMessage] = useState<keyof Texts | null>(null);
   const [busy, setBusy] = useState(false);
+  useSimulatedSource(status?.simulated === true);
   // What was read with one token is not shown after it is gone.
   useEffect(() => {
     if (token === null) setStatus(null);

@@ -63,7 +63,6 @@ const T = {
   refused: ["refused by the node", "rechazada por el nodo", "vom Knoten abgelehnt", "refusée par le nœud", "rifiutata dal nodo", "ノードが拒否", "节点拒绝", "recusado pelo nó"],
   replaced: ["replaced by the other kind", "sustituida por el otro tipo", "durch die andere Art ersetzt", "remplacée par l’autre type", "sostituita dall’altro tipo", "別の種類に置換", "被另一类型取代", "substituído pelo outro tipo"],
   ongoing: ["On", "Activa", "Aktiv", "Active", "Attivo", "実行中", "进行中", "Ativo"],
-  simulated: ["Simulated", "Simulado", "Simuliert", "Simulé", "Simulato", "シミュレーション", "模拟", "Simulado"],
   node: ["Node", "Nodo", "Knoten", "Nœud", "Nodo", "ノード", "节点", "Nó"],
   atNode: ["the node itself", "el propio nodo", "der Knoten selbst", "le nœud lui-même", "il nodo stesso", "ノード自体", "节点本身", "o próprio nó"],
 } satisfies Record<string, Row>;

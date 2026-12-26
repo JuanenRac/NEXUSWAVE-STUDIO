@@ -21,7 +21,7 @@ export function PathMap({ nodes, texts, source }: { nodes: readonly NetworkNode[
   return (
     <ul className="nx-netmap">
       {nodes.map((node) => (
-        <li key={node.node_id} className="nx-net" data-simulated={node.simulated || undefined}>
+        <li key={node.node_id} className="nx-net">
           <div className="nx-net-end"><Icon name="network" size={26} /><span>{source}</span></div>
           <div className="nx-net-paths">
             {PATHS.map((path) => {
@@ -38,7 +38,7 @@ export function PathMap({ nodes, texts, source }: { nodes: readonly NetworkNode[
               );
             })}
           </div>
-          <div className="nx-net-end"><Icon name="node" size={26} /><span>{node.node_id}{node.simulated ? ` (${texts.simulated})` : ""}</span></div>
+          <div className="nx-net-end"><Icon name="node" size={26} /><span>{node.node_id}</span></div>
           <div className="nx-net-detail">
             <Facts items={[
               { icon: "clock", label: texts.sync_error_us, value: figure(node.metrics.sync_error_us) },

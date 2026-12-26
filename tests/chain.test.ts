@@ -70,7 +70,7 @@ test("level and drift are written with their units and sign", () => {
 
 test("every text the chain view uses exists, with content, in the eight languages", () => {
   const used = [
-    "chain", "simulatedData", "noChain", "noServer", "level", "clockDrift", "rtpReceived", "rtpLost", "rtpReordered",
+    "chain", "noChain", "noServer", "level", "clockDrift", "rtpReceived", "rtpLost", "rtpReordered",
     "limiter", "rdsPi", "rdsPs", "noPs", ...Object.values(LIMITER_TEXT),
   ];
   for (const [language, texts] of Object.entries(LANGUAGES)) {

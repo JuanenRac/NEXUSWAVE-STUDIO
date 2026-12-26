@@ -84,7 +84,7 @@ test("a wrong password says so and the right one shows the chain", async () => {
   await expect(panel().getByText("Signed in as boss")).toBeVisible();
   await openArea(page, "chain");
   await expect(page.getByRole("heading", { name: "Audio chain" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Audio chain" }).getByText("Simulated values: not measured on real equipment.")).toBeVisible();
+  await expect(page.getByTestId("simulated-mark")).toBeVisible();
   await expect(page.locator(".nx-chain-node").first()).toBeVisible();
   await openArea(page, "accounts");
 });

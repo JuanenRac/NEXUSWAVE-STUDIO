@@ -12,6 +12,7 @@ import { Panel } from "../ui/components/Panel";
 import { HEIGHT, nearest, paths, rangeOf, shortNumber, summary, toCsv, WIDTH } from "./historyChart";
 import { HISTORY_TEXTS, metricName, type HistoryTexts } from "./historyText";
 import { Icon, type IconName } from "../visual/Icon";
+import { useSimulatedSource } from "../simulated";
 
 export const SPANS = [
   { id: "15min", label: "15 min", ms: 900_000 },
@@ -39,11 +40,10 @@ function Chart({ series, data, language, t }: { series: HistorySeries; data: His
   };
   const figures = values === null ? DASH : `${t.lowest}: ${shortNumber(values.min)} · ${t.mean}: ${shortNumber(values.mean)} · ${t.highest}: ${shortNumber(values.max)} · ${t.last}: ${shortNumber(values.last)}`;
   return (
-    <figure className="nx-chart" data-simulated={series.simulated || undefined} data-kind={series.kind}>
+    <figure className="nx-chart" data-kind={series.kind}>
       <figcaption>
         <span className="nx-chart-name"><Icon name={KIND_ICONS[series.kind]} size={18} />{name}</span>
         <strong className="nx-chart-last">{values === null ? DASH : shortNumber(values.last)}</strong>
-        {series.simulated ? <span className="nx-chip" data-state="sim">{t.simulated}</span> : null}
       </figcaption>
       <div className="nx-chart-plot">
         <span className="nx-chart-axis" aria-hidden="true"><span>{values === null ? "" : shortNumber(range.high)}</span><span>{values === null ? "" : shortNumber(range.low)}</span></span>
@@ -56,7 +56,7 @@ function Chart({ series, data, language, t }: { series: HistorySeries; data: His
       </div>
       <p className="nx-chart-times" aria-hidden="true"><span>{moment(data.from_ms)}</span><span>{moment(data.to_ms)}</span></p>
       <p className="nx-chart-figures">
-        {chosen === null ? figures : `${moment(chosen.t_ms)}: ${shortNumber(chosen.mean)} (${shortNumber(chosen.min)} \u2013 ${shortNumber(chosen.max)})${chosen.simulated ? ` \u00b7 ${t.simulated}` : ""}`}
+        {chosen === null ? figures : `${moment(chosen.t_ms)}: ${shortNumber(chosen.mean)} (${shortNumber(chosen.min)} \u2013 ${shortNumber(chosen.max)})`}
       </p>
     </figure>
   );
@@ -110,6 +110,7 @@ export function History({ active, token, language, texts }: { active: boolean; t
   }, [active, token, chosen, span]);
 
   const shown = data !== null && data.node_id === node ? data : null;
+  useSimulatedSource(shown?.series.some((series) => series.simulated) === true);
   let note: string | null = null;
   if (problem === "none") note = t.noService;
   else if (problem !== null) note = texts[STATE_TEXT[problem as keyof typeof STATE_TEXT]];

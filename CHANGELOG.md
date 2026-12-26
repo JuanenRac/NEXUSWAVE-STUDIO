@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Simulated data is now said once, by one discreet mark in a corner that every section shows. The badges, the banner of the transmitter, the notes and the suffixes that repeated it on cards, charts, lists and drawings are gone. Exports keep their column of simulated values. Eight languages and tests.
+
 ## [0.1.0] - Visual pages with signal path, gauges and network maps
 
 - Path of the signal: a drawing from the audio input through processing, RDS and MPX to the transmitter, on the overview and on the audio chain page; choosing a stage opens its readings, and what is simulated is marked.

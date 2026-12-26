@@ -12,6 +12,7 @@ import { Panel } from "../ui/components/Panel";
 import { NETWORK_TEXTS, type NetworkTexts } from "./networkText";
 import { PathMap } from "../visual/PathMap";
 import { VISUAL_TEXTS } from "../visual/text";
+import { useSimulatedSource } from "../simulated";
 
 /** A figure that is not there does not apply: a dash, never a zero. */
 export function metricText(node: NetworkNode, metric: NetworkMetric, texts: NetworkTexts): string {
@@ -53,6 +54,7 @@ export function Network({ active, token, session, language }: { active: boolean;
     };
   }, [active, token]);
 
+  useSimulatedSource(data?.nodes.some((node) => node.simulated) === true);
   return (
     <Panel id="network" title={t.title}>
       <PanelHelp topic="network" language={language} />
@@ -81,7 +83,7 @@ export function Network({ active, token, session, language }: { active: boolean;
                 <tbody>
                   {data.nodes.map((node) => (
                     <tr key={node.node_id}>
-                      <th scope="row">{node.node_id}{node.simulated ? ` (${t.simulated})` : ""}</th>
+                      <th scope="row">{node.node_id}</th>
                       {NETWORK_METRICS.map((metric) => <td key={metric}>{metricText(node, metric, t)}</td>)}
                     </tr>
                   ))}

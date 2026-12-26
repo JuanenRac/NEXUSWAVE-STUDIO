@@ -20,8 +20,8 @@ const meters = {
   input: { left: { peak_dbfs: -6, rms_dbfs: -9 }, right: { peak_dbfs: -10.5, rms_dbfs: -13.4 }, silence: false, clipped_samples: 0 },
   mpx: { deviation_khz: 41.2, pilot_percent: 9, rds_percent: 2.6 },
 };
-const draw = (value: ChainNode, simulated: boolean, connected = true) =>
-  renderToStaticMarkup(createElement(NodeMeters, { node: value, simulated, connected, language: "en" }));
+const draw = (value: ChainNode, connected = true) =>
+  renderToStaticMarkup(createElement(NodeMeters, { node: value, connected, language: "en" }));
 
 test("the meters are asked for, and broken ones are dropped without losing the node", async () => {
   const urls: string[] = [];
@@ -74,20 +74,19 @@ test("the needle of the VU meter takes about 300 ms to get there and hardly over
   assert.equal(vuPosition(-12, -12), vuPosition(-18, -18));
 });
 
-test("the readings are written, computed ones marked, and without them the card says there is no data", () => {
-  const live = draw({ ...node, meters }, true);
-  assert.match(live, /SIMULATED/);
+test("the readings are written with no mark of their own, and without them the card says there is no data", () => {
+  const live = draw({ ...node, simulated: true, meters });
+  assert.doesNotMatch(live, /SIMULATED/);
   for (const value of ["-6.0", "-10.5", "41.2", "9.0", "2.6"]) assert.ok(live.includes(`>${value}<`), value);
-  const none = draw(node, false);
+  const none = draw(node);
   assert.match(none, /No level data/);
-  assert.doesNotMatch(none, /SIMULATED/);
   assert.doesNotMatch(none, /(ins-value|ins-gauge-value)"><span>-?\d/);
   // No audio has arrived: the input says so, and the composite is still read.
-  const quiet = draw({ ...node, meters: { window_ms: 500, mpx: meters.mpx } }, true);
+  const quiet = draw({ ...node, meters: { window_ms: 500, mpx: meters.mpx } });
   assert.match(quiet, /Input: No level data/);
   assert.match(quiet, />41\.2</);
   // The server stopped answering: what was last read is not shown as current.
-  const lost = draw({ ...node, meters }, true, false);
+  const lost = draw({ ...node, meters }, false);
   assert.match(lost, /No new readings/);
   assert.doesNotMatch(lost, /(ins-value|ins-gauge-value)"><span>-?\d/);
 });
