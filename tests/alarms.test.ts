@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { alarmText, CATALOGUE } from "../src/alarms/catalogue";
 import { acknowledgeAlarm, fetchAlarms, parseAlarms } from "../src/api/alarms";
+import { fetchAlarmSettings, parseAlarmSettings, saveAlarmLanguage } from "../src/api/alarmSettings";
 import { ApiError } from "../src/api/client";
 import { LANGUAGES, type Language } from "../src/locales/index";
 import { duration, lastedMs, readingOf } from "../src/views/alarmFormat";
@@ -65,4 +66,27 @@ test("a cleared alarm says how long it was active", () => {
   assert.equal(lastedMs(history, 1), null);
   assert.equal(lastedMs([at("cleared", 5)], 0), null);
   assert.deepEqual([duration(8_200), duration(125_000), duration(12_000_000), duration(-5)], ["8 s", "2 min 5 s", "3 h 20 min", "0 s"]);
+});
+
+test("the words of the server serve for a code the catalogue does not have, and the language of the screen is asked for", async () => {
+  const sent = { title: "Camino B caído", action: "Revise el camino B." };
+  assert.deepEqual(alarmText("audio_path_b_down", "es", sent), sent);
+  assert.notEqual(alarmText("level_silence", "es", sent).title, sent.title, "the catalogue comes first");
+  assert.equal(parseAlarms({ active: [{ ...active, ...sent }, { ...active, title: 3 }], history: [] }).active.length, 1);
+  const calls: string[] = [];
+  await fetchAlarms(async (url) => (calls.push(String(url)), new Response('{"active":[],"history":[]}')), null, "es");
+  assert.deepEqual(calls, ["/api/v1/alarms?lang=es"]);
+});
+
+test("the language of the messages is read and set, and what is not an answer of it is refused", async () => {
+  assert.deepEqual(parseAlarmSettings({ message_language: null }), { message_language: null });
+  assert.equal(parseAlarmSettings({ message_language: "xx" }), null);
+  assert.equal(parseAlarmSettings({}), null);
+  let sentBody = "";
+  const saved = await saveAlarmLanguage("de", "token", async (_url, init) => {
+    sentBody = String(init?.body);
+    return new Response('{"message_language":"de"}');
+  });
+  assert.deepEqual([saved.message_language, sentBody], ["de", '{"message_language":"de"}']);
+  await assert.rejects(fetchAlarmSettings(null, async () => new Response("{}", { status: 404 })), ApiError);
 });

@@ -32,6 +32,7 @@ const help: HelpText = {
       "Ogni allarme attivo mostra titolo, cosa fare, gravità, nodo e da quando. Se l'allarme porta una lettura o è indicato come simulato, compare anche questo, insieme a chi lo ha preso in carico.",
       "«{t.acknowledge}» è offerto a un operatore, tecnico o amministratore che ha effettuato l'accesso. Registra che l'allarme è stato visto; non lo chiude.",
       "«{t.alarmHistory}» elenca gli ultimi 20 eventi: scattato, preso in carico e rientrato, da chi, e per quanto tempo l'allarme è rimasto attivo.",
+      "«Lingua dei messaggi di allarme sugli altri schermi» imposta la lingua in cui il server li scrive per schermi e app che non ne scelgono una. «Come li scrivono i nodi» è l’impostazione di fabbrica. Questa console chiede sempre la propria lingua.",
     ],
     chain: [
       "Per ogni nodo della catena audio: livello in dBFS, deriva dell'orologio in ppm, pacchetti RTP ricevuti, persi e riordinati, limitatore di picco e PI e PS dell'RDS.",

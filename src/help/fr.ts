@@ -32,6 +32,7 @@ const help: HelpText = {
       "Chaque alarme active montre son titre, que faire, sa gravité, le nœud et depuis quand. Si l'alarme porte une mesure ou est marquée comme simulée, c'est affiché aussi, ainsi que la personne qui l'a acquittée.",
       "« {t.acknowledge} » est proposé à un opérateur, technicien ou administrateur connecté. Cela note que l'alarme a été vue ; elle n'est pas levée pour autant.",
       "« {t.alarmHistory} » liste les 20 derniers évènements : déclenchée, acquittée et levée, par qui, et combien de temps l'alarme est restée active.",
+      "« Langue des messages d’alarme sur les autres écrans » fixe la langue dans laquelle le serveur les écrit pour les écrans et applications qui n’en choisissent pas. « Tels que les nœuds les écrivent » est le réglage d’usine. Cette console demande toujours sa propre langue.",
     ],
     chain: [
       "Pour chaque nœud de la chaîne audio : niveau en dBFS, dérive d'horloge en ppm, paquets RTP reçus, perdus et réordonnés, limiteur de crêtes et PI et PS du RDS.",

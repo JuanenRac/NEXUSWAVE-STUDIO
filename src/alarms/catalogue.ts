@@ -12,7 +12,7 @@ interface Entry {
 
 export const CATALOGUE: Record<string, Entry> = catalogue;
 
-/** A code that is not in the catalogue is shown as it is, with no action. */
-export function alarmText(code: string, language: Language): { title: string; action: string } {
-  return Object.hasOwn(CATALOGUE, code) ? CATALOGUE[code].text[language] : { title: code, action: "" };
+/** A code that is not in the catalogue has the words the server sent with it, or is shown as it is, with no action. */
+export function alarmText(code: string, language: Language, sent: { title?: string; action?: string } = {}): { title: string; action: string } {
+  return Object.hasOwn(CATALOGUE, code) ? CATALOGUE[code].text[language] : { title: sent.title ?? code, action: sent.action ?? "" };
 }
