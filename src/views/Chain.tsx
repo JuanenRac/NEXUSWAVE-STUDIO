@@ -7,6 +7,7 @@ import type { Language, Texts } from "../locales/index";
 import { STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
+import { Icon } from "../visual/Icon";
 import { NodeMeters } from "./Meters";
 import { CONSOLE_TEXTS } from "./consoleText";
 import { Tile } from "./Tile";
@@ -23,24 +24,24 @@ export function Chain({ chain, state, language, texts }: { chain: ChainStatus; s
         const limiter = limiterState(node);
         return (
           <article key={node.node_id} className="nx-chain-node">
-            <h3>{node.node_id}</h3>
+            <h3><Icon name="node" />{node.node_id}</h3>
             <NodeMeters node={node} simulated={node.simulated ?? chain.simulated} connected={state === "ready"} language={language} />
-            <h4 className="nx-group">{c.audio}</h4>
+            <h4 className="nx-group"><Icon name="input" size={15} />{c.audio}</h4>
             <div className="nx-tiles">
-              <Tile label={texts.level} value={formatLevel(node)} />
-              <Tile label={texts.clockDrift} value={formatDrift(node)} />
-              <Tile label={texts.limiter} value={texts[LIMITER_TEXT[limiter]]} level={limiter === "active" ? "warn" : undefined} />
+              <Tile icon="speaker" label={texts.level} value={formatLevel(node)} />
+              <Tile icon="clock" label={texts.clockDrift} value={formatDrift(node)} />
+              <Tile icon="processing" label={texts.limiter} value={texts[LIMITER_TEXT[limiter]]} level={limiter === "active" ? "warn" : undefined} />
             </div>
-            <h4 className="nx-group">{c.network}</h4>
+            <h4 className="nx-group"><Icon name="network" size={15} />{c.network}</h4>
             <div className="nx-tiles">
-              <Tile label={texts.rtpReceived} value={String(node.rtp.received)} />
-              <Tile label={texts.rtpLost} value={String(node.rtp.lost)} note={`${lossPercent(node)} %`} level={node.rtp.lost > 0 ? "warn" : "ok"} />
-              <Tile label={texts.rtpReordered} value={String(node.rtp.reordered)} />
+              <Tile icon="ok" label={texts.rtpReceived} value={String(node.rtp.received)} />
+              <Tile icon="warn" label={texts.rtpLost} value={String(node.rtp.lost)} note={`${lossPercent(node)} %`} level={node.rtp.lost > 0 ? "warn" : "ok"} />
+              <Tile icon="branch" label={texts.rtpReordered} value={String(node.rtp.reordered)} />
             </div>
-            <h4 className="nx-group">{c.rds}</h4>
+            <h4 className="nx-group"><Icon name="rds" size={15} />{c.rds}</h4>
             <div className="nx-tiles">
-              <Tile label={texts.rdsPi} value={node.rds.pi} />
-              <Tile label={texts.rdsPs} value={node.rds.ps === "" ? texts.noPs : node.rds.ps} />
+              <Tile icon="version" label={texts.rdsPi} value={node.rds.pi} />
+              <Tile icon="rds" label={texts.rdsPs} value={node.rds.ps === "" ? texts.noPs : node.rds.ps} />
             </div>
           </article>
         );

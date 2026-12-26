@@ -38,8 +38,10 @@ test("the silence switch starts off, the log records and the history hours are c
   await silence.getByRole("button", { name: "Save", exact: true }).click();
   await expect(silence.getByText("Saved.")).toBeVisible(slow);
   const log = page.getByRole("region", { name: "Emission log", exact: true }).first();
-  await expect(log.getByRole("cell", { name: "On air" })).toBeVisible(slow);
-  await expect(log.getByText("Simulated", { exact: true }).first()).toBeVisible();
+  // The periods are shown as cards; the table of them is folded underneath.
+  await expect(log.getByText("Simulated", { exact: true }).first()).toBeVisible(slow);
+  await log.getByText("Table", { exact: true }).click();
+  await expect(log.getByRole("cell", { name: "On air" })).toBeVisible();
   const download = page.waitForEvent("download");
   await log.getByRole("button", { name: "Download CSV" }).click();
   expect((await download).suggestedFilename()).toBe("emission-log.csv");

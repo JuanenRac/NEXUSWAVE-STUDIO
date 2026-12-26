@@ -3,6 +3,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import type { Language } from "../locales/index";
+import { Ring } from "../visual/parts";
 import { SHELL_TEXTS } from "./shellText";
 
 export function SignInBrand({ language }: { language: Language }) {
@@ -15,7 +16,7 @@ export function SignInBrand({ language }: { language: Language }) {
   );
 }
 
-export function Hero({ language, label, value, tone }: { language: Language; label: string; value: string; tone: "ok" | "warn" }) {
+export function Hero({ language, label, value, tone, share }: { language: Language; label: string; value: string; tone: "ok" | "warn"; share: number | null }) {
   const t = SHELL_TEXTS[language];
   return (
     <section className="nx-hero">
@@ -25,8 +26,7 @@ export function Hero({ language, label, value, tone }: { language: Language; lab
         <p className="nx-hero-text">{t.heroText}</p>
       </div>
       <div className="nx-hero-state" data-tone={tone}>
-        <span>{label}</span>
-        <strong>{value}</strong>
+        <Ring share={share} value={value} label={label} tone={tone} size={104} />
       </div>
     </section>
   );

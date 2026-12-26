@@ -14,6 +14,7 @@ import { Panel } from "../ui/components/Panel";
 import { readingOf } from "./alarmFormat";
 import { AlarmHistory } from "./AlarmHistory";
 import { AlarmLanguage } from "./AlarmLanguage";
+import { Tile } from "./Tile";
 
 interface Props {
   alarms: AlarmsData;
@@ -60,6 +61,14 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
       <AlarmLanguage token={session === null ? null : session.token} editor={session !== null && (session.role === "admin" || session.role === "technician")} language={language} />
       {state === "ready" ? null : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {failed ? <p role="alert">{texts.acknowledgeFailed}</p> : null}
+      {state !== "ready" ? null : (
+        <div className="nx-tiles nx-tiles-big">
+          {([["critical", "critical", texts.severityCritical], ["warning", "warn", texts.severityWarning], ["info", "info", texts.severityInfo]] as const).map(([severity, icon, label]) => {
+            const count = alarms.active.filter((alarm) => alarm.severity === severity).length;
+            return <Tile key={severity} icon={icon} label={label} value={String(count)} level={count === 0 ? "ok" : "warn"} />;
+          })}
+        </div>
+      )}
       {state !== "ready" && shown.length === 0 ? null : (
         <AlarmList
           alarms={shown}

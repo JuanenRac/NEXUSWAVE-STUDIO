@@ -5,7 +5,8 @@ import { useState } from "react";
 import { alarmText } from "../alarms/catalogue";
 import { SEVERITIES, type HistoryEntry, type Severity } from "../api/alarms";
 import type { Language, Texts } from "../locales/index";
-import { duration, filterHistory, historyCsv, lastedMs } from "./alarmFormat";
+import { Icon } from "../visual/Icon";
+import { duration,filterHistory, historyCsv, lastedMs } from "./alarmFormat";
 import { CONSOLE_TEXTS } from "./consoleText";
 import { saveFile } from "./saveFile";
 
@@ -51,12 +52,13 @@ export function AlarmHistory({ history, language, texts }: { history: readonly H
         </button>
       </div>
       {found.length === 0 ? <p className="nx-empty">{t.noMatch}</p> : null}
-      <ul>
+      <ul className="nx-events">
         {found.slice(0, shown).map(({ entry, index }) => (
-          <li key={index}>
-            {time(entry.at_ms)} - {entry.node_id} - {alarmText(entry.code, language, entry).title} - {texts[KIND_TEXT[entry.kind]]}
-            {entry.actor === undefined ? "" : ` ${by(entry.actor)}`}
-            {lasted(index)}
+          <li key={index} className="nx-event" data-tone={entry.kind === "cleared" ? "ok" : entry.severity === "critical" ? "error" : entry.severity === "warning" ? "warn" : undefined}>
+            <Icon name={entry.kind === "cleared" ? "ok" : entry.kind === "acknowledged" ? "user" : entry.severity === "critical" ? "critical" : entry.severity === "warning" ? "warn" : "info"} size={22} />
+            <strong>{alarmText(entry.code, language, entry).title}</strong>
+            <span>{entry.node_id} - {texts[KIND_TEXT[entry.kind]]}{entry.actor === undefined ? "" : ` ${by(entry.actor)}`}{lasted(index)}</span>
+            <span className="nx-event-time">{time(entry.at_ms)}</span>
           </li>
         ))}
       </ul>

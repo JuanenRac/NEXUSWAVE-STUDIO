@@ -15,6 +15,10 @@ import { Panel } from "../ui/components/Panel";
 import { HISTORY_TEXTS, metricName } from "./historyText";
 import { HOLD_TEXT, holdNow, latestFigures, limitedText, orderText, OTHER_METRICS, powerFailure } from "./transmitterFormat";
 import { transmitterText } from "./transmitterText";
+import { Tile } from "./Tile";
+import type { IconName } from "../visual/Icon";
+import { ratio } from "../visual/model";
+import { Lamp, Ring } from "../visual/parts";
 import type { Power } from "../usePower";
 
 /** The history gives the figures the report does not carry; older points are not of now. */
@@ -114,12 +118,8 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
   const timetable = status !== null && status.programme.enabled && status.programme.send === true;
   const valid = watts.trim() !== "" && Number.isFinite(Number(watts)) && Number(watts) >= 0 && Number(watts) <= 100_000;
   const inWatts = (value: number | null | undefined): string => (value === null || value === undefined ? DASH : `${value} W`);
-  const tile = (name: string, value: string, level?: "ok" | "warn") => (
-    <div className="nx-tile" data-level={level}>
-      <span className="nx-tile-name">{name}</span>
-      <span className="nx-tile-value">{value}</span>
-      {report?.simulated === true ? <span className="nx-tile-sim">{HISTORY_TEXTS[language].simulated}</span> : null}
-    </div>
+  const tile = (icon: IconName, name: string, value: string, level?: "ok" | "warn") => (
+    <Tile icon={icon} label={name} value={value} level={level} simulated={report?.simulated === true ? HISTORY_TEXTS[language].simulated : undefined} />
   );
 
   const commands = (list: readonly (readonly [string, "hintPower" | "hintMax" | "hintSim" | "hintReadings" | null])[]) => (
@@ -137,14 +137,23 @@ export function Transmitter({ language, nodes, session, token, power, active }: 
       <>
         {report.simulated ? <p className="nx-sim-banner" role="note">{t("simulatedBanner")}</p> : null}
         {report.stale ? <p role="alert">{t("stale")}</p> : null}
+        <div className="nx-rings">
+          <Ring share={ratio(report.power_w, report.max_w)} value={inWatts(report.power_w)} label={t("output")} tone={report.fault ? "error" : "ok"} />
+          <Ring share={ratio(report.setpoint_w, report.max_w)} value={inWatts(report.setpoint_w)} label={t("setpoint")} />
+          <div className="nx-lamps">
+            <Lamp tone={report.interlock_open ? "warn" : "ok"} icon="lock">{t("interlock")}: {t(report.interlock_open ? "open" : "closed")}</Lamp>
+            <Lamp tone={report.muted ? "warn" : "ok"} icon={report.muted ? "mute" : "speaker"}>{t("silence")}: {t(report.muted ? "muted" : "unmuted")}</Lamp>
+            <Lamp tone={report.fault ? "error" : "ok"} icon={report.fault ? "critical" : "ok"}>{t("fault")}: {t(report.fault ? "faultYes" : "faultNo")}</Lamp>
+          </div>
+        </div>
         <div className="nx-tiles" data-testid="transmitter-readings">
-          {tile(t("output"), inWatts(report.power_w))}
-          {tile(t("setpoint"), inWatts(report.setpoint_w))}
-          {tile(t("nodeMax"), report.max_w ? `${report.max_w} W` : t("notSet"), report.max_w ? undefined : "warn")}
-          {tile(t("frequency"), figures.frequency_mhz === undefined ? DASH : `${figures.frequency_mhz} MHz`)}
-          {tile(t("interlock"), t(report.interlock_open ? "open" : "closed"), report.interlock_open ? "warn" : "ok")}
-          {tile(t("silence"), t(report.muted ? "muted" : "unmuted"), report.muted ? "warn" : "ok")}
-          {tile(t("fault"), t(report.fault ? "faultYes" : "faultNo"), report.fault ? "warn" : "ok")}
+          {tile("power", t("output"), inWatts(report.power_w))}
+          {tile("profile", t("setpoint"), inWatts(report.setpoint_w))}
+          {tile("shield", t("nodeMax"), report.max_w ? `${report.max_w} W` : t("notSet"), report.max_w ? undefined : "warn")}
+          {tile("wave", t("frequency"), figures.frequency_mhz === undefined ? DASH : `${figures.frequency_mhz} MHz`)}
+          {tile("lock", t("interlock"), t(report.interlock_open ? "open" : "closed"), report.interlock_open ? "warn" : "ok")}
+          {tile("mute", t("silence"), t(report.muted ? "muted" : "unmuted"), report.muted ? "warn" : "ok")}
+          {tile("warn", t("fault"), t(report.fault ? "faultYes" : "faultNo"), report.fault ? "warn" : "ok")}
         </div>
         {OTHER_METRICS.every((metric) => figures[metric] === undefined) ? null : (
           <>

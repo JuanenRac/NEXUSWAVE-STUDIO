@@ -13,6 +13,10 @@ import { EVENT_TEXT, HEALTH_TEXT, LEG_TEXT, LOCK_TEXT, orderFailure } from "./op
 import { OPERATION_TEXTS } from "./operationText";
 import { CONSOLE_TEXTS } from "./consoleText";
 import { describeReason, reasonText } from "./reasonText";
+import { Icon } from "../visual/Icon";
+import { LegMap } from "../visual/LegMap";
+import { Facts } from "../visual/parts";
+import { VISUAL_TEXTS } from "../visual/text";
 
 export const HISTORY_SHOWN = 20;
 
@@ -39,25 +43,14 @@ export function Redundancy({ data, state, session, language, texts }: Props) {
 
   const view = (chain: Chain) => (
     <article key={chain.chain_id} className="nx-chain-node">
-      <h3>{chain.chain_id}</h3>
-      <dl>
-        <dt>{t.active}</dt>
-        <dd>{t[LEG_TEXT[chain.active]]}</dd>
-        <dt>{t.mode}</dt>
-        <dd>{chain.mode === "manual" ? t.manual : t.automatic}</dd>
-        {chain.locks.length === 0 ? null : (
-          <>
-            <dt>{t.locks}</dt>
-            {chain.locks.map((lock) => <dd key={lock}>{t[LOCK_TEXT[lock]]}</dd>)}
-          </>
-        )}
-        {chain.last_switch_ms === undefined ? null : (
-          <>
-            <dt>{t.lastSwitch}</dt>
-            <dd>{time(chain.last_switch_ms)}</dd>
-          </>
-        )}
-      </dl>
+      <h3><Icon name="branch" />{chain.chain_id}</h3>
+      <LegMap chain={chain} name={(leg) => t[LEG_TEXT[leg]]} output={VISUAL_TEXTS[language].output} />
+      <Facts items={[
+        { icon: "branch", label: t.active, value: t[LEG_TEXT[chain.active]] },
+        { icon: chain.mode === "manual" ? "user" : "processing", label: t.mode, value: chain.mode === "manual" ? t.manual : t.automatic },
+        ...(chain.locks.length === 0 ? [] : [{ icon: "lock" as const, label: t.locks, value: chain.locks.map((lock) => t[LOCK_TEXT[lock]]).join(", "), tone: "warn" as const }]),
+        ...(chain.last_switch_ms === undefined ? [] : [{ icon: "clock" as const, label: t.lastSwitch, value: time(chain.last_switch_ms) }]),
+      ]} />
       <div className="nx-legs">
         {chain.legs.map((leg) => (
           <section key={leg.leg} className="nx-leg" data-health={leg.health} data-active={leg.leg === chain.active || undefined} aria-label={t[LEG_TEXT[leg.leg]]}>
@@ -88,11 +81,13 @@ export function Redundancy({ data, state, session, language, texts }: Props) {
       {chain.events.length === 0 ? null : (
         <details>
           <summary>{t.history}</summary>
-          <ul>
+          <ul className="nx-events">
             {[...chain.events].reverse().slice(0, HISTORY_SHOWN).map((event) => (
-              <li key={event.sequence}>
-                {time(event.time_ms)} - {t[EVENT_TEXT[event.kind]]}
-                {event.leg === undefined ? "" : ` - ${t[LEG_TEXT[event.leg]]}`} - {describeReason(event.reason, language)}{event.by === undefined ? "" : ` - ${event.by}`}
+              <li key={event.sequence} className="nx-event" data-tone={event.kind === "locked" || event.kind === "no_usable_standby" ? "warn" : undefined}>
+                <Icon name={event.kind === "switch" ? "branch" : event.kind.startsWith("override") ? "user" : event.kind.includes("lock") ? "lock" : "info"} size={22} />
+                <strong>{t[EVENT_TEXT[event.kind]]}{event.leg === undefined ? "" : ` - ${t[LEG_TEXT[event.leg]]}`}</strong>
+                <span>{describeReason(event.reason, language)}{event.by === undefined ? "" : ` - ${event.by}`}</span>
+                <span className="nx-event-time">{time(event.time_ms)}</span>
               </li>
             ))}
           </ul>

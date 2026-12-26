@@ -11,6 +11,7 @@ import type { Language, Texts } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { HEIGHT, nearest, paths, rangeOf, shortNumber, summary, toCsv, WIDTH } from "./historyChart";
 import { HISTORY_TEXTS, metricName, type HistoryTexts } from "./historyText";
+import { Icon, type IconName } from "../visual/Icon";
 
 export const SPANS = [
   { id: "15min", label: "15 min", ms: 900_000 },
@@ -22,6 +23,7 @@ export const SPANS = [
 ] as const;
 
 const DASH = "\u2014";
+const KIND_ICONS: Record<HistorySeries["kind"], IconName> = { mpx: "mpx", source: "source", processing: "processing", chain: "wave", transmitter: "tx" };
 
 function Chart({ series, data, language, t }: { series: HistorySeries; data: HistoryData; language: Language; t: HistoryTexts }) {
   const [share, setShare] = useState<number | null>(null);
@@ -37,9 +39,10 @@ function Chart({ series, data, language, t }: { series: HistorySeries; data: His
   };
   const figures = values === null ? DASH : `${t.lowest}: ${shortNumber(values.min)} · ${t.mean}: ${shortNumber(values.mean)} · ${t.highest}: ${shortNumber(values.max)} · ${t.last}: ${shortNumber(values.last)}`;
   return (
-    <figure className="nx-chart" data-simulated={series.simulated || undefined}>
+    <figure className="nx-chart" data-simulated={series.simulated || undefined} data-kind={series.kind}>
       <figcaption>
-        <span>{name}</span>
+        <span className="nx-chart-name"><Icon name={KIND_ICONS[series.kind]} size={18} />{name}</span>
+        <strong className="nx-chart-last">{values === null ? DASH : shortNumber(values.last)}</strong>
         {series.simulated ? <span className="nx-chip" data-state="sim">{t.simulated}</span> : null}
       </figcaption>
       <div className="nx-chart-plot">

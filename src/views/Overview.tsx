@@ -9,6 +9,8 @@ import { STATE_TEXT, type LoadState } from "../loadState";
 import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
 import { StatusBadge } from "../ui/components/StatusBadge";
+import { Icon } from "../visual/Icon";
+import { Facts } from "../visual/parts";
 import { CONSOLE_TEXTS } from "./consoleText";
 import { heardAgo, sortNodes } from "./nodeCards";
 
@@ -33,19 +35,18 @@ export function Overview({ nodes, state, alarms, onAlarms, language, texts }: Pr
           const mine = alarms.filter((alarm) => alarm.node_id === node.node_id).length;
           const heard = heardAgo(node.last_seen_ms, now, language);
           return (
-            <li key={node.node_id} className="nx-card" data-state={!node.online || mine > 0 ? "warn" : "ok"}>
+            <li key={node.node_id} className="nx-card" data-state={!node.online || mine > 0 ? "warn" : "ok"} data-online={node.online}>
               <div className="nx-card-head">
+                <span className="nx-avatar"><Icon name="node" size={24} /></span>
                 <span className="nx-card-name">{node.node_id}</span>
                 <StatusBadge online={node.online} label={node.online ? texts.online : texts.offline} />
               </div>
-              <dl>
-                <dt>{t.lastHeard}</dt>
-                <dd>{heard ?? "\u2014"}</dd>
-                <dt>{t.lastMessage}</dt>
-                <dd>{node.last_message === "" ? "\u2014" : node.last_message}</dd>
-              </dl>
-              {mine === 0 ? <p className="nx-card-note">{t.noNodeAlarms}</p> : (
-                <button type="button" onClick={onAlarms}>{t.nodeAlarms}: {mine}</button>
+              <Facts items={[
+                { icon: "clock", label: t.lastHeard, value: heard ?? "\u2014" },
+                { icon: "send", label: t.lastMessage, value: node.last_message === "" ? "\u2014" : node.last_message },
+              ]} />
+              {mine === 0 ? <p className="nx-card-note"><Icon name="ok" size={15} />{t.noNodeAlarms}</p> : (
+                <button type="button" onClick={onAlarms}><Icon name="alarm" size={15} />{t.nodeAlarms}: {mine}</button>
               )}
             </li>
           );

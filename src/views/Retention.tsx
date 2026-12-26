@@ -10,6 +10,8 @@ import type { Language, Texts } from "../locales/index";
 import { failureState, STATE_TEXT } from "../loadState";
 import { Panel } from "../ui/components/Panel";
 import { RETENTION_TEXTS } from "./retentionText";
+import { ratio } from "../visual/model";
+import { Facts, Ring } from "../visual/parts";
 
 export const PRESETS = [24, 48, 168, 720] as const;
 const size = (bytes: number): string =>
@@ -69,18 +71,16 @@ export function Retention({ active, token, session, language, texts }: { active:
       <PanelHelp topic="retention" language={language} />
       {problem !== null ? <p role="alert">{problem}</p> : data === null ? <p className="nx-empty">{texts.loading}</p> : (
         <>
-          <dl>
-            <dt>{t.current}</dt>
-            <dd data-testid="retention-current">{data.retention_hours === 0 ? t.off : hours(data.retention_hours)}</dd>
-            <dt>{t.most}</dt>
-            <dd>{hours(data.max_hours)} ({t[data.limited_by]})</dd>
-            <dt>{t.used}</dt>
-            <dd>{size(data.used_bytes)}</dd>
-            <dt>{t.perDay}</dt>
-            <dd>{size(data.bytes_per_hour * 24)}</dd>
-            <dt>{t.free}</dt>
-            <dd>{data.disk_free_bytes === null ? "\u2014" : size(data.disk_free_bytes)}</dd>
-          </dl>
+          <div className="nx-rings">
+            <Ring share={ratio(data.retention_hours, data.max_hours)} value={hours(data.retention_hours)} label={t.current} />
+          </div>
+          <Facts items={[
+            { icon: "clock", label: t.current, value: <span data-testid="retention-current">{data.retention_hours === 0 ? t.off : hours(data.retention_hours)}</span> },
+            { icon: "shield", label: t.most, value: `${hours(data.max_hours)} (${t[data.limited_by]})` },
+            { icon: "disk", label: t.used, value: size(data.used_bytes) },
+            { icon: "chart", label: t.perDay, value: size(data.bytes_per_hour * 24) },
+            { icon: "memory", label: t.free, value: data.disk_free_bytes === null ? "\u2014" : size(data.disk_free_bytes) },
+          ]} />
           {data.kept ? null : <p role="note">{t.memoryOnly}</p>}
           {editor === null ? <p>{t.signIn}</p> : (
             <form onSubmit={submit}>

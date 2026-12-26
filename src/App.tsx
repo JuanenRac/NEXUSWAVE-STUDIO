@@ -43,6 +43,8 @@ import { Retention } from "./views/Retention";
 import { Redundancy } from "./views/Redundancy";
 import { System } from "./views/System";
 import { Updates } from "./views/Updates";
+import { ratio } from "./visual/model";
+import { SignalPath } from "./visual/SignalPath";
 
 export function App() {
   const [language, setLanguage] = useState<Language>(() => pickLanguage(loadLanguage() ?? navigator.language));
@@ -179,9 +181,10 @@ export function App() {
   // Read by the timer of the chain without starting it again when the area changes.
   metersShown.current = !gate && (area === "status" || area === "chain");
 
+
   return (
     <div className="nx-shell" data-gate={gate ? "" : undefined} data-menu={folded && !gate ? "folded" : undefined}>
-      <Sidebar language={language} areas={areas} area={area} onChoose={setArea} folded={folded} onFold={fold} />
+      <Sidebar language={language} areas={areas} area={area} onChoose={setArea} folded={folded} onFold={fold} alarms={gate ? 0 : alarms.active.length} />
       <header>
         {gate ? null : <div className="nx-top-title" aria-hidden="true"><AreaIcon area={area} /><span>{areaName(area, language)}</span></div>}
         <div className="nx-status">
@@ -213,8 +216,9 @@ export function App() {
         {gate ? <p key="intro" role="status">{texts.signInFirst}</p> : null}
         {/* Every section stays mounted and only the chosen one is shown: what was typed or opened is not lost. */}
         <div key="status" className="nx-area" hidden={area !== "status"}>
-          {gate ? null : <Hero language={language} label={nav.nodesOnline} value={nodesState === "ready" ? `${online} / ${nodes.length}` : "\u2014"} tone={nodesState === "ready" && online === nodes.length && nodes.length > 0 ? "ok" : "warn"} />}
-          {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} chainState={chainState} redundancy={redundancy} automation={automation} language={language} texts={texts} />}
+          {gate ? null : <Hero language={language} label={nav.nodesOnline} value={nodesState === "ready" ? `${online} / ${nodes.length}` : "\u2014"} tone={nodesState === "ready" && online === nodes.length && nodes.length > 0 ? "ok" : "warn"} share={nodesState === "ready" ? ratio(online, nodes.length) : null} />}
+          {gate ? null : <SignalPath id="path" chain={chain} nodes={nodes} token={readWith} active={area === "status"} language={language} texts={texts} onOpen={setArea} />}
+          {gate ? null : <Glance nodes={nodes} nodesState={nodesState} alarms={alarms} alarmsState={alarmsState} chain={chain} chainState={chainState} redundancy={redundancy} automation={automation} language={language} texts={texts} onOpen={setArea} />}
           {gate ? null : <Overview nodes={nodes} state={nodesState} alarms={alarms.active} onAlarms={() => setArea("alarms")} language={language} texts={texts} />}
         </div>
         <div key="history" className="nx-area" hidden={area !== "history"}>
@@ -224,6 +228,7 @@ export function App() {
           {gate ? null : <Alarms alarms={alarms} state={alarmsState} session={session} language={language} texts={texts} />}
         </div>
         <div key="chain" className="nx-area" hidden={area !== "chain"}>
+          {gate ? null : <SignalPath id="path-chain" chain={chain} nodes={nodes} token={readWith} active={area === "chain"} language={language} texts={texts} onOpen={setArea} />}
           {gate ? null : <Chain chain={chain} state={chainState} language={language} texts={texts} />}
           {gate ? null : <Network active={area === "chain"} token={readWith} session={session} language={language} />}
           {gate ? null : <Redundancy data={redundancy} state={redundancyState} session={session} language={language} texts={texts} />}
