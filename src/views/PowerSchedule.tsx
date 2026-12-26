@@ -15,6 +15,8 @@ import { HOLD_TEXT, isHold, orderText, limitedText } from "./transmitterFormat";
 import { transmitterText } from "./transmitterText";
 import type { Power } from "../usePower";
 import { RowList, type Field, type ListTexts, type Row } from "./RowList";
+import { Icon } from "../visual/Icon";
+import { Week } from "../visual/Week";
 
 const clock = (at: number, language: Language): string => new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(at);
 // 4 January 2026 is a Sunday.
@@ -187,20 +189,22 @@ export function PowerSchedule({ language, nodes, session, power }: { language: L
             </button>
             {saved ? <p role="status">{t("saved")}</p> : null}
           </fieldset>
-          <div className="nx-week" role="group" aria-label={t("week")}>
-            {days.map((name, day) => (
-              <div key={day}>
-                <strong>{name}</strong>
-                {draft.slots.filter((slot) => slot.enabled && (slot.days.length === 0 || slot.days.includes(day))).map((slot, index) => (
-                  <span key={index}>{slot.from}-{slot.to} {slot.power_w} W</span>
-                ))}
-              </div>
-            ))}
-          </div>
+          <Week label={t("week")} days={days.map((name, day) => ({
+            name,
+            slots: draft.slots.filter((slot) => slot.enabled && (slot.days.length === 0 || slot.days.includes(day)))
+              .map((slot) => ({ from: slot.from, to: slot.to, key: `${slot.power_w} W`, text: `${slot.power_w} W` })),
+          }))} />
           {status.changes.length === 0 ? null : (
             <details>
               <summary>{t("changes")}</summary>
-              <ul>{status.changes.slice(0, 10).map((entry) => <li key={entry.at_ms}>{clock(entry.at_ms, language)} - {entry.power_w} W{entry.reason === undefined ? "" : ` (${reasonName(entry.reason)})`}</li>)}</ul>
+              <ul className="nx-events">{status.changes.slice(0, 10).map((entry) => (
+                <li key={entry.at_ms} className="nx-event">
+                  <Icon name="power" size={22} />
+                  <strong>{entry.power_w} W</strong>
+                  {entry.reason === undefined ? null : <span>{reasonName(entry.reason)}</span>}
+                  <span className="nx-event-time">{clock(entry.at_ms, language)}</span>
+                </li>
+              ))}</ul>
             </details>
           )}
         </>

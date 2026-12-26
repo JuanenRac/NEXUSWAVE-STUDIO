@@ -14,6 +14,9 @@ import { CONSOLE_TEXTS } from "./consoleText";
 import { saveFile } from "./saveFile";
 import { filterLog, HOT_C, LOG_LEVELS, usedShare, type Share } from "./systemFormat";
 import { Tile } from "./Tile";
+import type { IconName } from "../visual/Icon";
+import { ratio } from "../visual/model";
+import { Ring } from "../visual/parts";
 
 const LOG_TEXT = { info: "logInfo", warn: "logWarn", error: "logError" } as const;
 
@@ -79,17 +82,10 @@ export function System({ active, language, session }: { active: boolean; languag
   const memory = summary === null ? null : usedShare(summary.memoryTotal, summary.memoryFree);
   const disk = summary === null ? null : usedShare(summary.diskTotal, summary.diskFree);
   const amounts = (free: number | null, total: number | null): string => (free === null || total === null ? "\u2014" : `${megabytes(free)} / ${megabytes(total)}`);
-  const used = (label: string, value: string, share: Share | null) => (
-    <div className="nx-tile" data-level={share?.high ? "warn" : undefined}>
-      <span className="nx-tile-name">{label}</span>
-      <span className="nx-tile-value">{value}</span>
-      {share === null ? null : (
-        <>
-          <meter min={0} max={100} high={89} optimum={0} value={share.percent} aria-label={`${label}: ${c.used}`} />
-          <span className="nx-tile-note">{c.used}: {share.percent} %</span>
-        </>
-      )}
-    </div>
+  const used = (icon: IconName, label: string, value: string, share: Share | null) => (
+    <Tile icon={icon} label={label} value={value} level={share?.high ? "warn" : undefined} note={share === null ? undefined : `${c.used}: ${share.percent} %`}>
+      {share === null ? null : <meter min={0} max={100} high={89} optimum={0} value={share.percent} aria-label={`${label}: ${c.used}`} />}
+    </Tile>
   );
   const shownLines = lines === null ? null : filterLog(lines, level, search);
 
@@ -116,17 +112,24 @@ export function System({ active, language, session }: { active: boolean; languag
           )}
           {message !== null ? <p role="alert">{texts[message]}</p> : null}
           {summary === null ? null : (
-            <div className="nx-tiles nx-system">
-              <Tile label={texts.version} value={summary.version ?? "\u2014"} />
-              <Tile label={texts.uptime} value={summary.uptimeS === null ? "\u2014" : duration(summary.uptimeS)} />
-              {used(texts.memory, amounts(summary.memoryFree, summary.memoryTotal), memory)}
-              {used(texts.disk, amounts(summary.diskFree, summary.diskTotal), disk)}
-              <Tile label={texts.temperature} value={summary.temperatureC === null ? "\u2014" : `${summary.temperatureC.toFixed(1)} \u00b0C`}
-                level={summary.temperatureC === null ? undefined : summary.temperatureC >= HOT_C ? "warn" : "ok"} />
-              <Tile label={texts.storage} value={summary.storage ?? "\u2014"} />
-              <Tile label={texts.mqtt} value={summary.mqtt ?? "\u2014"} />
-              <Tile label={texts.updates} value={summary.updates ?? "\u2014"} />
+            <>
+            <div className="nx-rings">
+              {memory === null ? null : <Ring share={memory.percent / 100} value={`${memory.percent} %`} label={texts.memory} tone={memory.high ? "warn" : "ok"} />}
+              {disk === null ? null : <Ring share={disk.percent / 100} value={`${disk.percent} %`} label={texts.disk} tone={disk.high ? "warn" : "ok"} />}
+              {summary.temperatureC === null ? null : <Ring share={ratio(summary.temperatureC, 100)} value={`${summary.temperatureC.toFixed(0)} \u00b0C`} label={texts.temperature} tone={summary.temperatureC >= HOT_C ? "warn" : "ok"} />}
             </div>
+            <div className="nx-tiles nx-system">
+              <Tile icon="version" label={texts.version} value={summary.version ?? "\u2014"} />
+              <Tile icon="clock" label={texts.uptime} value={summary.uptimeS === null ? "\u2014" : duration(summary.uptimeS)} />
+              {used("memory", texts.memory, amounts(summary.memoryFree, summary.memoryTotal), memory)}
+              {used("disk", texts.disk, amounts(summary.diskFree, summary.diskTotal), disk)}
+              <Tile icon="temp" label={texts.temperature} value={summary.temperatureC === null ? "\u2014" : `${summary.temperatureC.toFixed(1)} \u00b0C`}
+                level={summary.temperatureC === null ? undefined : summary.temperatureC >= HOT_C ? "warn" : "ok"} />
+              <Tile icon="disk" label={texts.storage} value={summary.storage ?? "\u2014"} />
+              <Tile icon="broker" label={texts.mqtt} value={summary.mqtt ?? "\u2014"} />
+              <Tile icon="update" label={texts.updates} value={summary.updates ?? "\u2014"} />
+            </div>
+            </>
           )}
           {summary !== null && !summary.restart ? <p>{texts.restartOff}</p> : null}
           {token !== null ? <p>{texts.diagnosticsNote}</p> : null}

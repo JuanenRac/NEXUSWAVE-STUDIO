@@ -7,6 +7,8 @@ import { HELP_TEXTS, searchHelp } from "../help/help";
 import type { Language } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { SYSTEM_TEXTS } from "./systemText";
+import { Icon } from "../visual/Icon";
+import { TOPIC_ICONS } from "../visual/topics";
 
 export function About({ language }: { language: Language }) {
   const texts = SYSTEM_TEXTS[language];
@@ -24,16 +26,18 @@ export function About({ language }: { language: Language }) {
             {help.search} <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
           {found.length === 0 ? <p role="status">{help.none}</p> : null}
-          {found.map((topic) => (
-            // A search opens what it finds; without one each topic is closed until asked for.
-            <details className="nx-help" key={`${topic.id} ${searching}`} open={searching}>
-              <summary>{topic.title}</summary>
-              {topic.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            </details>
-          ))}
-          <p>{texts.studioVersion}: {packageInfo.version}</p>
-          <p>{texts.author}: JuanenRac (Electro Hobby 3D). {texts.license}: GPL-3.0-or-later.</p>
-          <p>{texts.untested}</p>
+          <div className="nx-help-grid">
+            {found.map((topic) => (
+              // A search opens what it finds; without one each topic is closed until asked for.
+              <details className="nx-help nx-help-card" key={`${topic.id} ${searching}`} open={searching}>
+                <summary><Icon name={TOPIC_ICONS[topic.id]} />{topic.title}</summary>
+                {topic.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              </details>
+            ))}
+          </div>
+          <p className="nx-about"><Icon name="version" />{texts.studioVersion}: {packageInfo.version}</p>
+          <p className="nx-about"><Icon name="user" />{texts.author}: JuanenRac (Electro Hobby 3D). {texts.license}: GPL-3.0-or-later.</p>
+          <p className="nx-about"><Icon name="warn" />{texts.untested}</p>
         </>
       )}
     </DisclosurePanel>

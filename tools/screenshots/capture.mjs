@@ -92,6 +92,17 @@ async function heartbeat(node) {
   if (answer.status !== 202) throw new Error(`the server refused the heartbeat: ${answer.status}`);
 }
 
+/** Made-up readings of the network paths and of a transmitter, each marked as simulated, for the drawings that show them. */
+async function telemetry(node) {
+  const send = async (msg_type, metrics) => {
+    const stamp = Date.now();
+    const answer = await fetch(`${serverUrl}/api/v1/messages`, { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ schema_version: "0.0.1", msg_type, msg_id: `${node}-${msg_type}-${stamp}`, timestamp_ms: stamp, source: node, payload: { node_id: node, simulated: true, metrics } }) });
+    if (answer.status !== 202) throw new Error(`the server refused ${msg_type}: ${answer.status}`);
+  };
+  await send("audio.mpx.status", { sync_error_us: 4, path_a_up: 1, path_b_up: 1, path_a_missed: 2, path_b_missed: 0, path_differential_ms: 1.5 });
+  await send("transmitter.status", { forward_power_w: 42, power_setpoint_w: 45, power_max_w: 50, fault_active: 0, interlock_open: 0, muted: 0, frequency_mhz: 98.7 });
+}
+
 async function addAccount(name, role) {
   const answer = await fetch(`${serverUrl}/api/v1/users`, { method: "POST", headers: { authorization: `Bearer ${adminToken}`, "content-type": "application/json" }, body: JSON.stringify({ name, role, password }) });
   if (!answer.ok) throw new Error(`account ${name}: ${answer.status} ${await answer.text()}`);
@@ -126,11 +137,22 @@ async function pages() {
   }
   await theme.selectOption("nexuswave");
   const open = (area) => page.locator(`nav button[data-area="${area}"]`).click();
-  for (const area of ["chain", "automation", "emission", "transmitter", "system", "help", "orders"]) {
+  // The path of the signal with the transmitter opened: the drawing asks for its figures while the status is shown.
+  await telemetry("ip-mpx-sim");
+  await open("status");
+  const path = page.locator('section[aria-labelledby="path-title"]');
+  await path.locator(".nx-stage").last().click();
+  await path.getByTestId("stage-detail").waitFor();
+  await page.waitForTimeout(11_000);
+  await path.screenshot({ path: resolve(output, "signal-path.png"), style: ".nx-shell > header, .nx-shell > footer, .nx-statusbar { visibility: hidden !important; }" });
+  console.log("wrote docs/screenshots/signal-path.png");
+  for (const area of ["chain", "alarms", "automation", "emission", "transmitter", "system", "help", "orders"]) {
+    for (const node of ["audio-dsp-sim", "ip-mpx-sim"]) await heartbeat(node);
+    await telemetry("ip-mpx-sim");
     await open(area);
     await page.waitForTimeout(1500);
-    // Help and about shows its text when asked to.
-    if (area === "help") await page.getByRole("button", { name: "Show" }).filter({ visible: true }).first().click();
+    // Help and about: one topic is opened to show its text.
+    if (area === "help") await page.locator(".nx-help-card summary").first().click();
     await page.waitForTimeout(500);
     await whole(page, `area-${area}.png`);
   }
@@ -143,8 +165,9 @@ async function pages() {
   for (const [label, value] of [
     [/^Programme identification/, "C201"], [/^Programme name \(PS/, "NEXUS FM"], [/^Programme type name/, "ROCK"],
     [/^RadioText \(up to/, "Now playing Blue Sky by The Waves"], [/^Title of what plays/, "Blue Sky"], [/^Artist of what plays/, "The Waves"],
-    [/^Long programme name/, "Nexus Wave Radio"], [/^Extended country code/, "E2"], [/^Language code/, "0A"], [/^Alternative frequencies/, "87.6,98.7"],
+    [/^Long programme name/, "Nexus Wave Radio"], [/^Extended country code/, "E2"], [/^Alternative frequencies/, "87.6,98.7"],
   ]) await rds.getByLabel(label).fill(value);
+  await rds.locator('select[name="lic"]').selectOption("0A");
   await rds.getByLabel(/^Programme type \(PTY\)/).selectOption("11");
   await rds.getByLabel(/^Traffic programme/).check();
   // Back to the top: the preview and the menu follow the scroll.
@@ -207,7 +230,7 @@ let browser;
 try {
   await until("the server", async () => (await fetch(`${serverUrl}/healthz`)).ok, 30_000);
   web = await preview({ root, logLevel: "warn", preview: { host: "127.0.0.1", port: 4173, strictPort: true, proxy: { "/api": serverUrl } } });
-  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
+  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined, args: ["--lang=en-GB"] });
   mkdirSync(output, { recursive: true });
 
   const shots = [
@@ -219,6 +242,7 @@ try {
     // The simulation makes the peak limiter act for part of each minute: take the picture while it does.
     await until("the limiter to act", async () => (await (await fetch(`${serverUrl}/api/v1/chain`)).json()).nodes.some((node) => node.peak_limiter.active), 90_000);
     for (const node of ["audio-dsp-sim", "ip-mpx-sim"]) await heartbeat(node);
+    await telemetry("ip-mpx-sim");
     const context = await browser.newContext({ viewport: { width: shot.width, height: 700 }, colorScheme: shot.scheme, locale: "en-GB", deviceScaleFactor: shot.width < 500 ? 2 : 1 });
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/");

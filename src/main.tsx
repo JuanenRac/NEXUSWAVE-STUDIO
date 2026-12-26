@@ -9,6 +9,7 @@ import "./tokens.css";
 import "./design.css";
 import "./shell.css";
 import "./instruments/instruments.css";
+import "./visual/visual.css";
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>

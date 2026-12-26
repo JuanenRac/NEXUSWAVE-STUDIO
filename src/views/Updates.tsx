@@ -11,6 +11,7 @@ import type { Language, Texts } from "../locales/index";
 import { DisclosurePanel } from "../ui/components/Panel";
 import { codeText, failureText } from "./updateText";
 import { SecretInput } from "./SecretInput";
+import { Icon } from "../visual/Icon";
 
 export function Updates({ language, texts, session }: { language: Language; texts: Texts; session: Session | null }) {
   const [open, setOpen] = useState(false);
@@ -134,11 +135,12 @@ export function Updates({ language, texts, session }: { language: Language; text
             <>
               {status.simulated ? <p>{texts.upSimulated}</p> : null}
               {!status.keyConfigured ? <p>{texts.upNoKey}</p> : null}
-              <ul>
+              <ul className="nx-components">
                 {COMPONENTS.map((component) => {
                   const { installed, previous } = status.components[component];
                   return (
                     <li key={component}>
+                      <Icon name={component === "server" ? "broker" : "node"} size={28} />
                       <span>{component}</span> <span>{texts.upInstalled}: {installed ?? "-"}</span>{" "}
                       <button type="button" disabled={running || !status.sources.github || installed === null}
                         onClick={() => void run(async () => ((await api!.check(component)) !== null ? "upUpToDate" : null))}>

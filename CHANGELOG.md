@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- Path of the signal: a drawing from the audio input through processing, RDS and MPX to the transmitter, on the overview and on the audio chain page; choosing a stage opens its readings, and what is simulated is marked.
+- Menu: each page has its icon on a tinted square, the alarms show how many are active, and on a phone the menu is a grid of icons.
+- Overview and nodes: cards with an icon and a state colour, a ring gauge of the nodes online, and tiles that open their section.
+- Network paths A and B and main and backup legs: drawn as maps; choosing a path shows its figures.
+- Automation and power timetable: the week drawn as seven bars of 24 hours; choosing a block says what it is.
+- Emission, silence and warning logs: a time strip, shares and event cards, with the table folded underneath.
+- Transmitter, system and history storage: ring gauges, lamps and tiles with icons in place of lists of text.
+- Alarms: counts by severity; history: each chart with its icon and its last value; help: one card for each topic.
+- Screenshots: two new pictures (path of the signal and alarms), and the capture script fills the network paths and the transmitter with readings marked as simulated.
 - Alarms: the emergency warning of an RDS node and the alarms of network audio (stream stopped, path A or B down) have their title and action in the eight languages in the console itself.
 - Emergency warning log: a warning a node holds by itself says "the node itself" as who started and ended it, in the eight languages (with a server that writes it down).
 

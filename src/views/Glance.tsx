@@ -16,6 +16,7 @@ import { formatDrift, formatLevel, LIMITER_TEXT, limiterState, lossPercent } fro
 import { NAV_TEXTS } from "./navText";
 import { LEG_TEXT } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
+import type { Area } from "./Sidebar";
 import { Tile } from "./Tile";
 
 const DASH = "\u2014";
@@ -31,9 +32,10 @@ interface Props {
   automation: AutomationData;
   language: Language;
   texts: Texts;
+  onOpen: (area: Area) => void;
 }
 
-export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainState, redundancy, automation, language, texts }: Props) {
+export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainState, redundancy, automation, language, texts, onOpen }: Props) {
   const t = NAV_TEXTS[language];
   const ops = OPERATION_TEXTS[language];
   const auto = AUTOMATION_TEXTS[language];
@@ -49,21 +51,23 @@ export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainSta
   return (
     <Panel id="glance" title={t.glance}>
       <PanelHelp topic="glance" language={language} />
-      <div className="nx-tiles">
-        <Tile label={t.nodesOnline} value={nodesReady ? `${online} / ${nodes.length}` : DASH} level={nodesReady && nodes.length > 0 ? (online === nodes.length ? "ok" : "warn") : undefined} />
+      <div className="nx-tiles nx-tiles-big">
+        <Tile icon="node" label={t.nodesOnline} value={nodesReady ? `${online} / ${nodes.length}` : DASH} level={nodesReady && nodes.length > 0 ? (online === nodes.length ? "ok" : "warn") : undefined} />
         <Tile
+          icon="alarm"
           label={t.alarmsCount}
           value={alarmsReady ? String(alarms.active.length) : DASH}
           note={alarmsReady && waiting > 0 ? `${t.unacknowledged}: ${waiting}` : undefined}
           level={alarmsReady ? (alarms.active.length === 0 ? "ok" : "warn") : undefined}
+          onOpen={() => onOpen("alarms")}
         />
         {redundancy.chains.length === 0 ? (
-          <Tile label={ops.active} value={DASH} />
+          <Tile icon="branch" label={ops.active} value={DASH} />
         ) : redundancy.chains.map((item) => (
-          <Tile key={item.chain_id} label={`${ops.active} (${item.chain_id})`} value={ops[LEG_TEXT[item.active]]} simulated={legMark} />
+          <Tile key={item.chain_id} icon="branch" label={`${ops.active} (${item.chain_id})`} value={ops[LEG_TEXT[item.active]]} simulated={legMark} onOpen={() => onOpen("chain")} />
         ))}
-        <Tile label={auto.source} value={selection === null || schedule === null ? DASH : nameOf(schedule.sources, selection.source)} simulated={autoMark} />
-        <Tile label={auto.profile} value={selection === null || schedule === null ? DASH : nameOf(schedule.profiles, selection.profile)} simulated={autoMark} />
+        <Tile icon="source" label={auto.source} value={selection === null || schedule === null ? DASH : nameOf(schedule.sources, selection.source)} simulated={autoMark} onOpen={() => onOpen("automation")} />
+        <Tile icon="profile" label={auto.profile} value={selection === null || schedule === null ? DASH : nameOf(schedule.profiles, selection.profile)} simulated={autoMark} onOpen={() => onOpen("automation")} />
       </div>
       {chain.nodes.length === 0 ? <p className="nx-empty">{t.noReadings}</p> : (
         <div className="nx-readings">
@@ -74,12 +78,12 @@ export function Glance({ nodes, nodesState, alarms, alarmsState, chain, chainSta
                 <h3>{node.node_id}</h3>
                 <NodeMeters node={node} simulated={node.simulated ?? chain.simulated} connected={chainState === "ready"} language={language} />
                 <div className="nx-tiles">
-                  <Tile label={texts.level} value={formatLevel(node)} simulated={chainMark} />
-                  <Tile label={texts.clockDrift} value={formatDrift(node)} simulated={chainMark} />
-                  <Tile label={texts.rtpLost} value={`${lossPercent(node)} %`} note={String(node.rtp.lost)} simulated={chainMark} />
-                  <Tile label={texts.limiter} value={texts[LIMITER_TEXT[limiter]]} level={limiter === "active" ? "warn" : undefined} simulated={chainMark} />
-                  <Tile label={texts.rdsPi} value={node.rds.pi} simulated={chainMark} />
-                  <Tile label={texts.rdsPs} value={node.rds.ps === "" ? DASH : node.rds.ps} simulated={chainMark} />
+                  <Tile icon="speaker" label={texts.level} value={formatLevel(node)} simulated={chainMark} />
+                  <Tile icon="clock" label={texts.clockDrift} value={formatDrift(node)} simulated={chainMark} />
+                  <Tile icon="network" label={texts.rtpLost} value={`${lossPercent(node)} %`} note={String(node.rtp.lost)} simulated={chainMark} />
+                  <Tile icon="processing" label={texts.limiter} value={texts[LIMITER_TEXT[limiter]]} level={limiter === "active" ? "warn" : undefined} simulated={chainMark} />
+                  <Tile icon="version" label={texts.rdsPi} value={node.rds.pi} simulated={chainMark} />
+                  <Tile icon="rds" label={texts.rdsPs} value={node.rds.ps === "" ? DASH : node.rds.ps} simulated={chainMark} />
                 </div>
               </article>
             );

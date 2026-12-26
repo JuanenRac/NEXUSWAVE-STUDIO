@@ -16,6 +16,10 @@ import { Panel } from "../ui/components/Panel";
 import { dated, dayName, failureText, nameOf, week } from "./automationFormat";
 import { AUTOMATION_TEXTS, type AutomationTexts } from "./automationText";
 import { Pick, ScheduleEditor } from "./ScheduleEditor";
+import { Icon } from "../visual/Icon";
+import { Facts } from "../visual/parts";
+import { VISUAL_TEXTS } from "../visual/text";
+import { Week } from "../visual/Week";
 
 export const HISTORY_SHOWN = 20;
 
@@ -62,16 +66,12 @@ export function Automation({ data, state, session, language, texts }: Props) {
       <>
         {now.simulated ? <p role="note">{texts.simulatedData}</p> : null}
         <p role="note">{t.selectionOnly}</p>
-        <dl>
-          <dt>{t.source}</dt>
-          <dd>{nameOf(schedule.sources, now.source)}</dd>
-          <dt>{t.profile}</dt>
-          <dd>{nameOf(schedule.profiles, now.profile)}</dd>
-          <dt>{t.reason}</dt>
-          <dd>{t[REASON_TEXT[now.reason]]}</dd>
-          <dt>{t.serverTime}</dt>
-          <dd>{now.local_time} ({now.time_zone})</dd>
-        </dl>
+        <Facts items={[
+          { icon: "source", label: t.source, value: nameOf(schedule.sources, now.source) },
+          { icon: "profile", label: t.profile, value: nameOf(schedule.profiles, now.profile) },
+          { icon: now.reason === "silence" ? "mute" : "info", label: t.reason, value: t[REASON_TEXT[now.reason]], tone: now.reason === "silence" ? "warn" : undefined },
+          { icon: "clock", label: t.serverTime, value: `${now.local_time} (${now.time_zone})` },
+        ]} />
         {operator === null ? null : (
           <fieldset>
             <legend>{t.override}</legend>
@@ -87,7 +87,13 @@ export function Automation({ data, state, session, language, texts }: Props) {
             {now.mode === "manual" ? <button type="button" onClick={() => run(releaseOverride(operator.token))}>{t.release}</button> : null}
           </fieldset>
         )}
-        <h3>{t.calendar}</h3>
+        <h3><Icon name="calendar" />{t.calendar}</h3>
+        <Week label={t.calendar} days={week(schedule).map(({ day, entries }) => ({
+          name: dayName(day, language),
+          slots: entries.map((entry) => ({ from: entry.start, to: entry.end, key: nameOf(schedule.sources, entry.source), text: line(entry, schedule) })),
+        }))} />
+        <details>
+          <summary>{VISUAL_TEXTS[language].listView}</summary>
         <dl>
           {week(schedule).map(({ day, entries }) => (
             <div key={day}>
@@ -96,6 +102,7 @@ export function Automation({ data, state, session, language, texts }: Props) {
             </div>
           ))}
         </dl>
+        </details>
         {dated(schedule).length === 0 ? null : (
           <>
             <h4>{t.once}</h4>
@@ -116,11 +123,13 @@ export function Automation({ data, state, session, language, texts }: Props) {
         {data.events.length === 0 ? null : (
           <details>
             <summary>{t.history}</summary>
-            <ul>
+            <ul className="nx-events">
               {[...data.events].reverse().slice(0, HISTORY_SHOWN).map((event) => (
-                <li key={event.sequence}>
-                  {new Date(event.time_ms).toLocaleString(language)} - {t[EVENT_TEXT[event.kind]]} - {nameOf(schedule.sources, event.source)}
-                  {" / "}{nameOf(schedule.profiles, event.profile)}{event.by === undefined ? "" : ` - ${event.by}`}
+                <li key={event.sequence} className="nx-event" data-tone={event.kind === "silence_fallback" ? "warn" : undefined}>
+                  <Icon name={event.kind === "schedule_saved" ? "calendar" : event.kind.startsWith("override") ? "user" : event.kind.startsWith("silence") ? "mute" : "source"} size={22} />
+                  <strong>{t[EVENT_TEXT[event.kind]]}</strong>
+                  <span>{nameOf(schedule.sources, event.source)}{" / "}{nameOf(schedule.profiles, event.profile)}{event.by === undefined ? "" : ` - ${event.by}`}</span>
+                  <span className="nx-event-time">{new Date(event.time_ms).toLocaleString(language)}</span>
                 </li>
               ))}
             </ul>

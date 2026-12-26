@@ -65,7 +65,7 @@ export function AreaIcon({ area }: { area: Area }) {
   return <svg className="nx-area-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d={ICONS[area]} /></svg>;
 }
 
-export function Sidebar({ language, areas, area, onChoose, folded, onFold }: { language: Language; areas: readonly Area[]; area: Area; onChoose: (area: Area) => void; folded: boolean; onFold: () => void }) {
+export function Sidebar({ language, areas, area, onChoose, folded, onFold, alarms = 0 }: { language: Language; areas: readonly Area[]; area: Area; onChoose: (area: Area) => void; folded: boolean; onFold: () => void; alarms?: number }) {
   const shell = SHELL_TEXTS[language];
   const t = NAV_TEXTS[language];
   return (
@@ -86,8 +86,9 @@ export function Sidebar({ language, areas, area, onChoose, folded, onFold }: { l
               <p>{t[group.title]}</p>
               {shown.map((id) => (
                 <button key={id} type="button" data-area={id} title={areaName(id, language)} aria-current={id === area ? "page" : undefined} onClick={() => onChoose(id)}>
-                  <AreaIcon area={id} />
-                  <span>{areaName(id, language)}</span>
+                  <span className="nx-nav-icon" data-area={id}><AreaIcon area={id} /></span>
+                  <span className="nx-nav-name">{areaName(id, language)}</span>
+                  {id === "alarms" && alarms > 0 ? <em className="nx-nav-count" aria-hidden="true">{alarms}</em> : null}
                 </button>
               ))}
             </div>

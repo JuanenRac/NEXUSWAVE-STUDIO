@@ -11,6 +11,7 @@ import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { NAME_TEXT, orderFailure, STATUS_TEXT } from "./operationFormat";
 import { OPERATION_TEXTS } from "./operationText";
+import { Icon } from "../visual/Icon";
 
 export const ORDERS_SHOWN = 20;
 
@@ -86,11 +87,13 @@ export function NodeOrders({ nodes, session, language }: { nodes: NodeState[]; s
         )}
         <h3>{t.latest}</h3>
         {commands.length === 0 ? <p>{t.noOrders}</p> : (
-          <ul>
+          <ul className="nx-events">
             {commands.slice(0, ORDERS_SHOWN).map((command) => (
-              <li key={command.request_id}>
-                {new Date(command.sent_ms).toLocaleString(language)} - {command.node_id} - {t[NAME_TEXT[command.name]]} -{" "}
-                {t[STATUS_TEXT[command.status]]} - {command.actor}{command.reason === undefined ? "" : ` (${command.reason})`}
+              <li key={command.request_id} className="nx-event" data-tone={command.status === "done" ? "ok" : command.status === "sent" || command.status === "acknowledged" ? undefined : "warn"}>
+                <Icon name={command.name === "identify" ? "blink" : command.name === "restart" ? "restart" : command.name === "rds.apply" ? "rds" : "tx"} size={22} />
+                <strong>{t[NAME_TEXT[command.name]]}</strong>
+                <span>{command.node_id} - {t[STATUS_TEXT[command.status]]} - {command.actor}{command.reason === undefined ? "" : ` (${command.reason})`}</span>
+                <span className="nx-event-time">{new Date(command.sent_ms).toLocaleString(language)}</span>
               </li>
             ))}
           </ul>

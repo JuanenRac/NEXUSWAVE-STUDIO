@@ -13,6 +13,10 @@ import { Panel } from "../ui/components/Panel";
 import { clock, silenceCsv } from "./emissionFormat";
 import { EMISSION_TEXTS } from "./emissionText";
 import { silenceText } from "./silenceText";
+import { CONSOLE_TEXTS } from "./consoleText";
+import { Icon } from "../visual/Icon";
+import { Cards, Strip } from "../visual/Periods";
+import { VISUAL_TEXTS } from "../visual/text";
 
 const DASH = "\u2014";
 const SHOWN = 100;
@@ -36,6 +40,7 @@ function download(content: string): void {
 export function SilenceLog({ active, token, session, language, texts }: Props) {
   const t = silenceText(language);
   const air = EMISSION_TEXTS[language];
+  const v = VISUAL_TEXTS[language];
   const editor = session !== null && (session.role === "admin" || session.role === "technician") ? session.token : null;
   const readWith = session?.token ?? token;
   const [on, setOn] = useState<boolean | null>(null);
@@ -96,6 +101,21 @@ export function SilenceLog({ active, token, session, language, texts }: Props) {
             <button type="button" disabled={silences.length === 0} onClick={() => download(silenceCsv(silences))}>{air.csv}</button>
           </div>
           {silences.length === 0 ? <p className="nx-empty">{t("empty")}</p> : (
+            <>
+            <Strip label={t("title")} items={silences} from={Math.min(...silences.map((entry) => entry.start_ms))} to={Date.now()}
+              name={(entry) => entry.node_id} describe={(entry) => `${entry.node_id} - ${moment(entry.start_ms)}`} />
+            <Cards label={v.listView} more={CONSOLE_TEXTS[language].showMore} items={silences.slice(0, SHOWN)} render={(entry) => (
+              <li key={entry.sequence} className="nx-event" data-tone="warn">
+                <Icon name="mute" size={22} />
+                <strong>{entry.node_id}</strong>
+                <span className="nx-event-time">{moment(entry.start_ms)}</span>
+                <span className="nx-event-time">{entry.end_ms === undefined ? t("ongoing") : clock(entry.end_ms - entry.start_ms)}</span>
+                {entry.simulated ? <span className="nx-chip" data-state="sim">{air.simulated}</span> : null}
+                {entry.interrupted ? <span className="nx-chip" data-state="warn">{air.interrupted}</span> : null}
+              </li>
+            )} />
+            <details>
+              <summary>{v.tableView}</summary>
             <div className="nx-table nx-emission" tabIndex={0} role="region" aria-label={t("title")}>
               <table>
                 <thead>
@@ -117,6 +137,8 @@ export function SilenceLog({ active, token, session, language, texts }: Props) {
                 </tbody>
               </table>
             </div>
+            </details>
+            </>
           )}
         </>
       )}

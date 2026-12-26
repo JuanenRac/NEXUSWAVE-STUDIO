@@ -10,6 +10,7 @@ import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { NOTICE_TEXTS, type NoticeTexts } from "./noticeText";
 import { SecretInput } from "./SecretInput";
+import { Icon } from "../visual/Icon";
 
 type Message = keyof NoticeTexts;
 
@@ -87,7 +88,7 @@ export function Notices({ active, session, language }: { active: boolean; sessio
           {data.kept ? null : <p role="note">{t.memoryOnly}</p>}
           <form onSubmit={save("email", "password")}>
             <fieldset>
-              <legend>{t.email}</legend>
+              <legend><Icon name="mail" />{t.email}</legend>
               <p><label><input type="checkbox" name="enabled" defaultChecked={data.email.enabled} /> {t.on}</label></p>
               <p><label>{t.host} <input name="host" defaultValue={data.email.host} maxLength={253} autoComplete="off" /></label></p>
               <p><label>{t.port} <input type="number" name="port" min={1} max={65535} required defaultValue={data.email.port} /></label></p>
@@ -108,7 +109,7 @@ export function Notices({ active, session, language }: { active: boolean; sessio
           </form>
           <form onSubmit={save("telegram", "token")}>
             <fieldset>
-              <legend>{t.telegram}</legend>
+              <legend><Icon name="send" />{t.telegram}</legend>
               <p><label><input type="checkbox" name="enabled" defaultChecked={data.telegram.enabled} /> {t.on}</label></p>
               <p><label>{t.token} <SecretInput name="token" maxLength={128} autoComplete="off" /></label> <small>{data.telegram.token_set ? t.kept : t.notSet}</small></p>
               <p><label>{t.chats} <input name="chats" defaultValue={data.telegram.chats.join(", ")} /></label></p>

@@ -18,6 +18,11 @@ import { AUTOMATION_TEXTS, type AutomationTexts } from "./automationText";
 import { clock, emissionCsv } from "./emissionFormat";
 import { EMISSION_TEXTS } from "./emissionText";
 import { Pick } from "./ScheduleEditor";
+import { CONSOLE_TEXTS } from "./consoleText";
+import { Tile } from "./Tile";
+import { Icon, type IconName } from "../visual/Icon";
+import { Cards, Strip } from "../visual/Periods";
+import { VISUAL_TEXTS } from "../visual/text";
 
 export const SPANS = [
   { id: "1h", label: "1 h", ms: 3_600_000 },
@@ -135,14 +140,15 @@ export function Emission({ automation, state, active, token, session, language, 
 
   const moment = (ms: number): string => new Date(ms).toLocaleString(language);
   const open = log?.entries.find((entry) => entry.end_ms === undefined);
-  const tile = (name: string, value: string, note?: string, level?: "ok" | "warn") => (
-    <div className="nx-tile" data-level={level}>
-      <span className="nx-tile-name">{name}</span>
-      <span className="nx-tile-value">{value}</span>
-      {note === undefined ? null : <span className="nx-tile-note">{note}</span>}
-      {now?.simulated === true ? <span className="nx-tile-sim">{t.simulated}</span> : null}
-    </div>
+  const tile = (icon: IconName, name: string, value: string, note?: string, level?: "ok" | "warn") => (
+    <Tile icon={icon} label={name} value={value} note={note} level={level} simulated={now?.simulated === true ? t.simulated : undefined} />
   );
+  const v = VISUAL_TEXTS[language];
+  // The strip starts where the time asked for does, or with the oldest period kept.
+  const from = (entries: readonly { start_ms: number }[]): number => {
+    const ms = SPANS.find((item) => item.id === span)!.ms;
+    return ms === null ? Math.min(...entries.map((entry) => entry.start_ms)) : Date.now() - ms;
+  };
 
   return (
     <>
@@ -154,11 +160,11 @@ export function Emission({ automation, state, active, token, session, language, 
             {now.simulated ? <p role="note">{texts.simulatedData}</p> : null}
             <p role="note">{auto.selectionOnly}</p>
             <div className="nx-tiles">
-              {tile(t.onAir, nameOf(schedule.sources, now.source), open === undefined ? undefined : `${t.since} ${moment(open.start_ms)}`,
+              {tile("tx", t.onAir, nameOf(schedule.sources, now.source), open === undefined ? undefined : `${t.since} ${moment(open.start_ms)}`,
                 now.reason === "silence" ? "warn" : "ok")}
-              {tile(auto.profile, nameOf(schedule.profiles, now.profile))}
-              {tile(auto.reason, auto[REASON_TEXT[now.reason]])}
-              {tile(t.switchState, schedule.silence.enabled ? t.switchOn : t.switchOff, `${auto.fallback}: ${nameOf(schedule.sources, schedule.silence.fallback_source)}`)}
+              {tile("profile", auto.profile, nameOf(schedule.profiles, now.profile))}
+              {tile("info", auto.reason, auto[REASON_TEXT[now.reason]])}
+              {tile("mute", t.switchState, schedule.silence.enabled ? t.switchOn : t.switchOff, `${auto.fallback}: ${nameOf(schedule.sources, schedule.silence.fallback_source)}`)}
             </div>
             {editor === null ? <p>{t.signIn}</p> : <SilenceForm schedule={schedule} token={editor.token} t={t} auto={auto} />}
           </>
@@ -178,6 +184,22 @@ export function Emission({ automation, state, active, token, session, language, 
           <>
             {log.available ? null : <p role="note">{t.notRecording}</p>}
             {log.entries.length === 0 ? <p className="nx-empty">{t.empty}</p> : (
+              <>
+              <Strip label={t.log} shareLabel={v.share} items={log.entries} from={from(log.entries)} to={Date.now()}
+                name={(entry) => entry.source_name} describe={(entry) => `${moment(entry.start_ms)} - ${entry.source_name} / ${entry.profile_name}`} />
+              <Cards label={v.listView} more={CONSOLE_TEXTS[language].showMore} items={log.entries} render={(entry) => (
+                <li key={entry.sequence} className="nx-event" data-tone={entry.reason === "silence" ? "warn" : entry.end_ms === undefined ? "ok" : undefined}>
+                  <Icon name={entry.reason === "silence" ? "mute" : entry.reason === "manual" ? "user" : entry.reason === "schedule" ? "calendar" : "source"} size={22} />
+                  <strong>{entry.source_name}</strong>
+                  <span>{entry.profile_name} · {auto[REASON_TEXT[entry.reason]]}{entry.by === undefined ? "" : ` (${entry.by})`}</span>
+                  <span className="nx-event-time">{moment(entry.start_ms)}</span>
+                  <span className="nx-event-time">{entry.end_ms === undefined ? t.onAir : clock(entry.end_ms - entry.start_ms)}</span>
+                  {entry.simulated ? <span className="nx-chip" data-state="sim">{t.simulated}</span> : null}
+                  {entry.interrupted ? <span className="nx-chip" data-state="warn">{t.interrupted}</span> : null}
+                </li>
+              )} />
+              <details>
+                <summary>{v.tableView}</summary>
               <div className="nx-table nx-emission" tabIndex={0} role="region" aria-label={t.log}>
                 <table>
                   <thead>
@@ -201,6 +223,8 @@ export function Emission({ automation, state, active, token, session, language, 
                   </tbody>
                 </table>
               </div>
+              </details>
+              </>
             )}
           </>
         )}

@@ -10,6 +10,8 @@ import { PanelHelp } from "../help/PanelHelp";
 import type { Language } from "../locales/index";
 import { Panel } from "../ui/components/Panel";
 import { NETWORK_TEXTS, type NetworkTexts } from "./networkText";
+import { PathMap } from "../visual/PathMap";
+import { VISUAL_TEXTS } from "../visual/text";
 
 /** A figure that is not there does not apply: a dash, never a zero. */
 export function metricText(node: NetworkNode, metric: NetworkMetric, texts: NetworkTexts): string {
@@ -21,6 +23,7 @@ export function metricText(node: NetworkNode, metric: NetworkMetric, texts: Netw
 
 export function Network({ active, token, session, language }: { active: boolean; token: string | null; session: Session | null; language: Language }) {
   const t = NETWORK_TEXTS[language];
+  const v = VISUAL_TEXTS[language];
   const editor = session !== null && (session.role === "admin" || session.role === "technician") ? session : null;
   const [data, setData] = useState<Data | null>(null);
   const [problem, setProblem] = useState<"noService" | "failed" | null>(null);
@@ -63,7 +66,11 @@ export function Network({ active, token, session, language }: { active: boolean;
           </p>
           {data.nodes.some((node) => node.path_down) ? <p role="alert">{t.pathDown}</p> : null}
           {data.nodes.length === 0 ? <p className="nx-empty">{t.none}</p> : (
-            <div className="nx-scroll">
+            <>
+              <PathMap nodes={data.nodes} texts={t} source={v.input} />
+              <details>
+                <summary>{v.tableView}</summary>
+            <div className="nx-table nx-scroll">
               <table>
                 <thead>
                   <tr>
@@ -81,6 +88,8 @@ export function Network({ active, token, session, language }: { active: boolean;
                 </tbody>
               </table>
             </div>
+              </details>
+            </>
           )}
         </>
       )}
