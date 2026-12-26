@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Alarms: the console asks the server for the messages of the nodes in the language of the screen, and takes its title and action for a code the catalogue does not have yet (emergency warning, network audio stopped, network path A or B).
+- Alarms: an administrator or technician chooses the language of the alarm messages on screens and apps that choose none; "as the nodes write them" from the factory. Eight languages.
 - Overview: the nodes are cards with their state, when each was last heard, its last message and its active alarms; the ones that are offline or in alarm come first.
 - Main and backup chain: the two legs side by side with the one in use marked and the health of each; reasons are said in the eight languages instead of as codes, also in the chain history.
 - Audio chain: the readings of each node are grouped in audio, network and RDS, with lost packets and an acting limiter standing out.

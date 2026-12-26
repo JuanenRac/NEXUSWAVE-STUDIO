@@ -125,7 +125,7 @@ export function App() {
         },
         (failure) => active && setNodesState(failed(failure)),
       );
-      void fetchAlarms(fetch, readWith).then(
+      void fetchAlarms(fetch, readWith, language).then(
         (list) => {
           if (!active) return;
           setAlarms(list);
@@ -159,7 +159,7 @@ export function App() {
       clearInterval(timer);
       clearInterval(chainTimer);
     };
-  }, [readWith]);
+  }, [readWith, language]);
 
   const online = nodes.filter((node) => node.online).length;
   const simulated = chain.simulated || redundancy.simulated || automation.state?.simulated === true;

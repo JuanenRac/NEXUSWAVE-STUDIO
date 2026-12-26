@@ -13,6 +13,7 @@ import { LoadNotice } from "../ui/components/LoadNotice";
 import { Panel } from "../ui/components/Panel";
 import { readingOf } from "./alarmFormat";
 import { AlarmHistory } from "./AlarmHistory";
+import { AlarmLanguage } from "./AlarmLanguage";
 
 interface Props {
   alarms: AlarmsData;
@@ -34,7 +35,7 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
   };
   const by = (name: string): string => texts.alarmBy.replace("{name}", () => name);
   const shown = alarms.active.map((alarm) => {
-    const { title, action } = alarmText(alarm.code, language);
+    const { title, action } = alarmText(alarm.code, language, alarm);
     const { reading, simulated } = readingOf(alarm.message);
     const detail = [
       action,
@@ -56,6 +57,7 @@ export function Alarms({ alarms, state, session, language, texts }: Props) {
   return (
     <Panel id="alarms" title={texts.alarms} busy={state === "loading"}>
       <PanelHelp topic="alarms" language={language} />
+      <AlarmLanguage token={session === null ? null : session.token} editor={session !== null && (session.role === "admin" || session.role === "technician")} language={language} />
       {state === "ready" ? null : <LoadNotice state={state} text={texts[STATE_TEXT[state]]} />}
       {failed ? <p role="alert">{texts.acknowledgeFailed}</p> : null}
       {state !== "ready" && shown.length === 0 ? null : (

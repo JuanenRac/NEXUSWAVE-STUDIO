@@ -31,4 +31,4 @@ The themes, the selectors of theme and language, the panels, the list of alarms 
 
 ## Alarms
 
-`views/Alarms.tsx` shows `GET /api/v1/alarms`, read with the other data, and acknowledges with the session of an account that may. The titles and actions come from `src/alarms/catalogue.json`, a copy of the catalogue of NEXUSWAVE-CORE; a code that is not there is shown as it is.
+`views/Alarms.tsx` shows `GET /api/v1/alarms`, read with the other data, and acknowledges with the session of an account that may. The titles and actions come from `src/alarms/catalogue.json`, a copy of the catalogue of NEXUSWAVE-CORE; a code that is not there takes the title and action the server sends in the language of the screen (`?lang=`), and else is shown as it is. The same panel sets the language of the alarm messages for screens that choose none (`/api/v1/alarm-settings`).

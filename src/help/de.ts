@@ -32,6 +32,7 @@ const help: HelpText = {
       "Jeder aktive Alarm zeigt Titel, was zu tun ist, Schweregrad, Knoten und seit wann. Trägt der Alarm einen Messwert oder ist er als simuliert markiert, wird auch das gezeigt, ebenso wer ihn bestätigt hat.",
       "„{t.acknowledge}“ wird angemeldeten Bedienern, Technikern und Administratoren angeboten. Es hält fest, dass der Alarm gesehen wurde; er wird dadurch nicht aufgehoben.",
       "„{t.alarmHistory}“ listet die letzten 20 Ereignisse: ausgelöst, bestätigt und aufgehoben, von wem, und wie lange der Alarm aktiv war.",
+      "„Sprache der Alarmmeldungen auf anderen Bildschirmen“ legt fest, in welcher Sprache der Server sie für Bildschirme und Apps schreibt, die keine wählen. „Wie die Knoten sie schreiben“ ist der Auslieferungszustand. Diese Konsole fragt immer ihre eigene Sprache an.",
     ],
     chain: [
       "Je Knoten der Audiokette: Pegel in dBFS, Taktabweichung in ppm, empfangene, verlorene und vertauschte RTP-Pakete, Spitzenbegrenzer sowie RDS PI und PS.",

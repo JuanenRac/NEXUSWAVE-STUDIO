@@ -33,6 +33,7 @@ const help: HelpText = {
       "Each active alarm shows its title, what to do, how serious it is, the node and since when. If the alarm carries a reading or is marked as simulated, that is shown too, and who acknowledged it.",
       "\"{t.acknowledge}\" is offered to a signed in operator, technician or administrator. It records that the alarm was seen; it does not clear it.",
       "\"{t.alarmHistory}\" lists the last 20 events: raised, acknowledged and cleared, by whom, and for how long the alarm was active.",
+      "\"Language of the alarm messages on other screens\" sets the language the server writes them in for screens and apps that do not choose one. \"As the nodes write them\" is how it leaves the factory. This console always asks for its own language.",
     ],
     chain: [
       "For each node of the audio chain: level in dBFS, clock drift in ppm, RTP packets received, lost and reordered, peak limiter and RDS PI and PS.",

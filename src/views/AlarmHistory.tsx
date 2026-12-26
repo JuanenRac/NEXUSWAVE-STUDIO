@@ -54,7 +54,7 @@ export function AlarmHistory({ history, language, texts }: { history: readonly H
       <ul>
         {found.slice(0, shown).map(({ entry, index }) => (
           <li key={index}>
-            {time(entry.at_ms)} - {entry.node_id} - {alarmText(entry.code, language).title} - {texts[KIND_TEXT[entry.kind]]}
+            {time(entry.at_ms)} - {entry.node_id} - {alarmText(entry.code, language, entry).title} - {texts[KIND_TEXT[entry.kind]]}
             {entry.actor === undefined ? "" : ` ${by(entry.actor)}`}
             {lasted(index)}
           </li>

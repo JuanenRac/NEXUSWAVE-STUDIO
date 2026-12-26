@@ -15,6 +15,9 @@ export interface Alarm {
   acknowledged_by?: string;
   /** What raised it, as the sender wrote it. */
   message?: string;
+  /** The words of the server for a code, in the language asked for. */
+  title?: string;
+  action?: string;
   since_ms: number;
 }
 
@@ -26,6 +29,7 @@ export interface HistoryEntry {
   at_ms: number;
   /** Who acknowledged it. */
   actor?: string;
+  title?: string;
 }
 
 export interface Alarms {
@@ -46,9 +50,9 @@ export function parseAlarms(body: unknown): Alarms {
   const history = isObject(body) && Array.isArray(body.history) ? body.history : [];
   return {
     active: active.filter((item): item is Alarm & Record<string, unknown> =>
-      isAlarmLike(item) && typeof item.acknowledged === "boolean" && Number.isFinite(item.since_ms) && isText(item.message) && isText(item.acknowledged_by)),
+      isAlarmLike(item) && typeof item.acknowledged === "boolean" && Number.isFinite(item.since_ms) && isText(item.message) && isText(item.acknowledged_by) && isText(item.title) && isText(item.action)),
     history: history.filter((item): item is HistoryEntry & Record<string, unknown> =>
-      isAlarmLike(item) && (KINDS as readonly unknown[]).includes(item.kind) && Number.isFinite(item.at_ms) && isText(item.actor)),
+      isAlarmLike(item) && (KINDS as readonly unknown[]).includes(item.kind) && Number.isFinite(item.at_ms) && isText(item.actor) && isText(item.title)),
   };
 }
 
@@ -64,8 +68,9 @@ async function call(fetcher: typeof fetch, path: string, token: string | null, b
   return response.json();
 }
 
-export async function fetchAlarms(fetcher: typeof fetch = fetch, token: string | null = null): Promise<Alarms> {
-  return parseAlarms(await call(fetcher, "/api/v1/alarms", token));
+/** With a language, a server that knows it answers the messages of the nodes in it; an older one takes no notice. */
+export async function fetchAlarms(fetcher: typeof fetch = fetch, token: string | null = null, language: string | null = null): Promise<Alarms> {
+  return parseAlarms(await call(fetcher, language === null ? "/api/v1/alarms" : `/api/v1/alarms?lang=${language}`, token));
 }
 
 export async function acknowledgeAlarm(alarm: { node_id: string; code: string }, token: string, fetcher: typeof fetch = fetch): Promise<void> {

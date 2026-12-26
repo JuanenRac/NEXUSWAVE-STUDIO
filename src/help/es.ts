@@ -32,6 +32,7 @@ const help: HelpText = {
       "Cada alarma activa muestra su título, qué hacer, su gravedad, el nodo y desde cuándo. Si la alarma trae una lectura o está marcada como simulada, también se muestra, igual que quién la reconoció.",
       "«{t.acknowledge}» se ofrece a un operador, técnico o administrador con sesión iniciada. Deja constancia de que la alarma se ha visto; no la borra.",
       "«{t.alarmHistory}» lista los últimos 20 sucesos: activada, reconocida y resuelta, por quién, y cuánto tiempo estuvo activa la alarma.",
+      "«Idioma de los mensajes de alarma en otras pantallas» fija el idioma en que el servidor los escribe para las pantallas y apps que no eligen uno. «Como los escriben los nodos» es como sale de fábrica. Esta consola pide siempre su propio idioma.",
     ],
     chain: [
       "Por cada nodo de la cadena de audio: nivel en dBFS, deriva del reloj en ppm, paquetes RTP recibidos, perdidos y desordenados, limitador de picos y PI y PS de RDS.",
