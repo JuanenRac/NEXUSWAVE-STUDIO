@@ -70,12 +70,20 @@ test("a cleared alarm says how long it was active", () => {
 
 test("the words of the server serve for a code the catalogue does not have, and the language of the screen is asked for", async () => {
   const sent = { title: "Camino B caído", action: "Revise el camino B." };
-  assert.deepEqual(alarmText("audio_path_b_down", "es", sent), sent);
+  assert.deepEqual(alarmText("made_up_code", "es", sent), sent);
   assert.notEqual(alarmText("level_silence", "es", sent).title, sent.title, "the catalogue comes first");
   assert.equal(parseAlarms({ active: [{ ...active, ...sent }, { ...active, title: 3 }], history: [] }).active.length, 1);
   const calls: string[] = [];
   await fetchAlarms(async (url) => (calls.push(String(url)), new Response('{"active":[],"history":[]}')), null, "es");
   assert.deepEqual(calls, ["/api/v1/alarms?lang=es"]);
+});
+
+test("the alarms of the RDS and network audio nodes have words of their own in every language", () => {
+  for (const code of ["rds_emergency_warning", "audio_stream_lost", "audio_path_a_down", "audio_path_b_down"]) {
+    assert.ok(Object.hasOwn(CATALOGUE, code), code);
+    assert.notEqual(alarmText(code, "es").title, code);
+    assert.notEqual(alarmText(code, "es").title, alarmText(code, "en").title);
+  }
 });
 
 test("the language of the messages is read and set, and what is not an answer of it is refused", async () => {

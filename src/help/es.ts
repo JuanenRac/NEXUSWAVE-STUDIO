@@ -79,6 +79,7 @@ const help: HelpText = {
     ],
     warnings: [
       "Cada alerta y prueba que envió el servidor: tipo, nodo, inicio, fin, quién y cómo terminó. El registro dice lo que envió el servidor y lo que rechazó el nodo, no lo que está en antena.",
+      "También figura el aviso iniciado en el propio nodo (su panel u otro programa), con \"el propio nodo\" como autor; termina cuando el nodo retira su alarma.",
     ],
     retention: [
       "Cuánto tiempo guarda el servidor las lecturas que se ven en «{history.title}». De fábrica, 24 horas. Un técnico o administrador puede cambiarlo, hasta lo que quepa en el espacio libre del disco y en la memoria del servidor.",

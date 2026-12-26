@@ -79,6 +79,7 @@ const help: HelpText = {
     ],
     warnings: [
       "Cada alarme e teste que o servidor enviou: tipo, nó, início, fim, quem e como terminou. O registo diz o que o servidor enviou e o que o nó recusou, não o que está no ar.",
+      "Também figura o aviso iniciado no próprio nó (no seu painel ou por outro programa), com \"o próprio nó\" como autor; termina quando o nó retira o seu alarme.",
     ],
     retention: [
       "Durante quanto tempo o servidor guarda as leituras mostradas em «{history.title}». De fábrica, 24 horas. Um técnico ou administrador pode alterá-lo, até ao que couber no espaço livre em disco e na memória do servidor.",

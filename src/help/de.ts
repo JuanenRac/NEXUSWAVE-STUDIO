@@ -79,6 +79,7 @@ const help: HelpText = {
     ],
     warnings: [
       "Jeder vom Server gesendete Alarm und Test: Art, Knoten, Beginn, Ende, wer und wie beendet. Das Protokoll sagt, was der Server gesendet und der Knoten abgelehnt hat, nicht was auf Sendung ist.",
+      "Auch eine am Knoten gestartete Warnung (an seinem Bedienfeld oder durch ein anderes Programm) wird aufgeführt, mit „der Knoten selbst“ als Urheber; sie endet, wenn der Knoten seinen Alarm zurücknimmt.",
     ],
     retention: [
       "Wie lange der Server die unter „{history.title}“ gezeigten Messwerte behält. Ab Werk 24 Stunden. Techniker und Administratoren können das ändern, bis zu dem, was in den freien Speicherplatz und den Arbeitsspeicher des Servers passt.",

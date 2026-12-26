@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Alarms: the emergency warning of an RDS node and the alarms of network audio (stream stopped, path A or B down) have their title and action in the eight languages in the console itself.
+- Emergency warning log: a warning a node holds by itself says "the node itself" as who started and ended it, in the eight languages (with a server that writes it down).
+
 ## [0.0.9] - Network and notice panels and clearer pages
 
 - Alarms: the console asks the server for the messages of the nodes in the language of the screen, and takes its title and action for a code the catalogue does not have yet (emergency warning, network audio stopped, network path A or B).
