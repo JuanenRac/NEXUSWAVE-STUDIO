@@ -95,7 +95,7 @@ const help: HelpText = {
       "Com «{tx.sendOn}» desligado (de fábrica) nada chega ao nó, e «{tx.muteOn}» mantém-no em 0 W. Avaria, encravamento e silêncio passam à frente do horário e o motivo é mostrado. Só um administrador ou um técnico pode guardar. Nunca liga a RF. Um nó sem relatórios há 3 minutos deixa de reter e o horário retoma sozinho. Uma potência acima do máximo do nó é limitada a ele, com um aviso.",
     ],
     rds: [
-      "O perfil (Básico, Intermédio, Avançado, Completo) escolhe o que é mostrado e é memorizado para cada pessoa neste navegador. A partir de Avançado, o servidor gere os textos em direto de um nó: nomes e RadioText à vez, fontes de dados, horário por faixas e mensagens por horário, cada um com o seu interruptor, tudo desligado até o ligar.",
+      "O perfil (Básico, Intermédio, Avançado, Completo, RDS2) escolhe o que é mostrado e é memorizado para cada pessoa neste navegador. A partir de Avançado, o servidor gere os textos em direto de um nó: nomes e RadioText à vez, fontes de dados, horário por faixas e mensagens por horário, cada um com o seu interruptor, tudo desligado até o ligar. O RDS2 mostra o que o Completo mostra e a parte RDS2, desligada; não liga nada.",
       "O editor trabalha neste navegador e não exige sessão para editar. «{rds.open}» lê um ficheiro .rds e «{rds.save}» descarrega as definições como station-PI.rds.",
       "Contém o código PI (quatro algarismos hexadecimais), o nome do programa (até 8 caracteres, fixo ou deslizante), RadioText (até 64), o tipo de programa, as marcas de trânsito e outras, as frequências alternativas, a hora e até 8 outras redes (EON).",
       "O código de língua escolhe-se na lista da ETSI TS 101 756, com pesquisa por nome ou código.",

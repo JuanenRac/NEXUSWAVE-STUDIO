@@ -6,7 +6,7 @@ import test from "node:test";
 import { fetchLive, parseLive, testSource } from "../src/api/rdsLive";
 import { emptyForm, parse, psFrames, serialize, validate } from "../src/rds/config";
 import { LIVE_KEYS, liveText } from "../src/rds/liveText";
-import { atLeast, hiddenInUse, loadPresets, loadProfile, removePreset, savePreset, saveProfile } from "../src/rds/profile";
+import { atLeast, hiddenInUse, loadPresets, loadProfile, loadPowerProfile, PROFILES, RDS_PROFILES, removePreset, savePreset, saveProfile } from "../src/rds/profile";
 import { aligned, messageFrames, presentationOf } from "../src/rds/psModes";
 
 const storage = () => {
@@ -31,6 +31,20 @@ test("each person keeps their profile and presets; a lower profile hides values 
   form.fields.long_ps = "Radio";
   assert.deepEqual([hiddenInUse(form, "basic"), hiddenInUse(form, "intermediate"), hiddenInUse(form, "advanced")], [2, 1, 0]);
   assert.match(serialize(form), /af=98\.7\n[\s\S]*long_ps=Radio/);
+});
+
+test("rds2 is one more RDS profile: it shows all of complete, and the power timetable does not have it", () => {
+  const store = storage();
+  assert.deepEqual([...RDS_PROFILES], [...PROFILES, "rds2"]);
+  assert.equal(atLeast("rds2", "complete"), true);
+  for (const profile of PROFILES) assert.equal(atLeast(profile, "rds2"), false, profile);
+  saveProfile("ana", "rds2", store);
+  assert.equal(loadProfile("ana", store), "rds2");
+  store.setItem("nexuswave.power.profile.ana", JSON.stringify("rds2"));
+  assert.equal(loadPowerProfile("ana", store), "basic");
+  const form = emptyForm();
+  form.fields.long_ps = "Radio";
+  assert.equal(hiddenInUse(form, "rds2"), 0);
 });
 
 test("names in turn are written one line each, read back and checked", () => {

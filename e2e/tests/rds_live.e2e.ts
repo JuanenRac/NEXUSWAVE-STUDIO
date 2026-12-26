@@ -37,6 +37,12 @@ test("a profile shows more, and the live texts of a node are saved and previewed
   await editor.getByRole("button", { name: "Show" }).click();
   await expect(editor.getByRole("radio", { name: "Basic" })).toBeChecked();
   await expect(editor.getByLabel("How the name is shown")).toHaveCount(0);
+  const rds2 = editor.getByRole("group", { name: "RDS2 additional carriers" });
+  await editor.getByRole("radio", { name: "Complete" }).check();
+  await expect(rds2).toHaveCount(0);
+  await editor.getByRole("radio", { name: "RDS2" }).check();
+  await expect(rds2).toBeVisible();
+  await expect(rds2.getByRole("checkbox", { name: "66.5 kHz" })).toBeDisabled();
   await editor.getByRole("radio", { name: "Advanced" }).check();
   await expect(editor.getByLabel("How the name is shown")).toBeVisible();
   await editor.getByLabel("Programme identification (PI, four hexadecimal digits)").fill("E2C1");

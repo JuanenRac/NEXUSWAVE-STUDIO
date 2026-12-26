@@ -96,7 +96,7 @@ const help: HelpText = {
       "With \"{tx.sendOn}\" off (factory) nothing reaches the node, and \"{tx.muteOn}\" holds it at 0 W. A fault, the interlock and mute come before the timetable and the reason is shown. Only an administrator or a technician can save. It never switches RF on. A node that sends no report for 3 minutes holds nothing any more and the timetable resumes by itself. A power above the maximum of the node is limited to it, with a warning.",
     ],
     rds: [
-      "The profile (Basic, Intermediate, Advanced, Complete) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on.",
+      "The profile (Basic, Intermediate, Advanced, Complete, RDS2) chooses what is shown and is remembered for each person in this browser. From Advanced, the live texts of a node are kept by the server: names and RadioTexts in turn, data sources, a timetable and messages by the clock, each with its switch, all off until you turn them on. RDS2 shows what Complete does and the RDS2 part, which is off; it switches nothing on.",
       "The editor works in this browser and needs no sign in to edit. \"{rds.open}\" reads a .rds file and \"{rds.save}\" downloads the settings as station-PI.rds.",
       "It holds the PI code (four hexadecimal digits), the programme name (up to 8 characters, fixed or scrolling), RadioText (up to 64), programme type, traffic and other marks, alternative frequencies, clock time and up to 8 other networks (EON).",
       "The language code is chosen from the list of ETSI TS 101 756, searched by name or code.",

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- RDS editor: a fifth profile, RDS2, shows everything of Complete and the RDS2 additional carriers, off and disabled because no node or server takes them yet; the other four profiles hide them. It is a view only: it grants nothing and switches nothing on. The power timetable keeps its four profiles. Eight languages, help and tests.
 - The console opens with the animated NEXUSWAVE logo; a press or a key removes it at once, and it stands still for who asks for less motion.
 - More drawing and less plain text: rings cut in parts (accounts by role, shares of the emission log, active alarms and their history, with a press to filter), a clock of the day in automation, the sources and the antenna in emission, the FM band as a dial (transmitter frequency, and the alternative frequencies of the RDS editor, added and removed by pressing), steps in the RDS editor and in updates, nodes and orders as cards, meters of the characters used and of the length of a new password.
 - On and off are drawn as switches, profiles as cards with their level, notes as slim strips and what needs a sign in as a shield with a lock. Nothing was removed: the lists and fields are still there.
