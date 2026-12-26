@@ -264,7 +264,7 @@ export function App() {
           ) : null}
         </div>
         <div key="updates" className="nx-area" hidden={area !== "updates"}>
-          {gate ? null : <Updates language={language} texts={texts} session={session} />}
+          {gate ? null : <Updates language={language} texts={texts} session={session} nodes={nodes} />}
         </div>
         <div key="system" className="nx-area" hidden={area !== "system"}>
           {gate ? null : <Retention active={area === "system"} token={readWith} session={session} language={language} texts={texts} />}

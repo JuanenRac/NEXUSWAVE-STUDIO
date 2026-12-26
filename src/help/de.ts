@@ -122,6 +122,8 @@ const help: HelpText = {
       "Für Server und Studio wird die installierte Version angezeigt. Verwenden Sie „{t.upCheck}“ oder „{t.upFromFile}“ mit dem Paket (.tgz) und seiner Signaturdatei (.sig.json).",
       "Nur signierte Pakete werden angenommen. Von hier aus wird nichts installiert, bis Sie den Programmnamen eintippen und „{t.upInstall}“ drücken. Läuft die neue Version nicht richtig, läuft wieder die vorige; „{t.upGoBack}“ kehrt von Hand zu ihr zurück.",
       "Zwischen zwei Installationen fünf Minuten warten. Nach einer Studio-Aktualisierung die Seite neu laden. Eine simulierte Maschine sagt das: dort wird nichts Echtes geändert.",
+      "Unter den Programmen stehen die Debian-Pakete der Maschine: suchen, die Liste lesen und system eingeben, um genau diese Liste zu aktualisieren. Kein Paket wird entfernt, die Debian-Ausgabe wechselt nie und nichts startet von selbst neu. Ausgeschaltet, solange die Maschine es nicht erlaubt.",
+      "Firmware eines Knotens, für Administratoren: ein signiertes Abbild hochladen, dann Knoten, Adresse, SHA-256 und Zertifikat (PEM) seines Panels und das Panel-Passwort angeben und den Knotennamen eingeben. Nichts davon wird gespeichert. Auf dem Server aus, bis es eingeschaltet wird.",
     ],
     pairing: [
       "Zwei Schalter, ab Werk aus, die nur ein Administrator ändert: \"{pair.pairing}\" und \"{pair.discovery}\". Keiner gibt jemandem Zugriff: Die Person meldet sich weiterhin an.",

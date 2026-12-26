@@ -122,6 +122,8 @@ const help: HelpText = {
       "Do servidor e do Studio mostra a versão instalada. Use «{t.upCheck}», ou «{t.upFromFile}» com o pacote (.tgz) e o respetivo ficheiro de assinatura (.sig.json).",
       "Só são aceites pacotes assinados. A partir daqui nada é instalado até escrever o nome do programa e premir «{t.upInstall}». Se a versão nova não estiver bem, volta a funcionar a anterior; «{t.upGoBack}» regressa a ela à mão.",
       "Aguarde cinco minutos entre instalações. Depois de atualizar o Studio, recarregue a página. Uma máquina simulada indica-o: ali nada de real é alterado.",
+      "Por baixo dos programas estão os pacotes Debian da máquina: procure, leia a lista e escreva system para atualizar exatamente essa lista. Nenhum pacote é removido, a versão do Debian nunca muda e nada reinicia sozinho. Fica desligado enquanto a máquina não o permitir.",
+      "Firmware de um nó, para um administrador: carregue uma imagem assinada, indique o nó, o endereço, o SHA-256 e o certificado (PEM) do seu painel e a palavra-passe do painel, e escreva o nome do nó. Nada disso é guardado. Fica desligado no servidor até ser ligado.",
     ],
     pairing: [
       "Dois interruptores, desligados de fábrica, que só um administrador altera: \"{pair.pairing}\" e \"{pair.discovery}\". Nenhum dá acesso a alguém: a pessoa continua a iniciar sessão.",

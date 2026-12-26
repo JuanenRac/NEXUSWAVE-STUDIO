@@ -122,6 +122,8 @@ const help: HelpText = {
       "Del servidor y de Studio muestra la versión instalada. Usa «{t.upCheck}», o «{t.upFromFile}» con el paquete (.tgz) y su fichero de firma (.sig.json).",
       "Solo se aceptan paquetes firmados. Desde aquí no se instala nada hasta que escribes el nombre del programa y pulsas «{t.upInstall}». Si la versión nueva no funciona bien, vuelve a ejecutarse la anterior; «{t.upGoBack}» regresa a ella a mano.",
       "Espera cinco minutos entre instalaciones. Después de actualizar Studio, recarga la página. Una máquina simulada lo indica: allí no se cambia nada real.",
+      "Debajo de los programas, los paquetes Debian de la máquina: busca, lee la lista y escribe system para actualizar exactamente esa lista. No se quita ningún paquete, la versión de Debian no cambia y nada se reinicia solo. Está desactivado salvo que la máquina lo permita.",
+      "Firmware de un nodo, para un administrador: sube una imagen firmada y da el nodo, su dirección, el SHA-256 y el certificado (PEM) de su panel y la contraseña del panel, y escribe el nombre del nodo. Nada de eso se guarda. Está apagado en el servidor hasta que se active.",
     ],
     pairing: [
       "Dos interruptores, apagados de fábrica, que solo cambia un administrador: \"{pair.pairing}\" y \"{pair.discovery}\". Ninguno da acceso a nadie: la persona sigue iniciando sesión.",

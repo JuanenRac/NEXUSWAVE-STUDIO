@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Updates page: the Debian packages of the machine can be looked for and upgraded, exactly the list that was seen and after typing `system`. No release of Debian is changed and nothing restarts. Shown as switched off unless the machine allows it. Eight languages, help and tests.
+- Updates page: an administrator can send signed firmware to a node: upload the image and its signature, then give the node, its address, the SHA-256 and the certificate (PEM) of its panel and the panel password, and type the node name. Nothing of it is kept by the page. Off until the server switches it on. nginx of the container accepts images up to 8 MiB. Tried with the simulation of the server only, not with a board.
+- Shared project tool: `ctest` runs with `--no-tests=error`, and the changelog is no longer merged with `merge=union`.
 - RDS editor: a fifth profile, RDS2, shows everything of Complete and the RDS2 additional carriers, off and disabled because no node or server takes them yet; the other four profiles hide them. It is a view only: it grants nothing and switches nothing on. The power timetable keeps its four profiles. Eight languages, help and tests.
 - The console opens with the animated NEXUSWAVE logo; a press or a key removes it at once, and it stands still for who asks for less motion.
 - More drawing and less plain text: rings cut in parts (accounts by role, shares of the emission log, active alarms and their history, with a press to filter), a clock of the day in automation, the sources and the antenna in emission, the FM band as a dial (transmitter frequency, and the alternative frequencies of the RDS editor, added and removed by pressing), steps in the RDS editor and in updates, nodes and orders as cards, meters of the characters used and of the length of a new password.

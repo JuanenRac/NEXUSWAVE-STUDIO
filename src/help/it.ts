@@ -122,6 +122,8 @@ const help: HelpText = {
       "Per il server e Studio mostra la versione installata. Usa «{t.upCheck}», oppure «{t.upFromFile}» con il pacchetto (.tgz) e il suo file di firma (.sig.json).",
       "Sono accettati solo pacchetti firmati. Da qui non si installa nulla finché non scrivi il nome del programma e premi «{t.upInstall}». Se la nuova versione non funziona bene, torna in esecuzione la precedente; «{t.upGoBack}» ci torna a mano.",
       "Attendi cinque minuti tra un'installazione e l'altra. Dopo aver aggiornato Studio, ricarica la pagina. Una macchina simulata lo dichiara: lì non cambia nulla di reale.",
+      "Sotto i programmi ci sono i pacchetti Debian della macchina: cerca, leggi l'elenco e scrivi system per aggiornare esattamente quell'elenco. Nessun pacchetto viene rimosso, la versione di Debian non cambia e nulla si riavvia da solo. Disattivato finché la macchina non lo consente.",
+      "Firmware di un nodo, per un amministratore: carica un'immagine firmata, indica il nodo, l'indirizzo, lo SHA-256 e il certificato (PEM) del suo pannello e la password del pannello, e scrivi il nome del nodo. Nulla di ciò viene conservato. Spento sul server finché non lo si attiva.",
     ],
     pairing: [
       "Due interruttori, spenti di fabbrica, che cambia solo un amministratore: \"{pair.pairing}\" e \"{pair.discovery}\". Nessuno dà accesso a qualcuno: la persona deve comunque accedere.",
