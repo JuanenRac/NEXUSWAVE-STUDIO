@@ -83,6 +83,55 @@ export function signatureHeader(content: string): string | null {
   return content.length > 0 && content.length <= 2048 && /^[\x09\x0a\x0d\x20-\x7e]+$/.test(content) ? btoa(content) : null;
 }
 
+export interface SystemPackage {
+  name: string;
+  from: string | null;
+  to: string;
+}
+
+export interface SystemReport {
+  state: "running" | "done" | "failed";
+  action: "list" | "upgrade";
+  packages: SystemPackage[];
+  /** Names the list; an upgrade has to carry it. */
+  digest: string;
+  rebootRequired: boolean;
+  blocked: string | null;
+  error: string | null;
+  log: string[];
+}
+
+/** The packages of Debian of the machine. */
+export interface SystemStatus {
+  enabled: boolean;
+  simulated: boolean;
+  report: SystemReport | null;
+}
+
+function parsePackage(value: unknown): SystemPackage[] {
+  if (!isObject(value) || typeof value.name !== "string" || typeof value.to !== "string") return [];
+  return [{ name: value.name, from: text(value.from), to: value.to }];
+}
+
+function parseReport(value: unknown): SystemReport | null {
+  if (!isObject(value) || !["running", "done", "failed"].includes(value.state as string)) return null;
+  return {
+    state: value.state as SystemReport["state"],
+    action: value.action === "upgrade" ? "upgrade" : "list",
+    packages: Array.isArray(value.packages) ? value.packages.flatMap(parsePackage) : [],
+    digest: text(value.digest) ?? "",
+    rebootRequired: value.reboot_required === true,
+    blocked: text(value.blocked),
+    error: text(value.error),
+    log: Array.isArray(value.log) ? value.log.filter((line): line is string => typeof line === "string") : [],
+  };
+}
+
+export function parseSystemStatus(body: unknown): SystemStatus {
+  const data = isObject(body) ? body : {};
+  return { enabled: data.enabled === true, simulated: data.simulated === true, report: parseReport(data.report) };
+}
+
 export class UpdateApi {
   constructor(private readonly token: string, private readonly fetcher: typeof fetch = (input, init) => fetch(input, init)) {}
 
@@ -130,5 +179,18 @@ export class UpdateApi {
 
   async rollback(component: Component, confirm: string): Promise<void> {
     await this.post("/rollback", { component, confirm });
+  }
+
+  async systemStatus(): Promise<SystemStatus> {
+    return parseSystemStatus(await this.call("/system"));
+  }
+
+  async systemCheck(): Promise<void> {
+    await this.post("/system/check", {});
+  }
+
+  /** `confirm` is the word "system"; the digest names the list that was seen. */
+  async systemUpgrade(digest: string, confirm: string): Promise<void> {
+    await this.post("/system/upgrade", { digest, confirm });
   }
 }

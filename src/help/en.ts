@@ -123,6 +123,8 @@ const help: HelpText = {
       "For the server and Studio it shows the installed version. Use \"{t.upCheck}\", or \"{t.upFromFile}\" with the package (.tgz) and its signature file (.sig.json).",
       "Only signed packages are accepted. From here nothing is installed until you type the program name and press \"{t.upInstall}\". If the new version is not well, the previous one runs again; \"{t.upGoBack}\" returns to it by hand.",
       "Wait five minutes between installations. After updating Studio, reload the page. A simulated machine says so: nothing real is changed there.",
+      "Under the programs, the Debian packages of the machine: look, read the list, then type system to upgrade exactly that list. No package is removed, the release of Debian never changes and nothing restarts by itself. It is switched off unless the machine allows it.",
+      "Firmware of a node, for an administrator: upload a signed image, then give the node, its address, the SHA-256 and the certificate (PEM) of its panel and its panel password, and type the node name. Nothing of that is kept. It is off on the server until switched on.",
     ],
     pairing: [
       "Two switches, off from the factory, changed only by an administrator: \"{pair.pairing}\" and \"{pair.discovery}\". Neither gives anyone access: the person still signs in.",

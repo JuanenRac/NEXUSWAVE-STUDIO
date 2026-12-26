@@ -2,8 +2,10 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 import { useSimulatedSource } from "../simulated";
+import { NodeFirmware } from "./NodeFirmware";
+import { SystemPackages } from "./SystemPackages";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { ApiError, cleanToken } from "../api/client";
+import { ApiError, cleanToken, type NodeState } from "../api/client";
 import { COMPONENTS, signatureHeader, UpdateApi, type Component, type UpdateStatus } from "../api/update";
 import { refreshInterval } from "../config";
 import type { Session } from "../api/accounts";
@@ -15,7 +17,7 @@ import { SecretInput } from "./SecretInput";
 import { Icon } from "../visual/Icon";
 import { Steps } from "../visual/Steps";
 
-export function Updates({ language, texts, session }: { language: Language; texts: Texts; session: Session | null }) {
+export function Updates({ language, texts, session, nodes }: { language: Language; texts: Texts; session: Session | null; nodes: NodeState[] }) {
   const [open, setOpen] = useState(false);
   // Memory only, like the read token: it is gone when the page is closed or reloaded.
   const [typed, setToken] = useState<string | null>(null);
@@ -192,6 +194,8 @@ export function Updates({ language, texts, session }: { language: Language; text
               {job?.state === "done" && job.component === "studio" ? <p>{texts.upReload}</p> : null}
             </>
           ) : null}
+          {api !== null && status !== null ? <SystemPackages api={api} language={language} texts={texts} onRefused={failed} /> : null}
+          {token !== null ? <NodeFirmware token={token} account={account !== null} nodes={nodes} language={language} texts={texts} onRefused={failed} /> : null}
         </>
       )}
     </DisclosurePanel>

@@ -28,6 +28,13 @@ The port of Studio is published by the container of the server, and `NEXUSWAVE_L
 
 The address nginx sees is the one Docker hands it. Docker Desktop, rootless Docker and another proxy in front replace the address of the client with their own, and then those clients share a count again. This setup has not been run with Docker by the project.
 
+## Updating the machine and the nodes
+
+The Updates page shows two things besides the server and Studio, both off until the machine or the server switches them on:
+
+- The Debian packages of the machine (`NEXUSWAVE_MAINT_SYSTEM` of the maintenance helper of NEXUSWAVE-SERVER). An upgrade installs exactly the list that was seen; it never changes the release of Debian and never restarts.
+- Firmware for the nodes (`NEXUSWAVE_NODE_FIRMWARE` and its public key, see `docs/NODE_FIRMWARE.md` of NEXUSWAVE-SERVER). The image and its `.sig.json` are verified by the server. The send asks for the certificate of the node in PEM and its SHA-256; the address, the certificate and the panel password are not kept. The nginx of the container takes images up to 8 MiB.
+
 ## For development
 
 ```bash

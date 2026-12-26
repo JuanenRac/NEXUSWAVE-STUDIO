@@ -122,6 +122,8 @@ const help: HelpText = {
       "Pour le serveur et Studio, la version installée est affichée. Utilisez « {t.upCheck} », ou « {t.upFromFile} » avec le paquet (.tgz) et son fichier de signature (.sig.json).",
       "Seuls les paquets signés sont acceptés. Depuis cette page, rien ne s'installe tant que vous n'avez pas saisi le nom du programme et appuyé sur « {t.upInstall} ». Si la nouvelle version ne va pas, la précédente repart ; « {t.upGoBack} » y revient à la main.",
       "Attendez cinq minutes entre deux installations. Après une mise à jour de Studio, rechargez la page. Une machine simulée le dit : rien de réel n'y est modifié.",
+      "Sous les programmes, les paquets Debian de la machine : recherchez, lisez la liste, puis saisissez system pour mettre à niveau exactement cette liste. Aucun paquet n'est retiré, la version de Debian ne change jamais et rien ne redémarre seul. Désactivé tant que la machine ne l'autorise pas.",
+      "Micrologiciel d'un nœud, pour un administrateur : envoyez une image signée, indiquez le nœud, son adresse, le SHA-256 et le certificat (PEM) de son panneau et son mot de passe, puis saisissez le nom du nœud. Rien de cela n'est conservé. Désactivé sur le serveur tant qu'il n'est pas activé.",
     ],
     pairing: [
       "Deux interrupteurs, désactivés d'usine, que seul un administrateur change : \"{pair.pairing}\" et \"{pair.discovery}\". Aucun ne donne accès à qui que ce soit : la personne se connecte toujours.",
